@@ -1,0 +1,119 @@
+// Copyright (c) 2022 Contributors to the Suwayomi project
+//
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../../utils/extensions/custom_extensions.dart';
+import '../../../domain/filter/filter_model.dart';
+import 'filter_to_widget.dart';
+import 'saved_source_searches.dart';
+
+class SourceMangaFilter extends HookWidget {
+  const SourceMangaFilter({
+    super.key,
+    required this.filters,
+    this.currentQuery,
+    this.onSavedSearchSelected,
+    required this.sourceId,
+    required this.appliedChanges,
+    required this.onSubmitted,
+    required this.onReset,
+  });
+  final List<Filter> filters;
+  final String? Function()? currentQuery;
+  final void Function(String?, List<FilterChange>)? onSavedSearchSelected;
+  final String sourceId;
+  final List<FilterChange> appliedChanges;
+  final ValueChanged<List<FilterChange>?> onSubmitted;
+  final VoidCallback onReset;
+  @override
+  Widget build(BuildContext context) {
+    final filterChangeMap = useState<Map<int, List<FilterChange>>>(const {});
+
+    useEffect(() {
+      final changeMap = <int, List<FilterChange>>{};
+      for (final change in appliedChanges) {
+        changeMap[change.position] = [
+          ...?changeMap[change.position],
+          change,
+        ];
+      }
+      filterChangeMap.value = changeMap;
+      return null;
+    }, [appliedChanges]);
+
+    return Scaffold(
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(kToolbarHeight),
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Row(
+            children: [
+              TextButton(
+                onPressed: () {
+                  onReset();
+                  filterChangeMap.value = const {};
+                },
+                child: Text(context.l10n.reset),
+              ),
+              const Spacer(),
+              FilledButton(
+                onPressed: () {
+                  final filterChanges = filterChangeMap.value.values.fold(
+                    <FilterChange>[],
+                    (prev, curr) {
+                      prev.addAll(curr);
+                      return prev;
+                    },
+                  );
+                  onSubmitted(filterChanges);
+                },
+                child: Text(context.l10n.filter),
+              ),
+            ],
+          ),
+        ),
+      ),
+      body: ScrollConfiguration(
+        behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+        child: ListView.builder(
+          itemBuilder: (context, index) {
+            if (index == 0) {
+              if (onSavedSearchSelected == null) return const SizedBox.shrink();
+              return SavedSourceSearches(
+                sourceId: sourceId,
+                currentQuery: currentQuery ?? () => null,
+                currentChanges: () =>
+                    filterChangeMap.value.values.expand((v) => v).toList(),
+                onSelected: onSavedSearchSelected!,
+              );
+            }
+            final filterIndex = index - 1;
+            final Filter filter = filters[filterIndex];
+            return FilterToWidget(
+              key: ValueKey("BaseFilter-$filterIndex"),
+              filter: filter,
+              currentChanges: filterChangeMap.value[filterIndex] ?? const [],
+              onChanged: (filters) {
+                final filterChanges = <FilterChange>[];
+                for (var filter in filters) {
+                  filterChanges.add(filter.copyWith(position: filterIndex));
+                }
+                final newFilterChangeMap = <int, List<FilterChange>>{
+                  ...filterChangeMap.value,
+                  filterIndex: filterChanges,
+                };
+                filterChangeMap.value = newFilterChangeMap;
+              },
+            );
+          },
+          itemCount: filters.length + 1,
+        ),
+      ),
+    );
+  }
+}

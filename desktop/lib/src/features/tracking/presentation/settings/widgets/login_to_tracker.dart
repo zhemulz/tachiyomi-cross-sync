@@ -1,0 +1,110 @@
+// Copyright (c) 2022 Contributors to the Suwayomi project
+//
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../../utils/extensions/custom_extensions.dart';
+import '../../../../../utils/launch_url_in_web.dart';
+import '../../../../../utils/misc/toast/toast.dart';
+import '../../../../../utils/motion/reduce_motion.dart';
+import '../../../../../widgets/desktop/desktop_top_bar.dart';
+import '../../../../settings/presentation/settings/settings_pane_scope.dart';
+import '../../../data/graphql/__generated__/query.graphql.dart';
+import '../../../data/tracker_oauth.dart';
+import '../../../data/tracker_repository.dart';
+import '../../login/tracker_credentials_sheet.dart';
+
+/// OAuth completes asynchronously through the callback listener; credentials invalidate trackers on success.
+Future<void> loginToTracker(WidgetRef ref, Fragment$TrackerDto tracker) async {
+  final context = ref.context;
+  if (!context.mounted) return;
+
+  final toast = ref.read(toastProvider);
+  final repo = ref.read(trackerRepositoryProvider);
+
+  if (tracker.authUrl != null) {
+    final outcome = await ref
+        .read(trackerOAuthProvider)
+        .begin(
+          authUrl: tracker.authUrl!,
+          trackerId: tracker.id,
+          trackerName: tracker.name,
+          launch: (url) async {
+            if (!context.mounted) {
+              throw StateError('Tracker sign-in cancelled');
+            }
+            await launchUrlInWeb(
+              context,
+              url,
+              toast,
+              context.l10n.trackerOAuthBrowserFallback,
+            );
+          },
+        );
+    if (!context.mounted ||
+        outcome == TrackerOAuthBeginOutcome.started ||
+        outcome == TrackerOAuthBeginOutcome.superseded) {
+      return;
+    }
+    toast?.showError(switch (outcome) {
+      TrackerOAuthBeginOutcome.saveFailed =>
+        context.l10n.trackerOAuthSaveFailed,
+      TrackerOAuthBeginOutcome.invalidSession =>
+        context.l10n.trackerOAuthLinkInvalid,
+      _ => context.l10n.errorSomethingWentWrong,
+    });
+  } else {
+    final pane = SettingsPaneScope.maybeOf(context);
+    Widget credentials(BuildContext ctx) => TrackerCredentialsSheet(
+      trackerName: tracker.name,
+      showTitle: pane == null,
+      onSubmit: (username, password) async {
+        await repo.loginCredentials(
+          trackerId: tracker.id,
+          username: username,
+          password: password,
+        );
+        if (context.mounted) {
+          ref.invalidate(trackersProvider);
+          toast?.show(context.l10n.trackerLoginSuccess(tracker.name));
+        }
+      },
+    );
+    if (pane != null) {
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (ctx) => SettingsPaneScope(
+            nested: true,
+            width: pane.width,
+            onClose: pane.onClose,
+            onBack: () => Navigator.of(ctx).pop(),
+            child: Builder(
+              builder: (ctx) => titleTopBarSlot(
+                topBar: true,
+                leading: const BackButton(),
+                title: Text(tracker.name),
+                child: Scaffold(
+                  body: SingleChildScrollView(
+                    padding: settingsPagePadding(ctx),
+                    child: credentials(ctx),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    } else {
+      await showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        builder: credentials,
+        sheetAnimationStyle: context.motionStyle,
+      );
+    }
+  }
+}

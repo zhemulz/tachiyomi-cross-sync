@@ -1,0 +1,18 @@
+<!--
+ Copyright (c) 2023 Contributors to the Suwayomi project
+
+ This Source Code Form is subject to the terms of the Mozilla Public
+ License, v. 2.0. If a copy of the MPL was not distributed with this
+ file, You can obtain one at http://mozilla.org/MPL/2.0/.
+-->
+
+<network-security-config>
+    <!-- Applies to native Android networking only: dart:io trusts the system
+         store and ignores this file. Cleartext stays allowed because the
+         server address is user-entered and often plain http on the LAN. -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+</network-security-config>

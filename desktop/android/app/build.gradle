@@ -1,0 +1,114 @@
+plugins {
+    id "com.android.application"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def selfUpdate = project.hasProperty('tsumiru.selfUpdate') &&
+        project.property('tsumiru.selfUpdate') == 'true'
+// Play rejects REQUEST_INSTALL_PACKAGES, so never put it in a bundle.
+if (selfUpdate && gradle.startParameter.taskNames.any {
+    it.toLowerCase().contains('bundle')
+}) {
+    throw new GradleException(
+        'tsumiru.selfUpdate=true is for sideload APK builds only: ' +
+        'refusing bundle task ' +
+        "${gradle.startParameter.taskNames}. Build an APK instead.")
+}
+
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
+if (flutterVersionCode == null) {
+    flutterVersionCode = '1'
+}
+
+def flutterVersionName = localProperties.getProperty('flutter.versionName')
+if (flutterVersionName == null) {
+    flutterVersionName = '1.0'
+}
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+android {
+    compileSdk 37 // flutter_local_notifications 23 compiles against API 37
+    ndkVersion "28.2.13676358"
+    namespace "io.github.aaronbamblett.tsumiru"
+    compileOptions {
+        // Required by flutter_local_notifications (uses java.time on older APIs).
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+        // Only GitHub release APKs pass tsumiru.selfUpdate; every other build gets the stub.
+        if (selfUpdate) {
+            sourceSets.debug.manifest.srcFile 'src/sideload/AndroidManifest.xml'
+            sourceSets.release.manifest.srcFile 'src/sideload/AndroidManifest.xml'
+            sourceSets.profile.manifest.srcFile 'src/sideload/AndroidManifest.xml'
+            main.java.srcDirs += 'src/sideload/kotlin'
+            // Built-in Kotlin (Flutter 3.50+) compiles only kotlin.srcDirs.
+            main.kotlin.srcDirs += 'src/sideload/kotlin'
+        } else {
+            main.java.srcDirs += 'src/store/kotlin'
+            main.kotlin.srcDirs += 'src/store/kotlin'
+        }
+    }
+
+    defaultConfig {
+        applicationId "io.github.aaronbamblett.tsumiru"
+        minSdk flutter.minSdkVersion // raised for flutter_foreground_task (Android 6.0+)
+        targetSdk flutter.targetSdkVersion
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+        manifestPlaceholders += [appLabel: "Tsumiru"]
+
+        // Opt-in side-by-side test build — leaves the daily driver untouched.
+        // Build with: flutter build apk --debug --android-project-arg=devBuild=1
+        // Installs as a separate app id (…tsumiru.dev) named "Tsumiru Dev".
+        if (project.hasProperty('devBuild')) {
+            applicationIdSuffix ".dev"
+            versionNameSuffix "-dev"
+            manifestPlaceholders += [appLabel: "Tsumiru Dev"]
+        }
+    }
+
+   signingConfigs {
+       release {
+           keyAlias keystoreProperties['keyAlias']
+           keyPassword keystoreProperties['keyPassword']
+           storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+           storePassword keystoreProperties['storePassword']
+       }
+   }
+   buildTypes {
+       release {
+           signingConfig signingConfigs.release
+       }
+   }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+flutter {
+    source '../..'
+}
+
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+}

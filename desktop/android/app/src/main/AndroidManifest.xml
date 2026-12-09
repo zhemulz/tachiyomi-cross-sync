@@ -1,0 +1,93 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="io.github.aaronbamblett.tsumiru">
+     <uses-permission android:name="android.permission.INTERNET" />
+     <!-- Background chapter downloads: keep the download orchestration alive with
+          the screen off via a foreground service (dataSync type, Android 14+),
+          with a progress notification (Android 13+). -->
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+     <uses-permission android:name="android.permission.WAKE_LOCK" />
+     <!-- Save reader page to gallery (gal). API 30+ uses MediaStore, no perm. -->
+     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+                      android:maxSdkVersion="29" />
+   <!-- Force the legacy back path on all OS versions so Back behaves the same
+        everywhere. Predictive back (default at targetSdk 36 on Android 16) hits
+        unfixed go_router StatefulShellRoute bugs that close the app with a
+        non-empty stack (flutter #145290/#188018). Re-enable once
+        go_router/packages#11910 ships. -->
+   <application
+        android:label="${appLabel}"
+        android:name="${applicationName}"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/launcher_icon"
+        android:enableOnBackInvokedCallback="false">
+        <!-- Monochrome status-bar icon for the downloads foreground service. -->
+        <meta-data android:name="app.tsumiru.NOTIFICATION_ICON" android:resource="@drawable/ic_stat_tsumiru" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <!-- Deep links (tsumiru://tracker-oauth) are handled by the app_links
+                 listener in main.dart, NOT go_router. Disable Flutter's automatic
+                 deep-link -> Router forwarding so the OAuth callback doesn't hit
+                 the router as an unknown route ("Page Not Found"). -->
+            <meta-data
+              android:name="flutter_deeplinking_enabled"
+              android:value="false" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="tsumiru" android:host="tracker-oauth"/>
+            </intent-filter>
+        </activity>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+        <!-- flutter_foreground_task: hosts the background download isolate. -->
+        <service
+            android:name="com.pravera.flutter_foreground_task.service.ForegroundService"
+            android:foregroundServiceType="dataSync"
+            android:exported="false" />
+        <!-- The plugin's boot receiver only acts with autoRunOnBoot or
+             autoRunOnMyPackageReplaced, neither of which is used. Dropping it
+             removes an exported boot hook; RECEIVE_BOOT_COMPLETED stays for
+             WorkManager's periodic new-chapter check. -->
+        <receiver
+            android:name="com.pravera.flutter_foreground_task.service.RebootReceiver"
+            tools:node="remove" />
+        <!-- Copy a reader page image to the clipboard: ClipData.newUri needs a
+             content:// URI. Distinct authority from share_plus's own provider. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

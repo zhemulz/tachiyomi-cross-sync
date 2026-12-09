@@ -1,0 +1,3926 @@
+{
+    "@@x_translationNotice": "This file includes translations adapted from upstream PO and Android XML. See assets/licenses/translation-notices.txt for attribution and licenses, and scripts/translations/provenance.json for per-string sources.",
+    "bookmarked": "Marque-pages",
+    "@bookmarked": {
+        "description": "Checkbox text to filter bookmarked manga chapters in Manga Details screen"
+    },
+    "cacheCleared": "Cache effacé",
+    "@cacheCleared": {
+        "description": "Toast Text to show after clearing cache"
+    },
+    "finished": "Terminé",
+    "@finished": {
+        "description": "Text to show the Currently Finished reading chapter in Reader Screen"
+    },
+    "languages": "Langues",
+    "@languages": {
+        "description": "Popup title to filter extensions based on language"
+    },
+    "addCategory": "Ajouter une catégorie",
+    "@addCategory": {
+        "description": "Popup title and Button text to add new category in Edit Category Screen"
+    },
+    "addToLibrary": "Ajouter à la bibliothèque",
+    "@addToLibrary": {
+        "description": "Button text to add Manga to Library in Manga Details Screen"
+    },
+    "appTheme": "Thème de l'application",
+    "@appTheme": {
+        "description": "Popup title and Button text to change App Theme"
+    },
+    "browse": "Parcourir",
+    "@browse": {
+        "description": "Screen title, Navigation Bar text and Button text of both Browse screen and Browse Settings Screen"
+    },
+    "cancel": "Annuler",
+    "@cancel": {
+        "description": "Text for Cancel button in a Popup"
+    },
+    "categories": "Catégories",
+    "@categories": {
+        "description": "Button text of edit Categories screen in Library settings screen"
+    },
+    "categoryUpdate": "Mise à jour de la catégorie",
+    "@categoryUpdate": {
+        "description": "Button text to update the mangas in the Category"
+    },
+    "channel": "Canal",
+    "@channel": {
+        "description": "Text title to show Channel of the Server (Stable, preview) in About Screen"
+    },
+    "chapterNumber": "Chapitre {number}",
+    "@chapterNumber": {
+        "description": "Text title for Chapter name in chapter list",
+        "placeholders": {
+            "number": {
+                "example": "12.5",
+                "type": "String"
+            }
+        }
+    },
+    "chapterSortFetchedDate": "Par date de récupération",
+    "@chapterSortFetchedDate": {
+        "description": "Radio button text for sort by Fetched Date"
+    },
+    "chapterSortSource": "Par source",
+    "@chapterSortSource": {
+        "description": "Radio button text for sort by Source"
+    },
+    "chapterSortUploadDate": "Par date de mise en ligne",
+    "@chapterSortUploadDate": {
+        "description": "Radio button text for sort by Upload Date"
+    },
+    "checkForServerUpdates": "Vérifier les mises à jour du serveur",
+    "@checkForServerUpdates": {
+        "description": "Button text to check for Server updates"
+    },
+    "checkForUpdates": "Vérifier les mises à jour",
+    "@checkForUpdates": {
+        "description": "Button text to check for App Updates"
+    },
+    "clearCache": "Effacer le cache",
+    "@clearCache": {
+        "description": "Button text for clear cache in General Settings screen"
+    },
+    "client": "Client",
+    "@client": {
+        "description": "Text title for the name of the client in About screen"
+    },
+    "clientVersion": "Version du client",
+    "@clientVersion": {
+        "description": "Text title for the current version of the client in About screen"
+    },
+    "close": "Fermer",
+    "@close": {
+        "description": "Text for close button"
+    },
+    "copyMsg": "Copié dans le presse-papiers :\n{msg}",
+    "@copyMsg": {
+        "description": "Toast text to show that the message has been copied",
+        "placeholders": {
+            "msg": {
+                "example": "Client : Sorayomi",
+                "type": "String"
+            }
+        }
+    },
+    "delete": "Supprimer",
+    "@delete": {
+        "description": "Text for delete button"
+    },
+    "deleteCategoryTitle": "Supprimer la catégorie",
+    "@deleteCategoryTitle": {
+        "description": "Popup title when deleting Category"
+    },
+    "discord": "Discord",
+    "@discord": {
+        "description": "Discord app title"
+    },
+    "display": "Affichage",
+    "@display": {
+        "description": "Text for Display tab in Library screen drawer"
+    },
+    "downloaded": "Téléchargé",
+    "@downloaded": {
+        "description": "Text to show downloaded chapters status in Filters  "
+    },
+    "downloads": "Téléchargements",
+    "@downloads": {
+        "description": "Screen title and Navigation text of Downloads screen"
+    },
+    "edit": "Modifier",
+    "@edit": {
+        "description": "Popup button text to edit Category in Edit category screen"
+    },
+    "editCategory": "Modifier la catégorie",
+    "@editCategory": {
+        "description": "Screen title, Button text and  of Downloads screen"
+    },
+    "emptyCategory": "Le nom de la catégorie ne peut pas être vide",
+    "@emptyCategory": {
+        "description": "Description to show that category list is empty in Edit Category screen"
+    },
+    "errorFilePick": "Aucun fichier sélectionné",
+    "@errorFilePick": {
+        "description": "Error Description to show when user does not selected an file"
+    },
+    "errorFilePickUnknownExtension": "Sélectionnez un fichier avec l'extension {extensionName}",
+    "@errorFilePickUnknownExtension": {
+        "description": "Error Description to show when user selected unknown extension file"
+    },
+    "errorLaunchURL": "Impossible d'ouvrir \"{url}\". URL copiée dans le presse-papiers.",
+    "@errorLaunchURL": {
+        "description": "Error Description to show when App failed to launch an URL and copied the URL to clipboard",
+        "placeholders": {
+            "url": {
+                "example": "http://sorayomi.suwayomi.org",
+                "type": "String"
+            }
+        }
+    },
+    "errorPassword": "Le mot de passe ne peut pas être vide",
+    "@errorPassword": {
+        "description": "Error Description to show that password cannot be empty"
+    },
+    "errorSomethingWentWrong": "Une erreur s'est produite",
+    "@errorSomethingWentWrong": {
+        "description": "Error Description to show that Something went wrong!"
+    },
+    "errorUserName": "Le nom d'utilisateur ne peut pas être vide",
+    "@errorUserName": {
+        "description": "Error Description to show that UserName cannot be empty"
+    },
+    "extensionInstalled": "Extension installée",
+    "@extensionInstalled": {
+        "description": "Toast text to show that the Extension Installed successfully"
+    },
+    "extensionListEmpty": "Aucune extension trouvée",
+    "@extensionListEmpty": {
+        "description": "Description to show that Extension list is empty in Extension list tab of Browse screen"
+    },
+    "extensions": "Extensions",
+    "@extensions": {
+        "description": "Extension list Tab title in Browse Screen"
+    },
+    "filter": "Filtrer",
+    "@filter": {
+        "description": "title of filter Tab across the app"
+    },
+    "general": "Général",
+    "@general": {
+        "description": "Screen title and Button text of General setting screen"
+    },
+    "gitHub": "GitHub",
+    "@gitHub": {
+        "description": "GitHub app title"
+    },
+    "globalSearch": "Recherche globale",
+    "@globalSearch": {
+        "description": "Screen title of Global Search screen"
+    },
+    "deleteCategoryDescription": "Déplacer tous les mangas de cette catégorie dans celle par défaut.",
+    "@deleteCategoryDescription": {
+        "description": "Popup description when deleting Category"
+    },
+    "globalUpdate": "Mise à jour globale",
+    "@globalUpdate": {
+        "description": "Button text of Global Manga Update"
+    },
+    "help": "Aide",
+    "@help": {
+        "description": "Button text of help in about screen"
+    },
+    "inLibrary": "Dans la bibliothèque",
+    "@inLibrary": {
+        "description": "Button and Chip text to show that the manga is in Library"
+    },
+    "install": "Installer",
+    "@install": {
+        "description": "Button text to install the extension"
+    },
+    "latest": "Le plus récent",
+    "@latest": {
+        "description": "Button text to take user to the latest tab of Source manga screen"
+    },
+    "library": "Bibliothèque",
+    "@library": {
+        "description": "Screen title and Button text of Library and Library Settings screen"
+    },
+    "manga": "Manga",
+    "@manga": {
+        "description": "Screen title and Button text of Manga details screen"
+    },
+    "mangaSortUnread": "Non lu",
+    "@mangaSortUnread": {
+        "description": "Radio button text for Manga sort Type - Unread"
+    },
+    "mangaSortLastRead": "Lu en dernier",
+    "@mangaSortLastRead": {
+        "description": "Radio button text for Manga sort Type - Last Read"
+    },
+    "mangaStatusLicensed": "Licencié",
+    "@mangaStatusLicensed": {
+        "description": "Text to show Manga Status Licensed in Manga details screen"
+    },
+    "mangaStatusOnHiatus": "En pause",
+    "@mangaStatusOnHiatus": {
+        "description": "Text to show Manga Status On Hiatus in Manga details screen"
+    },
+    "mangaStatusOngoing": "En cours",
+    "@mangaStatusOngoing": {
+        "description": "Text to show Manga Status Ongoing in Manga details screen"
+    },
+    "mangaStatusPublishingFinished": "Publication terminée",
+    "@mangaStatusPublishingFinished": {
+        "description": "Text to show Manga Status Publishing Finished in Manga details screen"
+    },
+    "mangaStatusUnknown": "Inconnu",
+    "@mangaStatusUnknown": {
+        "description": "Text to show Manga Status Unknown in Manga details screen"
+    },
+    "missingExtension": "Extensions manquantes",
+    "@missingExtension": {
+        "description": "Group title to show the Missing Extensions when restoring Backup"
+    },
+    "more": "Plus",
+    "@more": {
+        "description": "Screen title and Navigation text of More screen"
+    },
+    "nameCountDisplay": "{name} : {count}",
+    "@nameCountDisplay": {
+        "description": "Text pattern to display an name and count in a string",
+        "placeholders": {
+            "name": {
+                "example": "Downloaded",
+                "type": "String"
+            },
+            "count": {
+                "example": "22",
+                "type": "int"
+            }
+        }
+    },
+    "newUpdateAvailable": "Nouvelle mise à jour disponible",
+    "@newUpdateAvailable": {
+        "description": "Popup title to show that the App/Server has and update"
+    },
+    "noCategoriesFound": "Vous n'avez aucune catégorie pour l'instant.",
+    "@noCategoriesFound": {
+        "description": "Hint text to add new Category when category list is empty"
+    },
+    "noCategoriesFoundAlt": "Vous n'avez aucune catégorie pour l'instant.",
+    "@noCategoriesFoundAlt": {
+        "description": "Hint text to add new Category in Settings when category list is empty"
+    },
+    "noCategoryMangaFound": "Aucune entrée trouvée dans cette catégorie",
+    "@noCategoryMangaFound": {
+        "description": "Hint text to check filter when manga list is empty in Category tab in Library"
+    },
+    "noChaptersFound": "Aucun chapitre trouvé",
+    "@noChaptersFound": {
+        "description": "Text to show that the Chapter list is empty in Manga details Screen"
+    },
+    "noDownloads": "Aucun téléchargement",
+    "@noDownloads": {
+        "description": "Text to show that there is no active downloads in Downloads Screen"
+    },
+    "noMangaFound": "Aucun manga trouvé",
+    "@noMangaFound": {
+        "description": "Text to show that the Manga list is empty"
+    },
+    "noOfChapters": "{count} chapitres",
+    "@noOfChapters": {
+        "description": "Title text to show the number of chapters in the Manga details screen",
+        "placeholders": {
+            "count": {
+                "example": "23",
+                "type": "int"
+            }
+        }
+    },
+    "noResultFound": "Aucun résultat trouvé",
+    "@noResultFound": {
+        "description": "Text to show that no results found for the given search query"
+    },
+    "nsfw": "Afficher les extensions et les sources avec du contenu pour adultes",
+    "@nsfw": {
+        "description": "Switch text to show/hide the nsfw extensions"
+    },
+    "nsfw18": "18+",
+    "@nsfw18": {
+        "description": "18+ tag Text to show in extensions list"
+    },
+    "readerModeContinuousHorizontalRTL": "Horizontal continu (De droite à gauche, hérité)",
+    "@readerModeContinuousHorizontalRTL": {
+        "description": "Radio button text for Reader Mode Type - Continuous Horizontal (RTL)"
+    },
+    "readerModeContinuousVertical": "Bande continue avec espaces",
+    "@readerModeContinuousVertical": {
+        "description": "Radio button text for Reader Mode Type - Continuous Vertical"
+    },
+    "readerModeDefaultReader": "Par défaut",
+    "@readerModeDefaultReader": {
+        "description": "Radio button text for Reader Mode Type - Default"
+    },
+    "readerModeSingleHorizontalLTR": "Paginé (de gauche à droite)",
+    "@readerModeSingleHorizontalLTR": {
+        "description": "Radio button text for Reader Mode Type - Single Horizontal (LTR)"
+    },
+    "readerModeSingleHorizontalRTL": "Paginé (de droite à gauche)",
+    "@readerModeSingleHorizontalRTL": {
+        "description": "Radio button text for Reader Mode Type - Single Horizontal (RTL)"
+    },
+    "readerModeSingleVertical": "Paginé (vertical)",
+    "@readerModeSingleVertical": {
+        "description": "Radio button text for Reader Mode Type - Single Vertical"
+    },
+    "readerModeWebtoon": "Bande continue",
+    "@readerModeWebtoon": {
+        "description": "Radio button text for Reader Mode Type - Webtoon"
+    },
+    "readerNavigationLayout": "Zones tactiles",
+    "@readerNavigationLayout": {
+        "description": "Popup title and Button text of Reader Navigation Layout popup"
+    },
+    "readerNavigationLayoutDefault": "Par défaut",
+    "@readerNavigationLayoutDefault": {
+        "description": "Radio button text for Reader Navigation Layout - Default"
+    },
+    "readerNavigationLayoutDisabled": "Désactivée",
+    "@readerNavigationLayoutDisabled": {
+        "description": "Radio button text for Reader Navigation Layout - Disabled"
+    },
+    "readerNavigationLayoutKindlish": "Façon Kindle",
+    "@readerNavigationLayoutKindlish": {
+        "description": "Radio button text for Reader Navigation Layout - Kindle-ish"
+    },
+    "readerNavigationLayoutLShaped": "En forme de L",
+    "@readerNavigationLayoutLShaped": {
+        "description": "Radio button text for Reader Navigation Layout - L Shaped"
+    },
+    "readerNavigationLayoutRightAndLeft": "À droite et à gauche",
+    "@readerNavigationLayoutRightAndLeft": {
+        "description": "Radio button text for Reader Navigation Layout - Right And Left"
+    },
+    "readerPadding": "Marges du lecteur",
+    "@readerPadding": {
+        "description": "Slider title text for Reader Padding"
+    },
+    "refresh": "Actualiser",
+    "@refresh": {
+        "description": "Refresh button text"
+    },
+    "reset": "Réinitialiser",
+    "@reset": {
+        "description": "Button text of reset button in source filters"
+    },
+    "restoreBackupTitle": "Restaurer la sauvegarde",
+    "@restoreBackupTitle": {
+        "description": "Button text to create backup"
+    },
+    "restored": "Sauvegarde restaurée.",
+    "@restored": {
+        "description": "Toast Text to show that the backup has been restored"
+    },
+    "restoring": "Restauration de la sauvegarde",
+    "@restoring": {
+        "description": "Toast Text to show that the backup is restoring"
+    },
+    "versionAvailable": "Version {version} disponible pour {app}",
+    "@versionAvailable": {
+        "description": "Text to show that there is an update to App/Server",
+        "placeholders": {
+            "app": {
+                "example": "Server",
+                "type": "String"
+            },
+            "version": {
+                "example": "v0.4.2",
+                "type": "String"
+            }
+        }
+    },
+    "webUI": "Ouvrir dans le navigateur",
+    "@webUI": {
+        "description": "Button text to open in web UI"
+    },
+    "webView": "WebView",
+    "@webView": {
+        "description": "Button text to open manga website"
+    },
+    "whatsNew": "Nouveautés",
+    "@whatsNew": {
+        "description": "Button text to open whats new page of app in web"
+    },
+    "about": "À propos",
+    "@about": {
+        "description": "Screen title and Button text of About screen"
+    },
+    "appLanguage": "Langue de l'appli",
+    "@appLanguage": {
+        "description": "Popup title and Button text to change App Language"
+    },
+    "createBackupTitle": "Créer une sauvegarde",
+    "@createBackupTitle": {
+        "description": "Button text to create backup"
+    },
+    "credentials": "Identifiants",
+    "@credentials": {
+        "description": "Popup title and Button text to enter Authentication credentials"
+    },
+    "defaultCategory": "Catégorie par défaut lors de l'ajout d'un nouveau manga à la bibliothèque",
+    "@defaultCategory": {
+        "description": "Checkbox description when creating a Category to add manga to the Category by Default"
+    },
+    "displayMode": "Mode d'affichage",
+    "@displayMode": {
+        "description": "Radio Group title to change manga Cover display in Library and Source Screens"
+    },
+    "authType": "Type d'authentification",
+    "@authType": {
+        "description": "Popup title and Button text to change App Authentication"
+    },
+    "badges": "Badges",
+    "@badges": {
+        "description": "Checkbox Group title to enable Badges on manga Cover in Library Screen"
+    },
+    "appearance": "Apparence",
+    "@appearance": {
+        "description": "Screen title and Button text of Appearance screen"
+    },
+    "authTypeNone": "Aucune",
+    "@authTypeNone": {
+        "description": "Radio button text for no Authentication"
+    },
+    "buildTime": "Heure de compilation",
+    "@buildTime": {
+        "description": "Text title to show build time of Server in About Screen"
+    },
+    "displayModeDescriptiveList": "Liste descriptive",
+    "@displayModeDescriptiveList": {
+        "description": "Radio button text for Manga Cover display mode - Descriptive List"
+    },
+    "displayModeGrid": "Grille",
+    "@displayModeGrid": {
+        "description": "Radio button text for Manga Cover display mode - Grid"
+    },
+    "displayModeList": "Liste",
+    "@displayModeList": {
+        "description": "Radio button text for Manga Cover display mode - List"
+    },
+    "authTypeBasic": "Authentification basique",
+    "@authTypeBasic": {
+        "description": "Radio button text for the Basic Authentication type"
+    },
+    "backup": "Sauvegarde et restauration",
+    "@backup": {
+        "description": "Screen title and Button text of Backup & Restore screen"
+    },
+    "errorExtension": "Impossible de trouver l'extension sélectionnée",
+    "@errorExtension": {
+        "description": "Error Description to show when user selected unknown extension from list"
+    },
+    "installing": "Installation",
+    "@installing": {
+        "description": "Button text to show that the extension is installing"
+    },
+    "mangaStatusCompleted": "Terminé",
+    "@mangaStatusCompleted": {
+        "description": "Text to show Manga Status Completed in Manga details screen"
+    },
+    "installingExtension": "Installation de l'extension",
+    "@installingExtension": {
+        "description": "Toast text to show that the extension is installing"
+    },
+    "mangaGridSize": "Taille de la grille des mangas",
+    "@mangaGridSize": {
+        "description": "Popup title and Button text to change Manga Grid size"
+    },
+    "mangaSortAlphabetical": "Alphabétique",
+    "@mangaSortAlphabetical": {
+        "description": "Radio button text for Manga sort Type - Alphabetical"
+    },
+    "mangaSortDateAdded": "Date d'ajout",
+    "@mangaSortDateAdded": {
+        "description": "Radio button text for Manga sort Type - Date Added"
+    },
+    "mangaStatusCancelled": "Annulé",
+    "@mangaStatusCancelled": {
+        "description": "Text to show Manga Status Cancelled in Manga details screen"
+    },
+    "moveToBottom": "Déplacer en bas",
+    "@moveToBottom": {
+        "description": "Button text to move download/category to the bottom of list"
+    },
+    "moveToTop": "Déplacer en haut",
+    "@moveToTop": {
+        "description": "Button text to move download/category to the top of list"
+    },
+    "password": "Mot de passe",
+    "@password": {
+        "description": "Title text for password field"
+    },
+    "noSourcesFound": "Aucune source trouvée",
+    "@noSourcesFound": {
+        "description": "Text to show that the Source list is empty"
+    },
+    "noUpdatesFound": "Aucune mise à jour trouvée",
+    "@noUpdatesFound": {
+        "description": "Toast Text to show that there are no Updates available"
+    },
+    "pause": "Mettre en pause",
+    "@pause": {
+        "description": "Button text to pause downloads"
+    },
+    "noUpdatesAvailable": "Vous utilisez la dernière version",
+    "@noUpdatesAvailable": {
+        "description": "Text to show that the user is using the latest version of the app"
+    },
+    "numSelected": "{num} sélectionné(s)",
+    "@numSelected": {
+        "description": "Title text to show the number of chapters selected in the Manga details screen and Updates screen",
+        "placeholders": {
+            "num": {
+                "example": "23",
+                "type": "int"
+            }
+        }
+    },
+    "obsolete": "Obsolète",
+    "@obsolete": {
+        "description": "Text to show that the extension has become Obsolete"
+    },
+    "page": "Page : {number}",
+    "@page": {
+        "description": "Text to show the last read Page number of the chapter in Manga details screen",
+        "placeholders": {
+            "number": {
+                "example": "23",
+                "type": "int"
+            }
+        }
+    },
+    "readerMode": "Mode de lecture",
+    "@readerMode": {
+        "description": "Popup title and Button text of Reader Mode popup"
+    },
+    "reader": "Lecteur",
+    "@reader": {
+        "description": "Screen title and Button text of Reader screen"
+    },
+    "searchingForUpdates": "Recherche de mises à jour",
+    "@searchingForUpdates": {
+        "description": "Toast Text for searching for updates of the App/Server"
+    },
+    "readerModeContinuousHorizontalLTR": "Horizontal continu (De gauche à droite, hérité)",
+    "@readerModeContinuousHorizontalLTR": {
+        "description": "Radio button text for Reader Mode Type - Continuous Horizontal (LTR)"
+    },
+    "settings": "Paramètres",
+    "@settings": {
+        "description": "Screen title and Button text of Settings screen"
+    },
+    "updateCompleted": "Mise à jour terminée",
+    "@updateCompleted": {
+        "description": "Button text to show that extension update is completed"
+    },
+    "resume": "Reprendre",
+    "@resume": {
+        "description": "Button Text to resume Chapter reading/downloading"
+    },
+    "serverUrl": "URL du serveur",
+    "@serverUrl": {
+        "description": "Popup title and Button text to update Server Url"
+    },
+    "retry": "Réessayer",
+    "@retry": {
+        "description": "Retry Button Text"
+    },
+    "search": "Rechercher",
+    "@search": {
+        "description": "Search field hint Text"
+    },
+    "server": "Serveur",
+    "@server": {
+        "description": "Text title for the server in About screen"
+    },
+    "serverUrlHintText": "URL du serveur",
+    "@serverUrlHintText": {
+        "description": "Text Filed hint text to update Server Url"
+    },
+    "serverVersion": "Version du serveur",
+    "@serverVersion": {
+        "description": "Text title for the current version of the Server in About screen"
+    },
+    "sourceTypeFilter": "Filtrer",
+    "@sourceTypeFilter": {
+        "description": "Tab text Filter for source screen type"
+    },
+    "sourceTypeLatest": "Le plus récent",
+    "@sourceTypeLatest": {
+        "description": "Tab text Latest for source screen type"
+    },
+    "start": "Commencer",
+    "@start": {
+        "description": "Button text start reading the manga"
+    },
+    "unknownSource": "Source inconnue",
+    "@unknownSource": {
+        "description": "Text to show unknown Source in Manga details screen"
+    },
+    "updates": "Mises à jour",
+    "@updates": {
+        "description": "Screen title and Button text of Updates screen"
+    },
+    "userName": "Nom d'utilisateur",
+    "@userName": {
+        "description": "Title text for User Name field"
+    },
+    "save": "Enregistrer",
+    "@save": {
+        "description": "Save Button Text"
+    },
+    "sort": "Trier",
+    "@sort": {
+        "description": "title of sort Tab across the app"
+    },
+    "source": "Source",
+    "@source": {
+        "description": "Screen title and Button text of source screen"
+    },
+    "sourceTypePopular": "Populaire",
+    "@sourceTypePopular": {
+        "description": "Tab text Popular for source screen type"
+    },
+    "sources": "Sources",
+    "@sources": {
+        "description": "title of Sources Tab in Browse Screen"
+    },
+    "uninstall": "Désinstaller",
+    "@uninstall": {
+        "description": "Button text to Uninstall the extension"
+    },
+    "unknownAuthor": "Auteur inconnu",
+    "@unknownAuthor": {
+        "description": "Text to show unknown author in Manga details screen"
+    },
+    "themeModeDark": "Sombre",
+    "@themeModeDark": {
+        "description": "Radio button text for App theme - Dark"
+    },
+    "themeModeLight": "Clair",
+    "@themeModeLight": {
+        "description": "Radio button text for App theme - Light"
+    },
+    "themeModeSystem": "Système",
+    "@themeModeSystem": {
+        "description": "Radio button text for App theme - System"
+    },
+    "uninstalling": "Désinstallation",
+    "@uninstalling": {
+        "description": "Button text to show that the extension is uninstalling"
+    },
+    "unread": "Non lu",
+    "@unread": {
+        "description": "Checkbox text to unread bookmarked manga/chapters across app"
+    },
+    "updating": "Mise à jour en cours",
+    "@updating": {
+        "description": "Button text to show that the extension is updating"
+    },
+    "update": "Mettre à jour",
+    "@update": {
+        "description": "Button text to update the extension"
+    },
+    "readerNavigationLayoutEdge": "Bord",
+    "@readerNavigationLayoutEdge": {
+        "description": "Radio button text for Reader Navigation Layout - Edge"
+    },
+    "readerNavigationLayoutInvert": "Inverser les zones tactiles",
+    "@readerNavigationLayoutInvert": {
+        "description": "Switch title to invert Tap to scroll in reader screen"
+    },
+    "serverPort": "Port du serveur",
+    "@serverPort": {
+        "description": "Popup title and Button text to update Server Port"
+    },
+    "noServerFound": "Aucun serveur trouvé sur votre réseau local",
+    "@noServerFound": {
+        "description": "Text to show that no Server found in locale network"
+    },
+    "findServer": "Trouver",
+    "@findServer": {
+        "description": "Button text of Find Server"
+    },
+    "scanlators": "Scanlators",
+    "@scanlators": {
+        "description": "Title text for Scanlators"
+    },
+    "daysAgo": "{days, plural, =1{Il y a 1 jour} other{Il y a {days} jours}}",
+    "@daysAgo": {
+        "description": "Days ago text to show the release date of manga"
+    },
+    "readerSwipeChapterToggle": "Activer/désactiver le défilement par balayage",
+    "@readerSwipeChapterToggle": {
+        "description": "Switch title to toggle `swipe to change chapter` in reader screen"
+    },
+    "today": "Aujourd'hui",
+    "@today": {
+        "description": "Today Text to show the release date of manga"
+    },
+    "readerSwipeChapterToggleDescription": "Activer/désactiver le changement de chapitre par balayage",
+    "@readerSwipeChapterToggleDescription": {
+        "description": "Switch tile description for, toggle `swipe to change chapter` in reader screen"
+    },
+    "reload": "Recharger",
+    "@reload": {
+        "description": "Reload button text"
+    },
+    "readerOverlay": "Superposition initiale du lecteur",
+    "@readerOverlay": {
+        "description": "Toggle subtile text for Initial Reader Overlay"
+    },
+    "pinchToZoom": "Pincer pour zoomer",
+    "@pinchToZoom": {
+        "description": "Switch title to enable pinch to zoom in reader screen"
+    },
+    "quickSearch": "Recherche rapide",
+    "@quickSearch": {
+        "description": "Screen title and Button text of Quick Search screen"
+    },
+    "readerOverlaySubtitle": "Affiche le titre et les paramètres rapides lors de l'ouverture d'un chapitre",
+    "readerVolumeTap": "Boutons de réglage du volume",
+    "@readerVolumeTap": {
+        "description": "Switch button text for Reader Page Navigation with Volume Tap"
+    },
+    "readerVolumeTapInvert": "Inverser les boutons de réglage du volume",
+    "@readerVolumeTapInvert": {
+        "description": "Switch button text to invert Volume Tap "
+    },
+    "remove": "Supprimer",
+    "@remove": {
+        "description": "Remove Button text"
+    },
+    "removeFromLibrary": "Supprimer de la bibliothèque",
+    "@removeFromLibrary": {
+        "description": "Remove From Library Popup text"
+    },
+    "selectInBetween": "Sélectionner entre les deux",
+    "@selectInBetween": {
+        "description": "Toast Text for selecting chapters in between first and last Chapters"
+    },
+    "selectNext10": "Sélectionner les 10 suivants",
+    "@selectNext10": {
+        "description": "Toast Text for selecting next 10 chapters"
+    },
+    "selectUnread": "Sélectionner les non lus",
+    "@selectUnread": {
+        "description": "Popup Text for selecting unread chapters"
+    },
+    "yesterday": "Hier",
+    "@yesterday": {
+        "description": "Yesterday Text to show the release date of manga"
+    },
+    "advanced": "Avancé",
+    "animatePageTransitions": "Animer les transitions de page",
+    "authTypeSimpleLogin": "Connexion simple",
+    "authLogout": "Se déconnecter",
+    "authentication": "Authentification",
+    "autoDownload": "Téléchargement automatique",
+    "autoDownloadNewChapters": "Télécharger les nouveaux chapitres",
+    "autoDownloadCategories": "Catégories",
+    "centerMarginNone": "Aucun(e)",
+    "cropBorders": "Rogner les bordures",
+    "imageScaleType": "Type de mise à l'échelle",
+    "imageScaleTypeFitHeight": "Ajuster à la hauteur",
+    "imageScaleTypeFitScreen": "Ajuster à l'écran",
+    "imageScaleTypeFitWidth": "Ajuster à la largeur",
+    "imageScaleTypeOriginalSize": "Taille originale",
+    "imageScaleTypeSmartFit": "Ajustement intelligent",
+    "imageScaleTypeStretch": "Étirer",
+    "navigateToPan": "Panoramique des images larges",
+    "pageLayoutSinglePage": "Page unique",
+    "readerForThisSeries": "Pour cette série",
+    "showTapZonesOverlay": "Afficher la disposition des zones tactiles",
+    "showTapZonesOverlaySubtitle": "Affichage bref à l'ouverture du lecteur",
+    "readerGroupDisplay": "Affichage",
+    "readerGroupPagerViewer": "Paginé",
+    "readerGroupReading": "En cours",
+    "readerSectionReadingMode": "Mode de lecture",
+    "readerSectionTapInvert": "Inverser les zones tactiles",
+    "readerSectionTapZones": "Zones tactiles",
+    "rotateWidePagesToFit": "Pivoter les pages larges pour les adapter",
+    "splitWidePages": "Scinder les pages larges",
+    "alwaysShowChapterTransition": "Toujours afficher la transition entre les chapitres",
+    "backgroundColorBlack": "Noir",
+    "backgroundColorGray": "Gris",
+    "backgroundColorWhite": "Blanc",
+    "flashColorBlack": "Noir",
+    "flashColorWhite": "Blanc",
+    "flashColorWhiteBlack": "Blanc et Noir",
+    "flashDuration": "Durée du flash",
+    "flashEvery": "Flash toutes les",
+    "flashOnPageChange": "Flash lors du changement de page",
+    "flashWith": "Flash avec",
+    "readerBackgroundColor": "Couleur de fond",
+    "readerFullscreen": "Plein écran",
+    "showActionsOnLongTap": "Afficher les actions en appuyant longuement",
+    "showContentInCutoutArea": "Afficher du contenu dans la zone d'encoche",
+    "showPageNumber": "Afficher le numéro de page",
+    "automaticallyRefreshMetadata": "Actualiser automatiquement les métadonnées",
+    "automaticallyRefreshMetadataSubtitle": "Vérifier s'il y a une nouvelle couverture ou synopsis lors des mises à jour de la bibliothèque",
+    "backupAndRestore": "Sauvegarde et restauration",
+    "backupCleanup": "Nettoyage des sauvegardes",
+    "backupInterval": "Intervalle de sauvegarde",
+    "backupLocation": "Emplacement des sauvegardes",
+    "backupLocationDescription": "Dossier sur le serveur où les sauvegardes automatiques sont enregistrées.",
+    "backupTime": "Heure de sauvegarde",
+    "categoryNumberOfItems": "Afficher le nombre d'éléments",
+    "categoryTabs": "Afficher les onglets des catégories",
+    "showHiddenCategories": "Afficher les catégories masquées",
+    "smallerTapZones": "Zones tactiles plus petites",
+    "autoScroll": "Défilement automatique",
+    "continueReadingButton": "Bouton \"Reprendre la lecture\"",
+    "languageBadge": "Langue",
+    "sourceBadge": "Icône source",
+    "chapterDownloadLimit": "Limite de téléchargement de chapitres",
+    "chapterDownloadLimitDesc": "Limiter le nombre de nouveaux chapitres à télécharger.",
+    "chapterDisplayChapterNumber": "Numéro de chapitre",
+    "chapterDisplaySourceTitle": "Titre de la source",
+    "chapterSortAlphabetical": "Alphabétique",
+    "chapterSortChapterNumber": "Par numéro de chapitre",
+    "cloudflareBypass": "Contournement Cloudflare",
+    "back": "Précédent",
+    "next": "Suivant",
+    "onboardingSkip": "Passer",
+    "onboardingAuthModeSimple": "Connexion simple",
+    "onboardingAuthModeUi": "Connexion UI",
+    "justNow": "À l'instant",
+    "defaultCategoryOnAdd": "Catégorie par défaut",
+    "alwaysAsk": "Toujours demander",
+    "setCategories": "Définir les catégories",
+    "ok": "OK",
+    "deleteChaptersConfirm": "Êtes-vous sûr de vouloir supprimer les chapitres sélectionnés ?",
+    "deleteChapterAfterManuallyMarkedRead": "Supprimer le chapitre après l'avoir manuellement marqué comme lu",
+    "deleteFinishedChaptersWhileReading": "Supprimer les chapitres terminés pendant la lecture",
+    "allowDeletingBookmarkedChapters": "Permettre la suppression des chapitres ayant un marque-page",
+    "deleteWhileReadingDisabled": "Désactivé",
+    "deleteWhileReadingLastRead": "Dernier chapitre lu",
+    "deleteWhileReadingSecondToLast": "Avant-dernier chapitre lu",
+    "deleteWhileReadingThirdToLast": "Troisième chapitre avant le dernier lu",
+    "deleteWhileReadingFourthToLast": "Quatrième chapitre avant le dernier lu",
+    "deleteWhileReadingFifthToLast": "Cinquième chapitre avant le dernier lu",
+    "displayModeComfortableGrid": "Grille espacée",
+    "displayModeCompactGrid": "Grille compacte",
+    "displayModeCoverOnly": "Grille avec couverture uniquement",
+    "filterStateExcluded": "Exclusions",
+    "filterOptionDownloaded": "Téléchargés",
+    "filterOptionUnread": "Non lus",
+    "filterOptionRead": "Lus",
+    "filterOptionStarted": "Commencés",
+    "filterOptionBookmarked": "Avec marque-page",
+    "filterOptionFinished": "Terminé",
+    "filterHeaderLibrary": "Bibliothèque",
+    "filterOptionInLibrary": "Dans la bibliothèque",
+    "unreadBadgeModeHidden": "Masquer",
+    "groupStyleTabs": "Onglets",
+    "downloadAllChapters": "Tout",
+    "downloadLocation": "Emplacement de téléchargement",
+    "downloadLocationHint": "Dossier sur le serveur où les téléchargements sont enregistrés.",
+    "downloading": "En cours de téléchargement",
+    "downloadNextChapter": "Chapitre suivant",
+    "downloadUnreadChapters": "Non lus",
+    "incognitoMode": "Mode navigation privée",
+    "incognitoModeDescription": "Suspend l'historique de lecture",
+    "enableSocksProxy": "Utiliser un proxy SOCKS",
+    "error": "Erreur",
+    "excludeEntryWithUnreadChapters": "Ignorer les téléchargements automatiques de chapitres pour les entrées avec des chapitres non lus",
+    "flareSolverrRequestTimeout": "Délai d'expiration de la demande FlareSolverr",
+    "flareSolverrServerUrl": "URL du serveur FlareSolverr",
+    "flareSolverrSessionName": "Nom de la session FlareSolverr",
+    "flareSolverrSessionTTL": "TTL (durée de vie) de session FlareSolverr",
+    "includeCategories": "Catégories",
+    "includeChapters": "Chapitres",
+    "includeHistory": "Historique",
+    "includeTracking": "Suivi",
+    "includeClientData": "Données du client",
+    "appThemeTitle": "Thème",
+    "appThemeCustom": "Personnalisé",
+    "customFilter": "Filtre personnalisé",
+    "customBrightness": "Luminosité personnalisée",
+    "customColorFilter": "Filtre de couleur personnalisé",
+    "colorFilterRed": "Rouge",
+    "colorFilterGreen": "Vert",
+    "colorFilterBlue": "Bleu",
+    "colorFilterBlendMode": "Mode de filtrage via couleurs mélangées",
+    "colorFilterModeDefault": "Par défaut",
+    "colorFilterModeMultiply": "Produit",
+    "colorFilterModeScreen": "Écran",
+    "colorFilterModeOverlay": "Superposition",
+    "colorFilterModeLighten": "Éclaircir",
+    "colorFilterModeDarken": "Obscurcir",
+    "grayscale": "Niveaux de gris",
+    "invertedColors": "Inversé",
+    "localSourceLocation": "Emplacement de la source locale",
+    "localSourceLocationDescription": "Dossier sur le serveur où sont conservés les fichiers sources locaux.",
+    "mangaSortLastChapterDate": "Chapitre le plus récent",
+    "mangaSortLastUpdated": "Date de récupération du chapitre",
+    "mangaSortRandom": "Aléatoire",
+    "mangaSortTrackerScore": "Évaluation de l'appli de suivi",
+    "mangaSortTotalChapters": "Nombre total de chapitres",
+    "soon": "Bientôt",
+    "smartUpdate": "Mise à jour intelligente",
+    "none": "Aucun(e)",
+    "parallelSourceRequest": "Requêtes parallèles de source",
+    "all": "Tout",
+    "hasResults": "A des résultats",
+    "pinSource": "Épingler la source",
+    "doubleTapToZoom": "Appuyez deux fois pour zoomer",
+    "disableZoomOut": "Désactiver le zoom arrière",
+    "disableZoomIn": "Désactiver le zoom avant",
+    "unpinSource": "Désépingler la source",
+    "queued": "En file d'attente",
+    "readerModeChipDefault": "Par défaut",
+    "readerModeChipLongStripGaps": "Bande continue avec espaces",
+    "readerModeChipPagedLtr": "Paginé (de gauche à droite)",
+    "readerModeChipPagedRtl": "Paginé (de droite à gauche)",
+    "readerModeChipPagedVertical": "Paginé (vertical)",
+    "readerOrientationDefault": "Par défaut",
+    "readerOrientationFree": "Libre",
+    "readerOrientationLandscape": "Paysage",
+    "readerOrientationLockedLandscape": "Verrouillé en paysage",
+    "readerOrientationLockedPortrait": "Verrouillé en portrait",
+    "readerOrientationReversePortrait": "Portrait inversé",
+    "readerTapInvertBoth": "Les deux",
+    "readerTapInvertNone": "Non",
+    "readerKeepScreenOn": "Garder l'écran allumé",
+    "migrate": "Migrer",
+    "migrationListTitle": "Migrer",
+    "migrationListNoMatch": "Aucune correspondance trouvée",
+    "migrationSearchManually": "Rechercher manuellement",
+    "migrationSkip": "Passer",
+    "migrationMigrateNow": "Migrer maintenant",
+    "migrationCopyNow": "Copier maintenant",
+    "migrationSelectNone": "Ne rien sélectionner",
+    "migrationSelectAllSources": "Sélectionner tout",
+    "migrationContinue": "Continuer",
+    "migrationSearchForSource": "Rechercher des sources",
+    "migrationSelectedHeader": "Sélectionné",
+    "migrationAvailableHeader": "Disponible",
+    "migrationDataToMigrateHeader": "Données à migrer",
+    "migrationObsoleteSource": "Obsolète",
+    "migrationInvertSelection": "Inverser",
+    "migrationActionMigrate": "Migrer",
+    "migrationActionCopy": "Copier",
+    "libraryUpdateErrors": "Erreurs de mise à jour de la bibliothèque",
+    "notificationDownloadsPausedTitle": "Téléchargements en pause",
+    "notificationAppUpdateTitle": "Mise à jour disponible",
+    "notificationExtensionUpdateTitle": "Mises à jour d'extensions",
+    "notificationIncognitoTitle": "Mode navigation privée",
+    "notificationActionMarkRead": "Marquer comme lu",
+    "notificationActionView": "Voir les chapitres",
+    "notificationActionDownload": "Télécharger",
+    "notificationsHideContent": "Cacher le contenu des notifications",
+    "noResultsFound": "Aucun résultat trouvé",
+    "webtoonScaleTypeFitScreen": "Adapter à l'écran",
+    "webtoonScaleTypeOriginalSize": "Taille originale",
+    "restore": "Restaurer",
+    "retryAll": "Tout réessayer",
+    "saveAsCBZArchive": "Enregistrer en tant qu'archive CBZ",
+    "serverAddress": "Adresse du serveur",
+    "serverBindings": "Bindings du serveur",
+    "skipUpdatingEntries": "Ignorer la mise à jour des entrées",
+    "socksHost": "Hôte SOCKS",
+    "socksPassword": "Mot de passe SOCKS",
+    "socksPort": "Port SOCKS",
+    "socksProxy": "Proxy SOCKS",
+    "socksUserName": "Nom d'utilisateur SOCKS",
+    "socksVersion": "Version SOCKS",
+    "systemTrayIcon": "Afficher l'icône dans la barre d'état système",
+    "thatHaventBeenStarted": "Qui n'ont pas été commencées",
+    "upcoming": "À venir",
+    "unifiedSearchLibrarySection": "Bibliothèque",
+    "updatesGroupingModeDisabled": "Désactivé",
+    "withUnreadChapter": "Avec chapitre(s) non lu(s)",
+    "recentlyRead": "Lu récemment",
+    "history": "Historique",
+    "offlineDownloadsSection": "Téléchargements",
+    "downloadsServerTab": "Serveur",
+    "tracking": "Suivi",
+    "copyToClipboard": "Copier dans le presse-papier",
+    "copiedToClipboard": "Copié dans le presse-papier",
+    "updateProgressAfterReading": "Mettre à jour la progression après lecture",
+    "trackers": "Applis de suivi",
+    "logIn": "Se connecter",
+    "logOut": "Se déconnecter",
+    "addTracking": "Ajouter le suivi",
+    "track": "Suivre",
+    "trackPrivately": "Suivre en privé",
+    "trackStatus": "Statut",
+    "trackScore": "Évaluation",
+    "trackStartDate": "Date de début",
+    "trackFinishDate": "Date de fin",
+    "trackMarkPrivate": "Suivre en privé",
+    "trackMarkPublic": "Suivre publiquement",
+    "filterTracked": "Suivis",
+    "copyImageToClipboard": "Copier",
+    "zoomStartAutomatic": "Automatique",
+    "zoomStartCenter": "Au milieu",
+    "zoomStartLeft": "À gauche",
+    "zoomStartRight": "À droite",
+    "hotkeysReaderSection": "Lecteur",
+    "hotkeyOpenSearch": "Rechercher",
+    "hotkeyReaderPrevPage": "Page précédente",
+    "hotkeyReaderNextPage": "Page suivante",
+    "hotkeyReaderPrevChapter": "Chapitre précédent",
+    "hotkeyReaderNextChapter": "Chapitre suivant",
+    "hotkeyReaderToggleMenu": "Afficher/Masquer le menu",
+    "extensionStores": "Magasins d'extensions",
+    "addExtensionStore": "Ajouter un magasin d'extension",
+    "storeIndexUrl": "URL de l'index du magasin",
+    "extensionStoreAlreadyExists": "Ce magasin d'extensions existe déjà",
+    "processing": "Traitement…",
+    "removeExtensionStore": "Supprimer le magasin d'extensions",
+    "extensionStoresEmpty": "Vous n'avez pas encore ajouté de magasin d'extensions",
+    "add": "Ajouter",
+    "unknownScanlator": "Inconnu",
+    "possibleDuplicatesTitle": "Doublons potentiels",
+    "actionAddAnyway": "Ajouter quand même",
+    "duplicateAllowAll": "Tout autoriser",
+    "duplicateSkipIt": "L'ignorer",
+    "duplicateSkipAll": "Ignorer tout",
+    "actionShowEntry": "Afficher l'entrée",
+    "duplicatedEntries": "Entrées en doublon",
+    "checkDescription": "Vérifier la description",
+    "offlineChaptersScreenTitle": "Chapitres téléchargés",
+    "offlineChaptersDownloadedSection": "Téléchargés",
+    "offlineChapterRetry": "Réessayer",
+    "offlineChaptersQueued": "En file d'attente",
+    "offlineRecoveryRead": "Lus",
+    "automaticBackup": "Sauvegarde automatisée",
+    "smoothAutoScroll": "Défilement automatique fluide",
+    "readerGroupWebtoonViewer": "Bande continue",
+    "readerModeChipLongStrip": "Bande continue",
+    "readerGroupNavigation": "Navigation",
+    "possibleDuplicatesBody": "Vous avez des entrées dans votre bibliothèque avec un nom similaire.\n\nSélectionnez une entrée pour la migrer ou ajoutez la nouvelle quand même.",
+    "notificationsWifiOnly": "Uniquement via Wi-Fi",
+    "updatingLibrary": "Mise à jour de la bibliothèque…",
+    "withCompletedStatus": "Avec le statut \"Terminé\"",
+    "scrollAmountTiny": "Minuscule",
+    "scrollAmountSmall": "Petit",
+    "scrollAmountMedium": "Moyen",
+    "longStripWidthLimitUnitPixels": "px",
+    "webtoonScaleTypeRatio16to9": "16:9",
+    "webtoonScaleTypeRatio20to9": "20:9",
+    "webtoonScaleTypeRatio3to2": "3:2",
+    "webtoonScaleTypeRatio4to3": "4:3",
+    "flashDurationMs": "{ms} ms",
+    "notificationChapterSingle": "Chapitre {number}",
+    "notificationChapterSingleAndMore": "Chapitre {number} et {count} de plus",
+    "notificationChaptersMultiple": "Chapitres {numbers}",
+    "smartUpdateExpected": "De nouveaux chapitres devraient sortir dans environ {predicted}, vérification tous les {interval} environ.",
+    "removeExtensionStoreBody": "Supprimer \"{name}\" ?\n{url}",
+    "trackRemoveAlsoOnRemote": "Supprimer également de {trackerName}",
+    "libraryLastUpdated": "Dernière mise à jour de la bibliothèque : {time}",
+    "libraryUpdateErrorsCount": "Erreurs de mise à jour de la bibliothèque ({count})",
+    "nStores": "{count, plural, =1{1 magasin} other{{count} magasins}}",
+    "invertSplitPagesPlacement": "Inverser le placement des pages scindées",
+    "pageLayoutDoublePages": "Double-page",
+    "unreadBadgeMode": "Badge \"non lus\"",
+    "showUpdateProgressBanner": "Afficher la bannière de progression de mise à jour",
+    "migrationHideUnmatched": "Masquer les entrées sans correspondance",
+    "migrationHideWithoutUpdates": "Masquer les entrées sans nouveaux chapitres",
+    "offlineStorageUsage": "Utilisation du stockage",
+    "updateProgressManualMarkRead": "Mettre à jour la progression lorsque marqué comme lu",
+    "noMoreChaptersAhead": "Il n'y a pas de chapitre suivant",
+    "accountPermissionDenied": "Votre compte n'a pas l'autorisation d'effectuer cette action.",
+    "migrationIdentityUnavailable": "Connectez-vous à votre serveur et identifiez-vous avant de commencer à migrer.",
+    "accountSettingsUnavailable": "Impossible de vérifier les paramètres du compte. Reconnectez-vous et réessayez.",
+    "manageSettingsPermissionRequired": "Vous avez besoin d'une autorisation pour gérer les paramètres du serveur.",
+    "authTypeUiLogin": "Connexion UI (recommandé)",
+    "@authTypeUiLogin": {
+        "description": "Radio button text for Suwayomi server's ui_login (JWT) auth mode, marked as recommended"
+    },
+    "authReverseProxyHelp": "Configurez votre proxy inverse pour transmettre les requêtes et laissez Suwayomi gérer l'authentification.",
+    "@authReverseProxyHelp": {
+        "description": "Helper text under the login fields explaining how to use Sorayomi with a reverse proxy in front of Suwayomi"
+    },
+    "authTestConnection": "Tester la connexion",
+    "@authTestConnection": {
+        "description": "Button text for testing the entered credentials against the server"
+    },
+    "authTestConnectionSuccess": "Connecté.",
+    "@authTestConnectionSuccess": {
+        "description": "Success toast text after Test Connection succeeds"
+    },
+    "authTestConnectionFailedNetwork": "Impossible de joindre le serveur. Vérifiez l'URL et la connexion.",
+    "@authTestConnectionFailedNetwork": {
+        "description": "Error message when Test Connection cannot reach the server"
+    },
+    "settingsSearchHint": "Paramètres de recherche",
+    "authTestConnectionFailedAuth": "Échec de la connexion. Vérifiez le nom d'utilisateur et le mot de passe.",
+    "@authTestConnectionFailedAuth": {
+        "description": "Error message when Test Connection reaches the server but credentials are rejected"
+    },
+    "authTestConnectionFailedMode": "Le serveur n'est probablement pas dans le mode d'authentification sélectionné. Vérifiez le paramètre authMode du serveur.",
+    "@authTestConnectionFailedMode": {
+        "description": "Error message when Test Connection succeeds at login but the server appears to be in a different auth mode"
+    },
+    "authBrowserSessionUnverified": "Le serveur n'a pas confirmé votre session de navigateur. Vérifiez le mode d'authentification et la connexion. Pour \"Connexion simple\", servez Tsumiru depuis le même site que votre serveur.",
+    "authTestConnectionFailedShape": "Le serveur n'a pas répondu de la façon attendue. Vérifiez que l'URL pointe vers Suwayomi.",
+    "@authTestConnectionFailedShape": {
+        "description": "Error message when the server's response is not the expected shape"
+    },
+    "authTestConnectionFailedTls": "Échec de la confirmation TLS (handshake). Vérifiez si votre serveur utilise http:// ou https://.",
+    "@authTestConnectionFailedTls": {
+        "description": "Error message when the client sends TLS bytes to a plaintext server, or vice versa — typically a wrong scheme (http vs https) or wrong port"
+    },
+    "authSessionExpired": "Session expirée. Reconnectez-vous.",
+    "@authSessionExpired": {
+        "description": "Banner text shown at top of screens when the session has expired and the user must re-authenticate"
+    },
+    "authCredentialsNotSaved": "Connexion réussie. Cet appareil n'a pas pu enregistrer vos identifiants, vous devrez vous reconnecter au prochain lancement.",
+    "@authCredentialsNotSaved": {
+        "description": "Toast shown after signing in when the device refused to save the credentials; the sign-in works for this run only"
+    },
+    "authReauthenticate": "Se réauthentifier",
+    "@authReauthenticate": {
+        "description": "Button text on the session-expired banner that opens the re-auth prompt"
+    },
+    "authInsecureTransportTitle": "Connexion non sécurisée",
+    "@authInsecureTransportTitle": {
+        "description": "Title of the http:// warning confirmation dialog"
+    },
+    "authInsecureTransportWarning": "Votre nom d'utilisateur et mot de passe seront envoyés non chiffrés via HTTP. Utilisez HTTPS sauf si vous faites entièrement confiance à ce réseau.",
+    "@authInsecureTransportWarning": {
+        "description": "Warning body shown when the user is about to send credentials over http:// instead of https://"
+    },
+    "authInsecureTransportContinue": "Je comprends, continuer",
+    "@authInsecureTransportContinue": {
+        "description": "Button text to acknowledge the http:// warning and proceed anyway"
+    },
+    "authLogoutConfirm": "Se déconnecter et effacer les identifiants stockés ? Vous devrez vous reconnecter pour utiliser ce serveur.",
+    "@authLogoutConfirm": {
+        "description": "Confirmation dialog text shown when the user taps Log out"
+    },
+    "authImageUrlLogWarning": "Avec \"Connexion UI\", les URLs d'image contiennent votre jeton d'accès, qui peut alors apparaître dans les journaux d'accès au serveur.",
+    "@authImageUrlLogWarning": {
+        "description": "Additional note in helper text explaining the ui_login image URL token leak risk"
+    },
+    "autoDownloadCategoriesAll": "Toutes les catégories",
+    "autoDownloadCategoriesHint": "Les catégories exclues sont prioritaires. Appuyez pour passer au suivant : ✓ inclure · – exclure · vide par défaut.",
+    "autoDownloadCategoriesIncluded": "Incluses : {names}",
+    "@autoDownloadCategoriesIncluded": {
+        "placeholders": {
+            "names": {
+                "type": "String"
+            }
+        }
+    },
+    "autoDownloadCategoriesExcluded": "Exclues : {names}",
+    "@autoDownloadCategoriesExcluded": {
+        "placeholders": {
+            "names": {
+                "type": "String"
+            }
+        }
+    },
+    "updateCategories": "Catégories à mettre à jour",
+    "updateCategoriesAll": "Toutes les catégories",
+    "updateCategoriesHint": "Les catégories exclues sont prioritaires. Appuyez pour passer au suivant : ✓ inclure · – exclure · vide par défaut.",
+    "updateCategoriesIncluded": "Incluses : {names}",
+    "@updateCategoriesIncluded": {
+        "placeholders": {
+            "names": {
+                "type": "String"
+            }
+        }
+    },
+    "updateCategoriesExcluded": "Exclues : {names}",
+    "@updateCategoriesExcluded": {
+        "placeholders": {
+            "names": {
+                "type": "String"
+            }
+        }
+    },
+    "autoWebtoonSnack": "Lecture en mode Webtoon",
+    "@autoWebtoonSnack": {
+        "description": "Toast when Auto Webtoon Mode switches a long-strip series to the webtoon reader (SY eh_auto_webtoon_snack)"
+    },
+    "automaticUpdate": "Mises à jour automatiques",
+    "@automaticUpdate": {
+        "description": "Popup title and Settings text to update Automatic Global Update interval"
+    },
+    "centerMarginDoubleAndWide": "Doublée et large",
+    "@centerMarginDoubleAndWide": {
+        "description": "Center margin chip"
+    },
+    "centerMarginDoublePages": "Double-pages",
+    "@centerMarginDoublePages": {
+        "description": "Center margin chip"
+    },
+    "centerMarginType": "Type de la marge centrale",
+    "@centerMarginType": {
+        "description": "Section label for the paged center-margin chip row"
+    },
+    "centerMarginWidePages": "Pages larges",
+    "@centerMarginWidePages": {
+        "description": "Center margin chip"
+    },
+    "splitTallImages": "Scinder les images hautes",
+    "dualPageSpreadInLandscape": "Double-pages au format paysage",
+    "invertDoublePages": "Inverser les double-pages",
+    "@invertDoublePages": {
+        "description": "Paged reader toggle"
+    },
+    "invertWidePageRotation": "Inverser la rotation pour les pages larges",
+    "pageLayout": "Disposition des pages",
+    "@pageLayout": {
+        "description": "Section label for the paged page-layout chip row"
+    },
+    "pageLayoutAutomatic": "Automatique",
+    "@pageLayoutAutomatic": {
+        "description": "Page layout chip"
+    },
+    "readerGroupActions": "Actions",
+    "@readerGroupActions": {
+        "description": "Reader settings group heading for long-tap actions"
+    },
+    "readerGroupEInk": "E-Ink",
+    "@readerGroupEInk": {
+        "description": "Reader settings group heading for E-Ink screen options"
+    },
+    "readerSectionRotation": "Rotation",
+    "@readerSectionRotation": {
+        "description": "Section label for the rotation chip row"
+    },
+    "autoWebtoonMode": "Mode de lecture automatique",
+    "autoWebtoonModeSubtitle": "Ouvrir les manhwas, manhuas et webtoon en mode de défilement Webtoon.",
+    "backgroundColorAuto": "Automatique",
+    "flashEveryPages": "{count, plural, =1{1 page} other{{count} pages}}",
+    "@flashEveryPages": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "forceHorizontalSeekbar": "Forcer la barre de progression horizontale",
+    "leftHandedVerticalSeekbar": "Barre de progression verticale côté gauche",
+    "showVerticalSeekbarInLandscape": "Afficher la barre de progression verticale en mode paysage",
+    "refreshChaptersFromSource": "Actualiser les chapitres depuis la source",
+    "@refreshChaptersFromSource": {
+        "description": "Switch title for refreshing chapters from the source when opening an entry"
+    },
+    "refreshChaptersFromSourceSubtitle": "Vérifier si la source a de nouveaux chapitres à l'ouverture d'une entrée.",
+    "@refreshChaptersFromSourceSubtitle": {
+        "description": "Switch subtitle explaining the refresh-chapters-from-source toggle"
+    },
+    "backupCleanupDescription": "{count, select, 0{Never} 01{Supprimer les sauvegardes datant de plus de 1 jour} other{Supprimer les sauvegardes datant de plus de {count} jours}}",
+    "backupData": "Sauvegarde des données",
+    "@backupData": {
+        "description": "Title for the automatic backup contents row"
+    },
+    "backupDataExclude": "Exclure : {list}",
+    "@backupDataExclude": {
+        "description": "Automatic backup contents summary, excluded kinds comma separated",
+        "placeholders": {
+            "list": {
+                "type": "String"
+            }
+        }
+    },
+    "backupDataInclude": "Inclure : {list}",
+    "@backupDataInclude": {
+        "description": "Automatic backup contents summary, included kinds comma separated",
+        "placeholders": {
+            "list": {
+                "type": "String"
+            }
+        }
+    },
+    "bookmark": "Marque-page",
+    "removeBookmark": "Supprimer le marque-page",
+    "bold": "Gras",
+    "bulletedList": "Liste à puces",
+    "categoryVisibilityDeviceOnly": "Modifié sur cet appareil uniquement jusqu'à votre prochaine reconnexion",
+    "@categoryVisibilityDeviceOnly": {
+        "description": "Toast when hiding or showing a category offline: the change lives on the device mirror and the server setting returns on the next online sync"
+    },
+    "sectionHeadersShowAllCategories": "Afficher toutes les catégories",
+    "@sectionHeadersShowAllCategories": {
+        "description": "Library Group checkbox to scroll all sections together in Section headers mode"
+    },
+    "scrollAmount": "Distance de défilement",
+    "@scrollAmount": {
+        "description": "Keyboard scroll step, fraction of the screen"
+    },
+    "scrollAmountLarge": "Grand",
+    "autoAdvance": "Progression automatique",
+    "@autoAdvance": {
+        "description": "Reader utils bar: auto-advance toggle label (paged)"
+    },
+    "autoScrollInterval": "Délai du défilement automatique",
+    "@autoScrollInterval": {
+        "description": "Long-strip auto-scroll: seconds per advance"
+    },
+    "autoAdvanceInterval": "Délai de la progression automatique",
+    "@autoAdvanceInterval": {
+        "description": "Paged reader auto-advance: seconds per page turn"
+    },
+    "autoScrollSeconds": "{count, plural, =1{1 seconde} other{{count} secondes}}",
+    "@autoScrollSeconds": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "sourceRemoved": "Source supprimée",
+    "@sourceRemoved": {
+        "description": "Downloads queue state when the series' source is no longer installed on the server"
+    },
+    "cancelAllForThisSeries": "Tout annuler pour cette série",
+    "@cancelAllForThisSeries": {
+        "description": "Downloads queue menu item: dequeue every queued chapter of the same series"
+    },
+    "clearCookiesAndCache": "Vider les cookies et le cache",
+    "clearedWebViewCookiesAndCache": "Les cookies et le cache WebView ont été vidés",
+    "couldNotClearWebViewCookiesAndCache": "Impossible de vider les cookies et le cache WebView",
+    "collapseSidebar": "Réduire la barre latérale",
+    "connection": "Connexion",
+    "connectionAuthNone": "Aucune authentification",
+    "connectionAuthSignedIn": "Connecté",
+    "connectionAuthSignInNeeded": "Connexion nécessaire",
+    "copied": "Copié dans le presse-papiers",
+    "@copied": {
+        "description": "Copied Text"
+    },
+    "finish": "Terminer",
+    "onboardingWelcomeTitle": "Bienvenue dans Tsumiru",
+    "onboardingWelcomeSubtitle": "Un lecteur pour votre bibliothèque Suwayomi.",
+    "onboardingChooseTheme": "Choisir le thème",
+    "onboardingServerTitle": "Connectez votre serveur",
+    "onboardingServerPortHint": "Suwayomi est servi sur le port 4567 par défaut.",
+    "onboardingServerStepLabel": "ÉTAPE 2 SUR 3",
+    "onboardingNoServerLink": "Comment mettre en place un serveur",
+    "onboardingTestConnection": "Tester la connexion",
+    "onboardingResolvedAddress": "Serveur trouvé à {url}",
+    "@onboardingResolvedAddress": {
+        "placeholders": {
+            "url": {
+                "type": "String"
+            }
+        }
+    },
+    "onboardingFoundAt": "à {address}",
+    "@onboardingFoundAt": {
+        "placeholders": {
+            "address": {
+                "type": "String"
+            }
+        }
+    },
+    "onboardingSearchNetwork": "Chercher sur mon réseau",
+    "onboardingCheckingConnection": "Vérification de la connexion…",
+    "onboardingSigningIn": "Connexion en cours…",
+    "onboardingSearching": "Recherche sur votre réseau en cours…",
+    "onboardingNoServerFound": "Aucun serveur Suwayomi trouvé sur votre réseau. Entrez son adresse manuellement.",
+    "onboardingChooseServer": "Choisissez un serveur",
+    "onboardingNeedsLogin": "Ce serveur nécessite une authentification",
+    "onboardingEnterAddress": "Entrez l'adresse de votre serveur ou appuyez sur Chercher sur mon réseau.",
+    "onboardingSignIn": "Se connecter",
+    "onboardingCredsRejected": "Ces identifiants n'ont pas fonctionné. Vérifiez votre nom d'utilisateur, mot de passe et méthode de connexion.",
+    "onboardingNotReachedHttpsHint": "S'il se trouve derrière un proxy inverse, essayez plutôt avec son adresse https.",
+    "onboardingAuthMode": "Méthode de connexion",
+    "onboardingAuthModeBasic": "Authentification basique",
+    "onboardingResolvedUnconfirmed": "L'adresse {url} a été atteinte, mais elle n'a pas répondu comme étant un serveur Suwayomi. Vérifiez l'adresse et le port.",
+    "@onboardingResolvedUnconfirmed": {
+        "placeholders": {
+            "url": {
+                "type": "String"
+            }
+        }
+    },
+    "onboardingNotReached": "Impossible d'accéder à un serveur à cette adresse. Vérifiez qu'il est lancé et accessible depuis cet appareil.",
+    "webUnsupportedAuthMode": "Ce serveur utilise une méthode de connexion inutilisable par le navigateur. Définissez le mode d'authentification du serveur en \"Connexion UI\" ou utilisez l'appli Android, iOS ou de bureau.",
+    "@webUnsupportedAuthMode": {
+        "description": "Shown on web instead of the generic unreachable message when the server answers but uses Basic auth or Simple login, which a cross-origin page cannot use"
+    },
+    "serverAuthSimple": "Connexion simple",
+    "webServerAuthUnconfirmed": "Ce serveur n'a pas accepté la requête du navigateur. S'il utilise \"Authentification basique\" ou \"Connexion simple\", définissez son mode d'authentification en \"Connexion UI\" ou utilisez l'appli Android, iOS ou de bureau. Sinon vérifiez l'adresse.",
+    "@webServerAuthUnconfirmed": {
+        "description": "Shown on web when the server answers 404 Not Found, which can mean Basic auth or a mistyped subpath"
+    },
+    "webUiLoginOnlyHint": "La version du navigateur ne fonctionne qu'avec \"Connexion UI\" (paramètre serveur : server.authMode).",
+    "@webUiLoginOnlyHint": {
+        "description": "Short note under the web sign-in method picker explaining why only UI login is offered"
+    },
+    "serverAuthUi": "Connexion UI",
+    "serverSignInSeparateSaves": "Sauvegarder les identifiants avant de passer à la Connexion UI.",
+    "onboardingConnected": "Connecté à Suwayomi v{version}",
+    "@onboardingConnected": {
+        "placeholders": {
+            "version": {
+                "type": "String"
+            }
+        }
+    },
+    "onboardingDoneTitle": "Tout est en ordre",
+    "onboardingDoneSubtitle": "Parcourez les sources pour ajouter des mangas à votre bibliothèque.",
+    "minutesAgo": "{minutes, plural, =1{Il y a 1 minute} other{Il y a {minutes} minutes}}",
+    "@minutesAgo": {
+        "placeholders": {
+            "minutes": {
+                "type": "int"
+            }
+        }
+    },
+    "hoursAgo": "{hours, plural, =1{Il y a 1 heure} other{Il y a {hours} heures}}",
+    "@hoursAgo": {
+        "placeholders": {
+            "hours": {
+                "type": "int"
+            }
+        }
+    },
+    "debugInformation": "Informations de débogage",
+    "debugLogs": "Journaux de débogage",
+    "@debugLogs": {
+        "description": "Switch title for Debug logs in settings"
+    },
+    "defaultFolderPath": "Défaut",
+    "deleteFromServer": "Supprimer du serveur…",
+    "deleteOnDeviceDownloads": "Supprimer les éléments téléchargés sur l'appareil",
+    "deleteOnDeviceDownloadsDescription": "Votre serveur garde une copie.",
+    "deleteServerDownloads": "Supprimer les éléments téléchargés sur le serveur",
+    "deleteServerDownloadsDescription": "Supprime également la copie sur cet appareil. Les paramètres sont partagés avec l'interface web.",
+    "downloadProtectionWindowTitle": "Garder les chapitres récemment lus téléchargés",
+    "downloadProtectionWindowDescription": "Re-télécharger les chapitres récemment lus manquants sur cet appareil.",
+    "gridStyle": "Style grille",
+    "@gridStyle": {
+        "description": "Library Display section label for the grid cover-geometry chip row"
+    },
+    "gridStyleUniform": "Uniformisé",
+    "@gridStyleUniform": {
+        "description": "Grid style chip: every cover cropped into the same fixed cell"
+    },
+    "gridStyleNonUniform": "Non uniformisé",
+    "@gridStyleNonUniform": {
+        "description": "Grid style chip: covers keep their aspect ratio, rows still align"
+    },
+    "gridStyleStaggered": "Décalé",
+    "@gridStyleStaggered": {
+        "description": "Grid style chip: masonry layout where columns pack independently"
+    },
+    "outlineOnCovers": "Bordure autour des couvertures",
+    "@outlineOnCovers": {
+        "description": "Library Display checkbox to draw a thin outline around every cover"
+    },
+    "filterStateAny": "Tout",
+    "@filterStateAny": {
+        "description": "Tri-state filter chip to not filter on this at all"
+    },
+    "filterStateIncluded": "Incluses",
+    "@filterStateIncluded": {
+        "description": "Generic tri-state filter chip to show only entries that match"
+    },
+    "filterHeaderDownloadStatus": "Statut du téléchargement",
+    "@filterHeaderDownloadStatus": {
+        "description": "Section label for the downloaded filter chip row"
+    },
+    "filterOptionNotDownloaded": "Pas téléchargé",
+    "@filterOptionNotDownloaded": {
+        "description": "Download-status filter chip: only entries with nothing downloaded"
+    },
+    "filterHeaderStorage": "Stockage",
+    "@filterHeaderStorage": {
+        "description": "Section label for the on-device filter chip row"
+    },
+    "filterOptionOnDevice": "Sur l'appareil",
+    "@filterOptionOnDevice": {
+        "description": "Storage filter chip: only entries kept on this device"
+    },
+    "filterOptionRemote": "À distance",
+    "@filterOptionRemote": {
+        "description": "Storage filter chip: only entries with nothing kept on this device"
+    },
+    "filterHeaderReadStatus": "Statut de la lecture",
+    "@filterHeaderReadStatus": {
+        "description": "Section label for the unread filter chip row"
+    },
+    "filterHeaderProgress": "Progression",
+    "@filterHeaderProgress": {
+        "description": "Section label for the started filter chip row"
+    },
+    "filterOptionNotStarted": "Pas commencé",
+    "@filterOptionNotStarted": {
+        "description": "Progress filter chip: only entries with no chapters read yet"
+    },
+    "filterHeaderBookmarks": "Marque-pages",
+    "@filterHeaderBookmarks": {
+        "description": "Section label for the bookmarked filter chip row"
+    },
+    "filterOptionNotBookmarked": "Pas mis en marque-page",
+    "@filterOptionNotBookmarked": {
+        "description": "Bookmarks filter chip: only entries with no bookmarked chapter"
+    },
+    "filterHeaderSeries": "Série",
+    "@filterHeaderSeries": {
+        "description": "Section label for the series-progress filter chip row"
+    },
+    "filterOptionUnfinished": "Pas terminé",
+    "@filterOptionUnfinished": {
+        "description": "Series filter chip: only series with chapters left to read"
+    },
+    "filterOptionNotInLibrary": "Pas dans la bibliothèque",
+    "@filterOptionNotInLibrary": {
+        "description": "Library filter chip: only entries not saved to the library"
+    },
+    "filterShortDownloaded": "Téléchargé",
+    "@filterShortDownloaded": {
+        "description": "Short filter segment heading for the downloaded tri-state"
+    },
+    "filterShortStarted": "Commencé",
+    "@filterShortStarted": {
+        "description": "Short filter segment heading for the started tri-state"
+    },
+    "filterShortBookmarked": "Mis en marque-page",
+    "@filterShortBookmarked": {
+        "description": "Short filter segment heading for the bookmarked tri-state"
+    },
+    "filterShortCompleted": "Terminé",
+    "@filterShortCompleted": {
+        "description": "Short filter segment heading for the completed tri-state"
+    },
+    "filterShortLewd": "Explicite",
+    "@filterShortLewd": {
+        "description": "Short filter segment heading for the lewd tri-state"
+    },
+    "allTags": "Toutes les étiquettes",
+    "@allTags": {
+        "description": "Tags filter row that clears the tag selection"
+    },
+    "anyCategory": "Toutes catégories",
+    "@anyCategory": {
+        "description": "Categories filter summary when no category is included or excluded"
+    },
+    "searchTags": "Rechercher dans les étiquettes…",
+    "@searchTags": {
+        "description": "Hint in the tags filter search field"
+    },
+    "limitTitleLines": "Limiter les titres sur 2 lignes",
+    "@limitTitleLines": {
+        "description": "Library Display checkbox to cap titles at two ellipsized lines"
+    },
+    "longStripWidthLimit": "Largeur maximale",
+    "@longStripWidthLimit": {
+        "description": "Long strip slider: cap the strip at a percentage of the window or an absolute pixel width"
+    },
+    "longStripWidthLimitFullWidth": "Largeur entière",
+    "@longStripWidthLimitFullWidth": {
+        "description": "Readout at the width slider's 100% position (the off state)"
+    },
+    "longStripWidthLimitPercent": "{percent} %",
+    "@longStripWidthLimitPercent": {
+        "description": "Value readout for the width slider in percent mode",
+        "placeholders": {
+            "percent": {
+                "type": "int"
+            }
+        }
+    },
+    "longStripWidthLimitPx": "{px} px",
+    "@longStripWidthLimitPx": {
+        "description": "Value readout for the width slider in pixel mode",
+        "placeholders": {
+            "px": {
+                "type": "int"
+            }
+        }
+    },
+    "longStripWidthLimitUnitPercent": "%",
+    "@longStripWidthLimitUnitPercent": {
+        "description": "Width slider unit chip: percent of window"
+    },
+    "listSize": "Taille de la liste",
+    "@listSize": {
+        "description": "Library Display section label for the List and Descriptive List scale slider"
+    },
+    "unreadBadgeModeCount": "Afficher le nombre",
+    "@unreadBadgeModeCount": {
+        "description": "Unread badge chip: show the number of unread chapters"
+    },
+    "unreadBadgeModeDot": "Afficher un badge sans détails",
+    "@unreadBadgeModeDot": {
+        "description": "Unread badge chip: show a plain accent chip with no number"
+    },
+    "badgeLayout": "Disposition des badges",
+    "@badgeLayout": {
+        "description": "Library Badges section label for the drag-to-reorder badge list"
+    },
+    "badgeLayoutHint": "Glissez pour réordonner. Appuyez sur la flèche pour déplacer un badge dans l'autre coin.",
+    "@badgeLayoutHint": {
+        "description": "Helper text under Badge layout explaining the drag handle and side toggle"
+    },
+    "badgeMoveToLeft": "Déplacer dans le coin gauche",
+    "@badgeMoveToLeft": {
+        "description": "Tooltip on the badge side toggle when the badge is on the right"
+    },
+    "badgeMoveToRight": "Déplacer dans le coin droit",
+    "@badgeMoveToRight": {
+        "description": "Tooltip on the badge side toggle when the badge is on the left"
+    },
+    "groupStyle": "Affichage des groupes",
+    "@groupStyle": {
+        "description": "Library Group section label for the group presentation chip row"
+    },
+    "groupStyleHeaders": "Entêtes de section",
+    "@groupStyleHeaders": {
+        "description": "Group display chip: one continuous scroll with a sticky header per group"
+    },
+    "groupStyleSections": "Sections",
+    "@groupStyleSections": {
+        "description": "Group display radio in the desktop Display panel: sections style"
+    },
+    "groupByTag": "Par étiquette",
+    "@groupByTag": {
+        "description": "Group mode: one tab per source genre and user tag"
+    },
+    "groupByLanguage": "Par langue",
+    "@groupByLanguage": {
+        "description": "Group mode: one tab per source language"
+    },
+    "downloadNextChaptersN": "{n} chapitres suivants",
+    "@downloadNextChaptersN": {
+        "description": "Bulk-download menu item: queue the next N chapters after the last read.",
+        "placeholders": {
+            "n": {
+                "type": "int"
+            }
+        }
+    },
+    "onDeviceDownloads": "Téléchargements sur l'appareil",
+    "@onDeviceDownloads": {
+        "description": "Settings entry: on-device (offline) downloads screen"
+    },
+    "downloadToServer": "Télécharger sur le serveur",
+    "editNotes": "Modifier les notes",
+    "hideCategory": "Masquer la catégorie",
+    "showCategory": "Afficher la catégorie",
+    "libraryPersistentSearchBar": "Barre de recherche constante",
+    "@libraryPersistentSearchBar": {
+        "description": "Library setting: always show the search bar under the app bar instead of behind the search button"
+    },
+    "libraryPersistentSearchBarSubtitle": "Afficher un champ de recherche sous le titre sur toutes les pages plutôt qu'une icône de recherche",
+    "@libraryPersistentSearchBarSubtitle": {
+        "description": "Subtitle for the persistent search bar library setting"
+    },
+    "incognitoShort": "Incognito",
+    "@incognitoShort": {
+        "description": "Short Incognito label for the desktop sidebar foot row and its collapsed tooltip"
+    },
+    "enterProp": "Entrez {prop}",
+    "@enterProp": {
+        "description": "Hint text for text field to enter value of Property"
+    },
+    "offsetDoublePages": "Décalage double-page",
+    "@offsetDoublePages": {
+        "description": "Paged reader toggle: shift double-page pairing by one"
+    },
+    "showEmptyCategoriesSearch": "Afficher les catégories vides lors des filtrages ou recherches",
+    "@showEmptyCategoriesSearch": {
+        "description": "Library Group checkbox to keep categories with no matching series visible while a search or filter is active"
+    },
+    "errorBackupCreate": "Impossible de créer la sauvegarde",
+    "@errorBackupCreate": {
+        "description": "Error Text to show that backup creating failed"
+    },
+    "errorBackupRestore": "Impossible de restaurer la sauvegarde",
+    "@errorBackupRestore": {
+        "description": "toast to show that backup restoration failed"
+    },
+    "expandSidebar": "Développer la barre latérale",
+    "ignoreReuploadedChapters": "Ignorer les chapitres ré-hébergés",
+    "flareSolverr": "FlareSolverr",
+    "@flareSolverr": {
+        "description": "Toggle title to enable FlareSolverr"
+    },
+    "appThemeCarbon": "Carbone",
+    "appThemePlum": "Prune",
+    "customColor": "Couleur personnalisée",
+    "@customColor": {
+        "description": "Tile to pick a custom seed color"
+    },
+    "customHeaders": "Entêtes HTTP personnalisés",
+    "@customHeaders": {
+        "description": "Section title for generic custom HTTP headers sent with every server request (e.g. Cloudflare Zero Trust)"
+    },
+    "onboardingCustomHeadersHint": "Nécessaire uniquement pour certains proxys et portails d'accès.",
+    "customHeaderEmpty": "Sans entêtes personnalisés.",
+    "@customHeaderEmpty": {
+        "description": "Empty state for the custom headers list"
+    },
+    "customHeaderName": "Nom de l'entête",
+    "@customHeaderName": {
+        "description": "Label for the custom header name field"
+    },
+    "customHeaderValue": "Valeur de l'entête",
+    "@customHeaderValue": {
+        "description": "Label for the custom header value field"
+    },
+    "customHeaderAdd": "Ajouter un entête",
+    "@customHeaderAdd": {
+        "description": "Button to add a custom HTTP header"
+    },
+    "customHeaderNameInvalid": "Les noms d'entête ne doivent pas contenir d'espace ou de deux-points \":\".",
+    "@customHeaderNameInvalid": {
+        "description": "Validation error for a bad custom header name"
+    },
+    "customHeaderExists": "Un entête avec ce nom existe déjà.",
+    "@customHeaderExists": {
+        "description": "Validation error for a duplicate custom header name"
+    },
+    "colorFilterAlpha": "Alpha",
+    "pureBlackAmoled": "Noir intense (AMOLED)",
+    "@pureBlackAmoled": {
+        "description": "AMOLED dark variant toggle"
+    },
+    "libraryColumnsLandscape": "Colonnes (mode paysage)",
+    "@libraryColumnsLandscape": {
+        "description": "Library Display section heading for the landscape column count slider"
+    },
+    "libraryColumnsPortrait": "Colonnes (mode portrait)",
+    "@libraryColumnsPortrait": {
+        "description": "Library Display section heading for the portrait column count slider"
+    },
+    "lockToPortrait": "Verrouiller en mode portrait",
+    "@lockToPortrait": {
+        "description": "General setting: lock the app to portrait orientation"
+    },
+    "mangaThumbnailBackdrop": "Vignette du manga en tant qu'arrière-plan",
+    "mangaSortLastUpdate": "Dernière mise à jour",
+    "mangaSortRating": "Appréciation",
+    "minimumRating": "Appréciation minimale",
+    "nChapters": "{n, plural, =0{None} =1{1 chapitre} other{{n} chapitres}}",
+    "@nChapters": {
+        "description": "Text for showing N chapters"
+    },
+    "nDays": "{count, select, 01{1 jour} other{{count} jours}}",
+    "@nDays": {
+        "description": "to show Number of days with plural"
+    },
+    "inNDays": "{days, plural, =1{Dans 1 jour} other{Dans {days} jours}}",
+    "@inNDays": {
+        "description": "Next-chapter estimate on the manga details page",
+        "placeholders": {
+            "days": {
+                "type": "int"
+            }
+        }
+    },
+    "dayCount": "{count, plural, =1{1 jour} other{{count} jours}}",
+    "@dayCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "nHours": "{n, plural, =1{1 heure} other{{n} heures}}",
+    "@nHours": {
+        "description": "Text to represent 'n' hours"
+    },
+    "nMinutes": "{n, plural, =1{1 minute} other{{n} minutes}}",
+    "@nMinutes": {
+        "description": "Text to represent 'n' Minutes"
+    },
+    "nSeconds": "{n, plural, =1{1 seconde} other{{n} secondes}}",
+    "@nSeconds": {
+        "description": "Text to represent 'n' seconds"
+    },
+    "nSources": "{n, plural, =1{1 source} other{{n} sources}}",
+    "@nSources": {
+        "description": "Text to represent n number Parallel source requests"
+    },
+    "nothingToDownload": "Rien à télécharger",
+    "@nothingToDownload": {
+        "description": "Toast shown when a bulk-download preset would queue zero chapters."
+    },
+    "noVisibleCategories": "Aucune catégorie visible",
+    "needsServerConnection": "Nécessite une connexion au serveur",
+    "@needsServerConnection": {
+        "description": "Error toast when a server-stored setting is changed while the server is unreachable"
+    },
+    "notInYourLibrary": "Pas dans votre bibliothèque",
+    "@notInYourLibrary": {
+        "description": "Downloads queue group for queued chapters of series outside the current account's library"
+    },
+    "notes": "Notes",
+    "numberedList": "Liste numérotée",
+    "missingChapters": "{count, plural, =1{1 chapitre manquant} other{{count} chapitres manquants}}",
+    "@missingChapters": {
+        "description": "Notice inserted in a manga chapter list when numbered chapters are absent",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "3"
+            }
+        }
+    },
+    "readerChapterGapWarning": "{count, plural, =1{Vous allez sauter 1 chapitre. Il est peut-être absent de la source ou filtré.} other{Vous allez sauter {count} chapitres. Ils sont peut-être absents de la source ou filtrés.}}",
+    "@readerChapterGapWarning": {
+        "description": "Reader warning before crossing a gap in chapter numbering, including filtered chapters",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "3"
+            }
+        }
+    },
+    "readerChapterGapContinue": "Continuer",
+    "@readerChapterGapContinue": {
+        "description": "Confirm skipping chapters in the reader"
+    },
+    "seeRecommendations": "Voir les Recommandations",
+    "@seeRecommendations": {
+        "description": "Button on the manga details page opening the recommendations screen"
+    },
+    "recommendations": "Recommandations",
+    "@recommendations": {
+        "description": "Title of the recommendations screen"
+    },
+    "noRecommendationsForTitle": "Aucune recommandation pour ce titre actuellement",
+    "@noRecommendationsForTitle": {
+        "description": "Empty state on the recommendations screen when no provider returned results"
+    },
+    "similarTo": "Similaire à {title}",
+    "@similarTo": {
+        "description": "Recommendations screen title for a single manga",
+        "placeholders": {
+            "title": {
+                "type": "String"
+            }
+        }
+    },
+    "seriesSeeAll": "Voir tout",
+    "seriesTagsMore": "{count} de plus",
+    "@seriesTagsMore": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "seriesNextChapterExpected": "Prochain chapitre prévu {days, plural, =0{soon} =1{dans 1 jour} other{dans {days} jours}}",
+    "@seriesNextChapterExpected": {
+        "placeholders": {
+            "days": {
+                "type": "int"
+            }
+        }
+    },
+    "seriesPage": "Page de la série",
+    "suggestions": "Suggestions",
+    "@suggestions": {
+        "description": "Header for the inline suggestions row on the manga details page"
+    },
+    "showRecommendations": "Afficher les recommandations",
+    "@showRecommendations": {
+        "description": "Appearance setting toggling the suggestions row on manga details"
+    },
+    "showRecommendationsSubtitle": "Afficher une ligne de titres similaires sur la page de détails du manga",
+    "@showRecommendationsSubtitle": {
+        "description": "Subtitle for the show recommendations setting"
+    },
+    "noPropFound": "{prop} non trouvé",
+    "@noPropFound": {
+        "description": "Template text to say No value for property found"
+    },
+    "removeFromDevice": "Supprimer de l'appareil",
+    "download": "Télécharger",
+    "undo": "Annuler",
+    "filtered": "filtré",
+    "unreadCount": "{count, plural, =1{1 non lu} other{{count} non lus}}",
+    "@unreadCount": {
+        "description": "Chapter header subline unread segment",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "6"
+            }
+        }
+    },
+    "onDeviceSize": "{size} sur l'appareil",
+    "@onDeviceSize": {
+        "description": "Chapter header subline on-device segment",
+        "placeholders": {
+            "size": {
+                "type": "String",
+                "example": "2.1 GB"
+            }
+        }
+    },
+    "onDevice": "Sur l'appareil",
+    "offlineBulkDeleteWarning": "{count} d'entre eux sont enregistrés sur cet appareil et y seront également supprimés.",
+    "@offlineBulkDeleteWarning": {
+        "description": "Bulk server-delete confirm: warns N selected chapters are also on this device",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "opds": "OPDS",
+    "opdsBinaryFileSize": "Taille binaire du fichier",
+    "opdsBinaryFileSizeDescription": "Afficher les tailles de fichier en binaire (KiB, MiB, GiB) plutôt qu'en décimal (KB, MB, GB)",
+    "opdsItemsPerPage": "Éléments par page",
+    "opdsItemsPerPageDescription": "Nombre d'éléments par page dans les flux ODPS (par ex., Historique de la Bibliothèque, Chapitres de Manga).\nUne valeur trop haute peut diminuer les performances du client.",
+    "opdsEnablePageReadProgress": "Activer la progression de lecture par page",
+    "opdsEnablePageReadProgressDescription": "Suit et met à jour la progression de votre lecture par page pour chaque chapitre pendant le défilement des pages",
+    "opdsMarkAsReadOnDownload": "Marquer les chapitres comme lus au téléchargement",
+    "opdsMarkAsReadOnDownloadDescription": "Marque automatiquement les chapitres comme lus lors de leur téléchargement.",
+    "opdsShowOnlyUnreadChapters": "Afficher uniquement les chapitres non lus",
+    "opdsShowOnlyUnreadChaptersDescription": "Filtre le flux des mangas pour n’afficher que les chapitres non lus.",
+    "opdsShowOnlyDownloadedChapters": "Afficher uniquement les chapitres téléchargés",
+    "opdsShowOnlyDownloadedChaptersDescription": "Filtre le flux des mangas pour n’afficher que les chapitres téléchargés.",
+    "opdsSkipChapterMetadataFeed": "Ignorer le flux de métadonnées des chapitres",
+    "opdsSkipChapterMetadataFeedDescription": "Les liens de téléchargement vont directement dans la liste des chapitres.",
+    "opdsChapterSortOrder": "Ordre de tri des chapitres",
+    "opdsChapterSortOrderDescription": "Choisir l'ordre dans lequel les chapitres sont affichés.",
+    "opdsSortAscending": "Du plus petit au plus grand",
+    "opdsSortDescending": "Du plus grand au plus petit",
+    "opdsCbzMimeType": "Type MIME CBZ",
+    "opdsCbzMimeTypeDescription": "Contrôle le type MIME que Suwayomi envoie dans les entrées OPDS pour les archives CBZ. Affecte aussi le téléchargement CBZ global.\nModern respecte le standard récent IANA (2017), alors que LEGACY (type MIME déprécié pour .cbz) et COMPATIBLE (type MIME déprécié pour toutes les archives de comics) peuvent être plus adaptés pour des clients anciens.",
+    "opdsCbzLegacy": "Legacy",
+    "opdsCbzModern": "Modern",
+    "opdsCbzCompatible": "Compatible",
+    "onlyMyDownloads": "Uniquement mes téléchargements",
+    "@onlyMyDownloads": {
+        "description": "Downloads queue toggle: show only queued chapters of series in the current account's library"
+    },
+    "openInWeb": "Ouvrir dans le navigateur",
+    "@openInWeb": {
+        "description": "Button title text for open the url in web"
+    },
+    "openSourceInBrowser": "Ouvrir la page source",
+    "@openSourceInBrowser": {
+        "description": "Menu item: open the manga page on the original source website"
+    },
+    "openInBrowser": "Ouvrir dans le navigateur",
+    "openOnServer": "Ouvrir dans la WebUI",
+    "@openOnServer": {
+        "description": "Menu item: open the manga in the Suwayomi server WebUI"
+    },
+    "or": "ou",
+    "@or": {
+        "description": "text literal for word or"
+    },
+    "pageOfTotal": "Page {current} sur {total}",
+    "@pageOfTotal": {
+        "description": "Tooltip on the current chapter's progress line",
+        "placeholders": {
+            "current": {
+                "type": "int",
+                "example": "12"
+            },
+            "total": {
+                "type": "int",
+                "example": "45"
+            }
+        }
+    },
+    "pinnedSources": "Sources épinglées",
+    "filterSources": "Filtrer les sources",
+    "allSources": "Toutes les sources",
+    "readerMouseScrollSpeed": "Vitesse de défilement de la molette souris",
+    "@readerMouseScrollSpeed": {
+        "description": "Desktop-only reader setting: how far one wheel notch scrolls."
+    },
+    "readerModeChipLegacyContinuous": "Horizontal continu (hérité)",
+    "@readerModeChipLegacyContinuous": {
+        "description": "Reading-mode chip shown when a series still uses the legacy continuous-horizontal mode"
+    },
+    "readerNoPages": "Aucune page trouvée",
+    "@readerNoPages": {
+        "description": "Shown instead of the reader when the source returns a chapter with no pages."
+    },
+    "readerNoPagesSubtitle": "Ce chapitre est peut-être verrouillé, ou alors la source exige d'être identifié.",
+    "@readerNoPagesSubtitle": {
+        "description": "Explains why a chapter can have no pages, under readerNoPages. Paid chapters that are still locked come back empty."
+    },
+    "readerOrientationPortrait": "Portrait",
+    "@readerOrientationPortrait": {
+        "description": "Rotation chip - Portrait (sensor)"
+    },
+    "readerFeedbackToasts": "Lecture des notifications flash",
+    "@readerFeedbackToasts": {
+        "description": "Switch title for the toggle that shows reader feedback toasts"
+    },
+    "readerFeedbackToastsSubtitle": "Afficher les messages du type \"chargement du chapitre suivant\" et \"pas d'autres chapitres\"",
+    "@readerFeedbackToastsSubtitle": {
+        "description": "Switch subtitle explaining the reader feedback toasts toggle"
+    },
+    "readerLastPageSwipeToggle": "Balayage de la dernière page",
+    "@readerLastPageSwipeToggle": {
+        "description": "Last page swipe"
+    },
+    "readerLastPageSwipeToggleDescription": "Balayer vers le chapitre suivant uniquement sur la dernière page",
+    "@readerLastPageSwipeToggleDescription": {
+        "description": "Swipe to next chapter only at last page"
+    },
+    "loadingNextChapter": "Chargement du chapitre suivant...",
+    "@loadingNextChapter": {
+        "description": "Loading text shown when loading next chapter in continuous reading"
+    },
+    "loadingPreviousChapter": "Chargement du chapitre précédent...",
+    "@loadingPreviousChapter": {
+        "description": "Loading text shown when loading previous chapter in continuous reading"
+    },
+    "noMoreChaptersBehind": "Pas de chapitre précédent",
+    "@noMoreChaptersBehind": {
+        "description": "Notification text shown when user tries to scroll past the first chapter"
+    },
+    "nextChapterLoaded": "Chargé : {chapterName}",
+    "@nextChapterLoaded": {
+        "description": "Success message shown when next chapter is loaded",
+        "placeholders": {
+            "chapterName": {
+                "type": "String",
+                "description": "The name of the loaded chapter"
+            }
+        }
+    },
+    "previousChapterLoaded": "Chargé : {chapterName}",
+    "@previousChapterLoaded": {
+        "description": "Success message shown when previous chapter is loaded",
+        "placeholders": {
+            "chapterName": {
+                "type": "String",
+                "description": "The name of the loaded chapter"
+            }
+        }
+    },
+    "failedToLoadNextChapter": "Le chargement du chapitre suivant a échoué",
+    "@failedToLoadNextChapter": {
+        "description": "Error message shown when next chapter fails to load"
+    },
+    "failedToLoadPreviousChapter": "Le chargement du chapitre précédent a échoué",
+    "@failedToLoadPreviousChapter": {
+        "description": "Error message shown when previous chapter fails to load"
+    },
+    "chapterCompleted": "Chapitre terminé",
+    "@chapterCompleted": {
+        "description": "Text shown when a chapter is completed in continuous reading"
+    },
+    "readerTapInvertHorizontal": "Horizontal",
+    "@readerTapInvertHorizontal": {
+        "description": "Tap-invert option - horizontal axis"
+    },
+    "readerTapInvertVertical": "Vertical",
+    "@readerTapInvertVertical": {
+        "description": "Tap-invert option - vertical axis"
+    },
+    "readerIgnoreSafeAreaToggle": "Ignorer les marges de sécurité",
+    "@readerIgnoreSafeAreaToggle": {
+        "description": "Toggle text to ignore safe area in reader"
+    },
+    "readerIgnoreSafeAreaToggleDescription": "Permettre au contenu de s'étendre dans les zones réservées aux encoches et bouton d'accueil",
+    "@readerIgnoreSafeAreaToggleDescription": {
+        "description": "Description for ignore safe area toggle in reader settings"
+    },
+    "migrateChapters": "Migrer les chapitres",
+    "migrateCategories": "Migrer les catégories",
+    "migrateDownloads": "Migrer les téléchargements",
+    "migrateTracking": "Migrer le suivi",
+    "migrateReaderSettings": "Paramètres du lecteur",
+    "migrateOfflineSettings": "Règle \"garder hors-ligne\"",
+    "migrationSettings": "Paramètres de migration",
+    "bulkMigrationTitle": "Migrer les sources",
+    "migrationSelectSourcesTitle": "Sélectionner les sources",
+    "migrationListTitleProgress": "Migrer ({done}/{total})",
+    "@migrationListTitleProgress": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "migrationDataUnavailable": "Cette migration n'a pas été restaurée. Retournez en arrière et démarrez-la à nouveau.",
+    "migrationLatestChapter": "Chapitre le plus récent : {chapter}",
+    "@migrationLatestChapter": {
+        "placeholders": {
+            "chapter": {
+                "type": "String"
+            }
+        }
+    },
+    "migrationSelectPinned": "Sélectionner les épinglés",
+    "migrationSelectEnabled": "Sélectionner les activés",
+    "migrationAdditionalSearchQuery": "Requête de recherche supplémentaire",
+    "migrationAdditionalSearchQueryHint": "Juxtaposé à chaque titre lors de la recherche dans les sources.",
+    "migrationHideWithoutUpdatesSubtitle": "Masquer les séries quand la nouvelle source n'a pas davantage de chapitres.",
+    "responseFallback": "Solution de secours",
+    "responseFallbackDescription": "Utilise la réponse de FlareSolverr si le serveur rencontre un défi Cloudflare que FlareSolverr ne rencontre pas et est donc incapable de résoudre (ne fonctionne pas pour les images)",
+    "githubServer": "GitHub Serveur",
+    "githubTsumiru": "GitHub Tsumiru",
+    "helpTranslate": "Aidez à traduire",
+    "informAboutAvailableUpdate": "Informer des mises à jour disponibles",
+    "informAboutVersionUpdate": "Informer sur la mise à jour de version",
+    "includeManga": "Entrées de la bibliothèque",
+    "includeServerSettings": "Paramètres serveur",
+    "invalidProp": "{property} invalide",
+    "@invalidProp": {
+        "description": "Toast text for select invalid property value"
+    },
+    "ip": "Adresse IP",
+    "@ip": {
+        "description": "Option title for Server IP Address in Server settings"
+    },
+    "ipHintText": "Entrez l'adresse IP de liaison du serveur",
+    "italic": "Italique",
+    "appThemeIndigoNight": "Nuit Indigo",
+    "migrationPickSourceTitle": "Migrer depuis une source",
+    "migrationFilterObsolete": "Afficher uniquement les obsolètes",
+    "migrationSortMode": "Mode de tri",
+    "migrationSortDirection": "Sens du tri",
+    "migrationSourceNotInstalled": "Source pas installée",
+    "migrationSortCount": "Nombre",
+    "migrationSourcesAndOptions": "Sources et options",
+    "migrationReviewMatches": "Examiner les correspondances",
+    "migrationSeriesCount": "{count} séries",
+    "@migrationSeriesCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "migrationSeriesFromSource": "{count} séries de {source}",
+    "@migrationSeriesFromSource": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "source": {
+                "type": "String"
+            }
+        }
+    },
+    "migrationNoLibrarySources": "Votre bibliothèque est vide — rien à migrer.",
+    "migrationActionMigrateDescription": "Déplacer toutes les séries vers la nouvelle source et supprimer les originales.",
+    "migrationActionCopyDescription": "Ajouter toutes les séries de la nouvelle source et garder les originales.",
+    "migrateSeriesCount": "Migrer {count} séries",
+    "@migrateSeriesCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "copySeriesCount": "Copier {count} séries",
+    "@copySeriesCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "migrationDoneMigrated": "{count} séries migrées",
+    "@migrationDoneMigrated": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "migrationDoneCopied": "{count} séries copiées",
+    "@migrationDoneCopied": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "migrationNoObsoleteSources": "Aucune source obsolète",
+    "migrationShowAllSources": "Afficher toutes les sources",
+    "migrationClearSearch": "Réinitialiser la recherche",
+    "migrationFailedGeneric": "Migration échouée",
+    "migrationFailedCount": "{count, plural, =1{1 échouée} other{{count} échouées}}",
+    "@migrationFailedCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "migrationFailedSnack": "{count, plural, =1{1 série dont la migration a échoué} other{{count} séries dont la migration a échoué}}",
+    "@migrationFailedSnack": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "migrationBlockedNoChapters": "Aucun chapitre dans {source}",
+    "@migrationBlockedNoChapters": {
+        "placeholders": {
+            "source": {
+                "type": "String"
+            }
+        }
+    },
+    "migrationBlockedUnmatched": "{count, plural, =1{1 chapitre avec progression n'a aucune correspondance dans {source}} other{{count} chapitres avec progression n'ont aucune correspondance dans {source}}}",
+    "@migrationBlockedUnmatched": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "source": {
+                "type": "String"
+            }
+        }
+    },
+    "migrationBlockedChaptersUnavailable": "Impossible de charger les chapitres de {source}",
+    "@migrationBlockedChaptersUnavailable": {
+        "description": "Reason shown when the target source's chapters could not be loaded",
+        "placeholders": {
+            "source": {
+                "type": "String"
+            }
+        }
+    },
+    "migrationBlockedSelfTarget": "La cible est la série elle-même ou sa propre source",
+    "@migrationBlockedSelfTarget": {
+        "description": "Reason shown when the picked migration target is the series itself or lives on its origin source"
+    },
+    "migrationFailureUnsyncedReads": "Lectures hors-ligne non synchronisées. Connectez-vous, synchronisez, puis réessayez.",
+    "@migrationFailureUnsyncedReads": {
+        "description": "Failure shown when offline reads are unsynced and the source cannot be removed yet"
+    },
+    "migrationFailureCopyFailed": "Copie échouée",
+    "@migrationFailureCopyFailed": {
+        "description": "Failure shown when copying to the new source failed"
+    },
+    "migrationFailureRemovalFailed": "Copié vers la nouvelle source, mais la suppression de l'ancienne a échoué",
+    "@migrationFailureRemovalFailed": {
+        "description": "Failure shown when copying succeeded but removing the old source failed"
+    },
+    "migrationNeedsReview": "Vérifiez cette correspondance",
+    "notificationNewChaptersTitle": "Nouveaux chapitres",
+    "notificationNewChaptersSummary": "Mises à jour pour {count} séries",
+    "@notificationNewChaptersSummary": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "notificationChaptersGeneric": "{count} nouveaux chapitres",
+    "@notificationChaptersGeneric": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "notificationChaptersMultipleAndMore": "Chapitres {numbers} et {count} de plus",
+    "@notificationChaptersMultipleAndMore": {
+        "placeholders": {
+            "numbers": {
+                "type": "String"
+            },
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "libraryUpdateErrorsEmpty": "Aucune erreur de mise à jour",
+    "notificationLibraryErrorTitle": "Mise à jour de la bibliothèque échouée",
+    "notificationLibraryErrorBody": "Mise à jour de {count} séries échouée",
+    "@notificationLibraryErrorBody": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "notificationDownloadErrorTitle": "Téléchargement échoué",
+    "notificationDownloadErrorBody": "Téléchargement de {count} chapitres échoué",
+    "@notificationDownloadErrorBody": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "backgroundDownloadScheduleFailed": "Impossible de planifier les téléchargements en arrière-plan. Réessayez depuis le menu Téléchargements.",
+    "notificationDownloadsPausedBackground": "Android a mis en pause les téléchargements en arrière-plan. Ouvrez Tsumiru pour réessayer.",
+    "notificationDownloadsPausedService": "Impossible de démarrer les téléchargements. Appuyez sur Réessayer dans Téléchargements pour essayer à nouveau.",
+    "notificationDownloadsPausedNoServer": "Aucune connexion. Ils reprendront quand elle reviendra.",
+    "@notificationDownloadsPausedNoServer": {
+        "description": "Body when downloads pause because the Suwayomi server is unreachable"
+    },
+    "notificationDownloadsPausedWifi": "En attente du Wi-Fi.",
+    "@notificationDownloadsPausedWifi": {
+        "description": "Body when downloads pause because Wi-Fi only is on and the connection is metered"
+    },
+    "notificationAppUpdateBody": "Tsumiru {version} est disponible",
+    "@notificationAppUpdateBody": {
+        "placeholders": {
+            "version": {
+                "type": "String"
+            }
+        }
+    },
+    "notificationExtensionUpdateBody": "{count} extensions ont des mises à jour",
+    "@notificationExtensionUpdateBody": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "notificationIncognitoBody": "L'historique et les mises à jour de progression sont en pause",
+    "privacyPolicy": "Politique de confidentialité",
+    "notificationsAppUpdates": "Notifications de mise à jour de l'appli",
+    "notificationsExtensionUpdates": "Notifications de mise à jour d'extension",
+    "notificationDownloadsCompleteTitle": "Téléchargements terminés",
+    "notificationDownloadsCompleteBody": "{count} chapitres téléchargés",
+    "@notificationDownloadsCompleteBody": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "network": "Réseau",
+    "notifications": "Notifications",
+    "notificationsSectionNewChapters": "Nouveaux chapitres",
+    "@notificationsSectionNewChapters": {
+        "description": "Section header for new-chapter notification settings"
+    },
+    "notificationsSectionOther": "Autres",
+    "@notificationsSectionOther": {
+        "description": "Section header for the remaining notification kinds"
+    },
+    "notificationsNewChapters": "Notifications de nouveau chapitre",
+    "notificationsNewChaptersSubtitle": "Notifier quand une série suivie a de nouveaux chapitres",
+    "notificationsDownloadsComplete": "Notifications de téléchargement",
+    "notificationsCheckInterval": "Vérifier l'intervalle",
+    "notificationsChargingOnly": "Uniquement lors de la charge",
+    "notificationsHideContentSubtitle": "Montrer uniquement le nombre, ni titres ni couvertures",
+    "notificationsCheckNow": "Vérifier maintenant",
+    "notificationsReliabilityNote": "Les vérifications sont périodiques, pas instantanées. Certains appareils restreignent les mises à jour en arrière-plan.",
+    "errorGettingMigrationSources": "Échec de la récupération des sources de migration",
+    "errorSearchingMangaInSource": "Échec de la recherche du manga dans la source",
+    "errorFetchingSourceManga": "Échec de la récupération du manga source",
+    "errorSourceMangaNotFound": "Manga source non trouvé",
+    "errorFetchingTargetManga": "Échec de la récupération du manga cible",
+    "errorTargetMangaNotFound": "Manga cible non trouvé",
+    "webtoonScaleType": "Échelle du mode bande d'images verticale",
+    "@webtoonScaleType": {
+        "description": "Section label for the long-strip scale chip row"
+    },
+    "yes": "Oui",
+    "no": "Non",
+    "searchAllSources": "Rechercher dans toutes les sources",
+    "searchLibraryHint": "Rechercher par titre ou auteur...",
+    "@searchLibraryHint": {
+        "description": "Placeholder text in the library search field"
+    },
+    "select": "Sélectionner",
+    "selectAll": "Sélectionner tout",
+    "selectBelow": "Sélectionner ci-dessous",
+    "serverSignedOutTitle": "Déconnecté",
+    "@serverSignedOutTitle": {
+        "description": "Title shown when the server rejects the app's credentials."
+    },
+    "serverSignedOutSubtitle": "Votre serveur n'a pas accepté ces identifiants. Reconnectez-vous dans les paramètres de connexion.",
+    "@serverSignedOutSubtitle": {
+        "description": "Subtitle shown when the server rejects the app's credentials."
+    },
+    "serverUnreachableTitle": "Impossible d'atteindre votre serveur",
+    "@serverUnreachableTitle": {
+        "description": "Shown when the app cannot connect to the Suwayomi server"
+    },
+    "serverUnreachableSubtitle": "Assurez-vous qu'il est lancé, puis vérifiez vos paramètres de connexion.",
+    "@serverUnreachableSubtitle": {
+        "description": "Guidance under the server-unreachable message"
+    },
+    "serverUnreachableAction": "Paramètres de connexion",
+    "@serverUnreachableAction": {
+        "description": "Button that opens the connection settings screen"
+    },
+    "offlineViewBannerTitle": "Vous consultez hors-ligne",
+    "@offlineViewBannerTitle": {
+        "description": "Banner shown while the user chose to view the on-device library instead of waiting for the server"
+    },
+    "offlineViewGoOnline": "Passer en ligne",
+    "@offlineViewGoOnline": {
+        "description": "Banner button that leaves the offline view and loads from the server again"
+    },
+    "clearCrashLog": "Vider le journal de débogage",
+    "copyCrashLog": "Copier le journal de débogage",
+    "copyCrashLogSubtitle": "Erreurs récentes et diagnostics du lecteur pour les rapports de bugs",
+    "crashLogCleared": "Journal de débogage vidé",
+    "crashLogCopied": "Journal de débogage copié vers le presse-papiers",
+    "noCrashLog": "Aucun journal de débogage trouvé",
+    "addLocalNetworkAddress": "Ajouter une adresse de réseau local",
+    "serverLanUrl": "Interne / LAN URL",
+    "serverLanUrlOptional": "Facultatif",
+    "serverLanUrlHintText": "http://192.168.1.100:4567",
+    "serverActiveUrl": "Connexion active",
+    "serverUsingLanUrl": "Utilisation LAN",
+    "serverUsingExternalUrl": "Utilisation distante",
+    "cleartextAddressWarning": "Cette adresse utilise un http:// non chiffré sur Internet : votre connexion et votre session sont lisibles en clair par n'importe qui sur le chemin. Utilisez https://, en utilisant un proxy inverse par exemple.",
+    "@cleartextAddressWarning": {
+        "description": "Warning under the server addresses when a non-local one is plain HTTP while an authentication mode is set"
+    },
+    "serverUsers": "Utilisateurs",
+    "@serverUsers": {
+        "description": "Server hub entry that opens user management"
+    },
+    "settingsGroupApp": "Appli",
+    "settingsGroupSuwayomi": "Suwayomi",
+    "@settingsGroupSuwayomi": {
+        "description": "Group header for Suwayomi server settings"
+    },
+    "skipThisVersion": "Ne pas me rappeler pour cette version",
+    "stillRequestedByAnotherAccount": "Toujours demandé par un autre compte",
+    "@stillRequestedByAnotherAccount": {
+        "description": "Toast after cancelling a download that remains queued because another account requested it"
+    },
+    "systemTrayIconDescription": "Cette icône sera affichée sur le système qui héberge le serveur",
+    "tomorrow": "Demain",
+    "upcomingViewMonth": "Mois",
+    "upcomingViewWeek": "Semaine",
+    "upcomingShowPastReleases": "Afficher les sorties passées",
+    "upcomingCalendarOptions": "Options du calendrier",
+    "upcomingGuide": "Qu'est-ce que c'est ?",
+    "upcomingGuideBody": "Futures dates de sortie estimées pour votre bibliothèque, se base sur la cadence des mises à jour récentes de chaque série. Il s'agit d'estimations, pas de certitudes, et les séries terminées sont ignorées.",
+    "upcomingEmpty": "Aucune prévision de sorties à venir. Elles apparaîtront ici quand votre bibliothèque aura assez d'historique de chapitres pour estimer.",
+    "unifiedSearchHint": "Rechercher dans votre bibliothèque, dans l'appli, et dans les sources",
+    "@unifiedSearchHint": {
+        "description": "Placeholder text in the unified search field"
+    },
+    "unifiedSearchGoToSection": "Aller à",
+    "@unifiedSearchGoToSection": {
+        "description": "Unified search section header for app navigation"
+    },
+    "unifiedSearchFiltersSection": "Filtres",
+    "@unifiedSearchFiltersSection": {
+        "description": "Unified search section header for operator autocomplete suggestions"
+    },
+    "unifiedSearchExamplesSection": "Exemples",
+    "@unifiedSearchExamplesSection": {
+        "description": "Unified search section header for example queries in the empty state"
+    },
+    "unifiedSearchAllSources": "Rechercher dans toutes les sources : {query}",
+    "@unifiedSearchAllSources": {
+        "description": "Row that hands off to global source search",
+        "placeholders": {
+            "query": {
+                "type": "String"
+            }
+        }
+    },
+    "phoneSearchLibraryFor": "Rechercher dans la bibliothèque : {query}",
+    "@phoneSearchLibraryFor": {
+        "description": "Phone search: highlighted first row applying the typed text to the Library filter",
+        "placeholders": {
+            "query": {
+                "type": "String"
+            }
+        }
+    },
+    "phoneSearchHistoryFor": "Rechercher dans l'historique : {query}",
+    "@phoneSearchHistoryFor": {
+        "description": "Phone search: highlighted first row applying the typed text to the History filter",
+        "placeholders": {
+            "query": {
+                "type": "String"
+            }
+        }
+    },
+    "phoneSearchSourcesFor": "Rechercher dans les sources : {query}",
+    "@phoneSearchSourcesFor": {
+        "description": "Phone search: highlighted first row applying the typed text to the Sources filter",
+        "placeholders": {
+            "query": {
+                "type": "String"
+            }
+        }
+    },
+    "phoneSearchNoResults": "Aucun résultat",
+    "@phoneSearchNoResults": {
+        "description": "Phone search: trailing label on the dimmed page row when nothing on the page matches"
+    },
+    "reinstall": "Réinstaller",
+    "@reinstall": {
+        "description": "Button tooltip on an installed extension: uninstall it and install it again"
+    },
+    "reinstalling": "Réinstallation en cours",
+    "readProgressBar": "Barre de progression de lecture",
+    "updateAll": "Tout mettre à jour",
+    "updatesGroupingLabel": "Regroupement des chapitres",
+    "updatesGroupingHint": "Pour une série, rassembler les chapitres du même jour dans une entrée dépliable.",
+    "updatesGroupingModeCollapsed": "Réduit",
+    "updatesGroupingModeExpanded": "Développé",
+    "updatesGroupingShowMore": "+{count} autres",
+    "@updatesGroupingShowMore": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "updatingLibraryProgress": "Mise à jour de la bibliothèque ({percent} % · {checked}/{total})",
+    "@updatingLibraryProgress": {
+        "description": "App-root banner text while a library update is running, once the job total is known. Percent alongside the raw checked/total counts (locked in the design spec: Komikku's banner is percent-only, ours adds counts since the data is already available).",
+        "placeholders": {
+            "percent": {
+                "example": "37",
+                "type": "int"
+            },
+            "checked": {
+                "example": "44",
+                "type": "int"
+            },
+            "total": {
+                "example": "120",
+                "type": "int"
+            }
+        }
+    },
+    "validating": "Validation en cours",
+    "@validating": {
+        "description": "toast to show backup validation is in progress"
+    },
+    "kcefWebView": "WebView",
+    "kcefWebViewDescription": "Activer la WebView via CEF (Chromium)",
+    "searchHistory": "Rechercher dans l'historique...",
+    "noHistoryFound": "Aucun historique de lecture trouvé",
+    "noSearchResults": "Aucun résultat de recherche",
+    "sourceHidden": "{source} a été masqué",
+    "@sourceHidden": {
+        "description": "Toast after hiding a source, with an Undo action",
+        "placeholders": {
+            "source": {
+                "type": "String"
+            }
+        }
+    },
+    "clearSelection": "Annuler la sélection",
+    "@clearSelection": {
+        "description": "Tooltip for the clear-selection button in the desktop source catalogue selection bar"
+    },
+    "historyChapterCompleted": "Terminé",
+    "@historyChapterCompleted": {
+        "description": "Label on a History entry whose chapter is finished"
+    },
+    "searchSourceHint": "Rechercher dans {source}...",
+    "@searchSourceHint": {
+        "description": "Placeholder in the desktop source catalogue search box",
+        "placeholders": {
+            "source": {
+                "type": "String"
+            }
+        }
+    },
+    "searchResults": "Résultats de recherche",
+    "@searchResults": {
+        "description": "Label for the Search results view in the desktop source catalogue switch"
+    },
+    "pinned": "Épinglées",
+    "@pinned": {
+        "description": "Heading for pinned sources in the desktop source switcher menu"
+    },
+    "recent": "Récentes",
+    "@recent": {
+        "description": "Heading for recently opened sources in the desktop source switcher menu"
+    },
+    "browseAllSources": "Toutes les sources",
+    "@browseAllSources": {
+        "description": "Menu item returning to the Browse sources list from the desktop source switcher"
+    },
+    "searchOtherSources": "Rechercher dans d'autres sources",
+    "@searchOtherSources": {
+        "description": "Menu item opening Global search with a catalogue entry's title"
+    },
+    "open": "Ouvrir",
+    "@open": {
+        "description": "Menu item opening the selected entry"
+    },
+    "searchTips": "Astuces de recherche",
+    "searchTipsPlainWords": "Les termes simples sont associés au titre, à l'auteur, aux genres et aux étiquettes.",
+    "@searchTipsPlainWords": {
+        "description": "First paragraph of the search tips dialog"
+    },
+    "searchTipsField": "Saisissez un champ suivi de deux-points, comme {example}, pour rechercher un champ spécifique. Des suggestions apparaissent lors de la saisie.",
+    "@searchTipsField": {
+        "description": "Second paragraph of the search tips dialog; {example} renders as an inline code chip and is never translated"
+    },
+    "searchTipsExclude": "Exclure avec un signe moins : {example}",
+    "@searchTipsExclude": {
+        "description": "Third paragraph of the search tips dialog; {example} renders as an inline code chip and is never translated"
+    },
+    "updateProgressManualMarkReadDesc": "Ne s'applique pas au \"marquer comme lu\" de masse",
+    "@updateProgressManualMarkReadDesc": {
+        "description": "Subtitle for the manual-mark-read progress toggle"
+    },
+    "reLogin": "Jeton expiré. Reconnectez-vous.",
+    "@reLogin": {
+        "description": "Subtitle shown on a tracker tile when the token is expired, prompting the user to log in again"
+    },
+    "trackerLoginSuccess": "Connecté à {trackerName}",
+    "@trackerLoginSuccess": {
+        "description": "Toast shown after a successful tracker login",
+        "placeholders": {
+            "trackerName": {
+                "type": "String"
+            }
+        }
+    },
+    "manageTrackers": "Gérer les systèmes de suivi",
+    "@manageTrackers": {
+        "description": "Button / list-tile label that opens the Tracking settings screen from the track hub sheet"
+    },
+    "noTrackersLoggedIn": "Se connecter à un système de suivi",
+    "@noTrackersLoggedIn": {
+        "description": "Empty-state message shown in the track hub sheet when no tracker account is logged in"
+    },
+    "logInToEdit": "Se connecter pour modifier",
+    "@logInToEdit": {
+        "description": "Button shown on a read-only tracker card when the tracker account is logged out but the manga already has a bound record; tapping pops the sheet and opens Tracking Settings"
+    },
+    "trackBindSuccess": "Ajouté à {trackerName}",
+    "@trackBindSuccess": {
+        "description": "Success toast shown after a manga is successfully bound to a tracker",
+        "placeholders": {
+            "trackerName": {
+                "type": "String"
+            }
+        }
+    },
+    "trackChaptersRead": "Chapitres lus",
+    "@trackChaptersRead": {
+        "description": "Row label for the chapters-read field in the track editor"
+    },
+    "perCategorySortAndFilters": "Paramètres de tri et filtres, par catégorie",
+    "tryDifferentSearchTerm": "Essayez un terme de recherche différent",
+    "errorOccurred": "Une erreur est survenue",
+    "viewManga": "Voir le manga",
+    "timeouts": "Délais d'expiration",
+    "serverRequestTimeout": "Délai d'expiration d'une requête serveur",
+    "@serverRequestTimeout": {
+        "description": "Controls how long to wait for server responses"
+    },
+    "autoRefreshOnTimeout": "Auto-rafraîchir en cas d'expiration du délai",
+    "@autoRefreshOnTimeout": {
+        "description": "Toggle automatic retry on timeout"
+    },
+    "autoRefreshOnTimeoutDescription": "Retenter automatiquement les requêtes qui expirent",
+    "autoRefreshRetryDelay": "Délai entre tentatives d'auto-rafraîchissement",
+    "@autoRefreshRetryDelay": {
+        "description": "Delay between auto retry attempts in seconds"
+    },
+    "offlineStorageSection": "Stockage",
+    "@offlineStorageSection": {
+        "description": "Section header in Offline Settings"
+    },
+    "offlineRemoveAllDownloads": "Supprimer tous les téléchargements",
+    "@offlineRemoveAllDownloads": {
+        "description": "Label for the remove-all tile in Offline Settings"
+    },
+    "offlineRemoveAllConfirm": "Supprimer tous les chapitres téléchargés de cet appareil ? Votre bibliothèque serveur ne sera pas impactée.",
+    "@offlineRemoveAllConfirm": {
+        "description": "Body text for remove-all confirmation dialog"
+    },
+    "offlineBackgroundSection": "En arrière-plan",
+    "@offlineBackgroundSection": {
+        "description": "Section header for background download settings"
+    },
+    "downloadOverWifiOnly": "Télécharger uniquement via Wi-Fi",
+    "@downloadOverWifiOnly": {
+        "description": "Toggle to restrict background downloads to Wi-Fi connections"
+    },
+    "downloadNewChaptersInBackground": "Télécharger les nouveaux chapitres en arrière-plan",
+    "downloadNewChaptersInBackgroundDescription": "Récupérer les nouveaux chapitres des séries maintenues hors-ligne, sans ouvrir l'appli",
+    "backgroundCatchupFetchFiles": "Télécharger les fichiers en arrière-plan",
+    "backgroundCatchupFetchFilesDescription": "Si désactivé, les vérifications d'arrière-plan ne font que mettre les nouveaux chapitres en file d'attente. Les fichiers seront téléchargés à l'ouverture de l'appli.",
+    "@backgroundCatchupFetchFilesDescription": {
+        "description": "Sub-option under downloadNewChaptersInBackground: whether the background run also downloads chapter files, or only detects/queues them"
+    },
+    "offlineConcurrencyLabel": "Téléchargements simultanés",
+    "@offlineConcurrencyLabel": {
+        "description": "Label for the download concurrency slider"
+    },
+    "offlineConcurrencyValue": "{count} à la fois",
+    "@offlineConcurrencyValue": {
+        "description": "Value subtitle for the download concurrency slider",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "offlineStorageCapEnable": "Limiter le stockage hors-ligne",
+    "@offlineStorageCapEnable": {
+        "description": "Toggle to enable the storage cap safety net"
+    },
+    "offlineStorageCapLimit": "Limite de stockage",
+    "@offlineStorageCapLimit": {
+        "description": "Label for the storage cap MB slider"
+    },
+    "offlineMegabytes": "{count} MB",
+    "@offlineMegabytes": {
+        "description": "Storage cap value shown as megabytes",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "offlineTimeEvictEnable": "Auto-supprimer les vieux téléchargements",
+    "@offlineTimeEvictEnable": {
+        "description": "Toggle to enable time-based eviction"
+    },
+    "offlineKeepDaysLabel": "Garder les téléchargements pendant",
+    "@offlineKeepDaysLabel": {
+        "description": "Label for the keep-days slider"
+    },
+    "offlineDays": "{count} jours",
+    "@offlineDays": {
+        "description": "Keep-days value shown as days",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "offlineNotAvailable": "Les téléchargements hors-ligne ne sont pas disponibles sur cette plateforme.",
+    "@offlineNotAvailable": {
+        "description": "Shown in Offline Settings when offline storage is unavailable"
+    },
+    "keepOffline": "Maintenir hors-ligne",
+    "@keepOffline": {
+        "description": "Tooltip for the per-series keep-offline popup button in manga details"
+    },
+    "keepOfflineNextUnread": "Maintenir les {count} suivants non lus",
+    "@keepOfflineNextUnread": {
+        "description": "Keep-offline rule: keep the next N unread chapters downloaded (rolling buffer)",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "keepOfflineAllUnread": "Tout maintenir non lu",
+    "@keepOfflineAllUnread": {
+        "description": "Keep-offline rule: keep all unread chapters on device"
+    },
+    "keepOfflineAll": "Conserver tous les chapitres",
+    "@keepOfflineAll": {
+        "description": "Keep-offline rule: keep every chapter on device"
+    },
+    "keepOfflineNextUnreadShort": "{count} non lus",
+    "@keepOfflineNextUnreadShort": {
+        "description": "Short keep-offline status on the series page button",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "keepOfflineAllUnreadShort": "Aucun lu",
+    "@keepOfflineAllUnreadShort": {
+        "description": "Short keep-offline status on the series page button"
+    },
+    "keepOfflineAllShort": "Tous les chapitres",
+    "@keepOfflineAllShort": {
+        "description": "Short keep-offline status on the series page button"
+    },
+    "offlineDownloadAction": "Hors-ligne",
+    "@offlineDownloadAction": {
+        "description": "Series offline button label when nothing is downloaded yet"
+    },
+    "offlineOnDevice": "Sur l'appareil",
+    "@offlineOnDevice": {
+        "description": "Series offline button label when the series has downloads on this device"
+    },
+    "offlineSheetTitle": "Lecture hors-ligne",
+    "viewOffline": "Consulter hors-ligne",
+    "@viewOffline": {
+        "description": "Button on loading screens that skips waiting for the server and shows the on-device library"
+    },
+    "offlineSheetSubtitle": "Garder les chapitres téléchargés sur cet appareil, et les mettre à disposition au fil de la lecture.",
+    "offlineRemoveSeries": "Supprimer les téléchargements",
+    "@offlineRemoveSeries": {
+        "description": "Series offline action: remove this series' downloads from the device"
+    },
+    "offlineDownloadingToast": "Téléchargement vers cet appareil…",
+    "@offlineDownloadingToast": {
+        "description": "Snackbar shown after starting a series download"
+    },
+    "markAsRead": "Marquer comme lu",
+    "settingsSectionBehavior": "Comportement",
+    "@settingsSectionBehavior": {
+        "description": "Section header for library behaviour settings"
+    },
+    "chapterSwipeToLeft": "Chapitre en swipant vers la gauche",
+    "chapterSwipeToRight": "Chapitre en swipant vers la droite",
+    "chapterSwipeDisabled": "Désactivé",
+    "chapterSwipeBookmarkChapter": "Ajouter un marque-page au chapitre",
+    "markAsUnread": "Marquer comme non lu",
+    "markPreviousAsRead": "Marquer les précédents comme lus",
+    "markedAsRead": "{count, plural, =1{1 chapitre marqué comme lu} other{{count} chapitres marqués comme lus}}",
+    "@markedAsRead": {
+        "description": "Toast after bulk mark-read, with an Undo action",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "3"
+            }
+        }
+    },
+    "markedAsUnread": "{count, plural, =1{1 chapitre marqué comme non lu} other{{count} chapitres marqués comme non lus}}",
+    "@markedAsUnread": {
+        "description": "Toast after bulk mark-unread, with an Undo action",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "3"
+            }
+        }
+    },
+    "manageDownloadsNothingYet": "Rien de téléchargé pour l'instant",
+    "offlineManualOnly": "Manuel uniquement",
+    "manageDownloadsChangeRule": "Changer la règle",
+    "manageDownloadsStopKeep": "Arrêter de conserver",
+    "manageDownloadsStopDelete": "Arrêter de conserver puis supprimer les fichiers",
+    "manageDownloadsKeepFilesConfirm": "Arrêter d'auto-conserver {count} séries mais préserver les chapitres déjà téléchargés sur cet appareil ?",
+    "@manageDownloadsKeepFilesConfirm": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "manageDownloadsDeleteConfirm": "Arrêter de conserver {count} séries puis supprimer leurs chapitres déjà téléchargés sur cet appareil ? Les copies serveur ne seront pas impactées.",
+    "@manageDownloadsDeleteConfirm": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "manageDownloadsGrowConfirm": "Cela téléchargera davantage de chapitres pour {count} séries. Continuer ?",
+    "@manageDownloadsGrowConfirm": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "offlineDownloadingCount": "{count} en téléchargement",
+    "@offlineDownloadingCount": {
+        "description": "Series button label while N chapters are downloading",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "downloadsOnDeviceTab": "Sur l'appareil",
+    "@downloadsOnDeviceTab": {
+        "description": "Downloads tab: files downloaded on this device"
+    },
+    "downloadsQueue": "File d'attente",
+    "@downloadsQueue": {
+        "description": "Header title above the server download queue"
+    },
+    "moveSeriesToTop": "Déplacer la série en haut",
+    "@moveSeriesToTop": {
+        "description": "Move all queued chapters of a series to the top"
+    },
+    "moveSeriesToBottom": "Déplacer la série en bas",
+    "@moveSeriesToBottom": {
+        "description": "Move all queued chapters of a series to the bottom"
+    },
+    "keepOnThisDevice": "Conserver sur cet appareil",
+    "@keepOnThisDevice": {
+        "description": "Heading for a series' offline keep rules"
+    },
+    "cancelDownloadsTitle": "{count, plural, =1{Annuler 1 téléchargement ?} other{Annuler {count} téléchargements ?}}",
+    "@cancelDownloadsTitle": {
+        "description": "Confirmation title before cancelling selected downloads",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "cancelDownloadsMessage": "Les chapitres sélectionnés seront supprimés de la file d'attente de téléchargement.",
+    "@cancelDownloadsMessage": {
+        "description": "Confirmation message before cancelling selected downloads"
+    },
+    "cancelDownloads": "Annuler les téléchargements",
+    "@cancelDownloads": {
+        "description": "Confirm cancelling selected downloads"
+    },
+    "offlineChapterRead": "Lire",
+    "@offlineChapterRead": {
+        "description": "Open a downloaded chapter in the reader"
+    },
+    "downloadPagesProgress": "{done}/{total} pages",
+    "@downloadPagesProgress": {
+        "description": "Progress text for a downloading chapter, e.g. 24/25 pages",
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "offlineNoFiles": "Rien de téléchargé sur cet appareil pour l'instant",
+    "@offlineNoFiles": {
+        "description": "Empty state for the on-device downloads tab"
+    },
+    "yourRating": "Votre appréciation",
+    "addTag": "Ajouter une étiquette",
+    "tags": "Étiquettes",
+    "searchForExtensions": "Rechercher des extensions",
+    "searchSourcesHint": "Rechercher dans les sources...",
+    "@searchSourcesHint": {
+        "description": "Placeholder in the desktop Browse search box on the Sources and Migrate tabs"
+    },
+    "searchExtensionsHint": "Rechercher dans les extensions...",
+    "@searchExtensionsHint": {
+        "description": "Placeholder in the desktop Browse search box on the Extensions tab"
+    },
+    "hideSource": "Masquer la source",
+    "@hideSource": {
+        "description": "Menu item to hide a source from the Browse list"
+    },
+    "hiddenSources": "Sources masquées",
+    "@hiddenSources": {
+        "description": "Row in the Browse filter panel opening the hidden sources screen"
+    },
+    "trackRemoveEntry": "Supprimer le suivi",
+    "@trackRemoveEntry": {
+        "description": "Overflow menu item that removes the track record"
+    },
+    "trackRemoveConfirmTitle": "Supprimer le suivi ?",
+    "@trackRemoveConfirmTitle": {
+        "description": "Title of the confirmation dialog when removing a track record"
+    },
+    "trackRemoveConfirmBody": "Cela supprimera le suivi de cette entrée par {trackerName}.",
+    "@trackRemoveConfirmBody": {
+        "description": "Body of the remove-tracking confirmation dialog",
+        "placeholders": {
+            "trackerName": {
+                "type": "String"
+            }
+        }
+    },
+    "trackChangeEntry": "Modifier l'entrée",
+    "@trackChangeEntry": {
+        "description": "Overflow menu item that opens the tracker search to rebind to a different entry"
+    },
+    "trackPrivateBadge": "Privé",
+    "@trackPrivateBadge": {
+        "description": "Badge shown on a private track record in the track editor header"
+    },
+    "group": "Groupe",
+    "@group": {
+        "description": "Label for the Group tab in the library organizer sheet (Filter/Sort/Display/Group)"
+    },
+    "groupByDefault": "Par défaut",
+    "@groupByDefault": {
+        "description": "Group mode: by category (the existing category tabs behaviour)"
+    },
+    "groupBySource": "Par source",
+    "@groupBySource": {
+        "description": "Group mode: one tab per manga source"
+    },
+    "groupByStatus": "Par statut",
+    "@groupByStatus": {
+        "description": "Group mode: one tab per publication status"
+    },
+    "groupUngrouped": "Hors groupe",
+    "@groupUngrouped": {
+        "description": "Group mode: single tab containing all library manga"
+    },
+    "groupByTrackStatus": "Par statut de suivi",
+    "@groupByTrackStatus": {
+        "description": "Group mode: one tab per tracker status (Reading, Completed, etc.); gated on logged-in trackers"
+    },
+    "copiedImage": "Image copiée",
+    "@copiedImage": {
+        "description": "Toast shown after the current page image was copied to the clipboard"
+    },
+    "shareImage": "Partager l'image",
+    "@shareImage": {
+        "description": "Reader page-actions sheet: share the current page image file via the system share sheet"
+    },
+    "share": "Partager",
+    "@share": {
+        "description": "Series page: share the series source link via the system share sheet"
+    },
+    "saveToGallery": "Enregistrer dans galerie",
+    "@saveToGallery": {
+        "description": "Reader page-actions sheet: save the current page image to the device photo gallery"
+    },
+    "copyFirstPage": "Copier la première",
+    "@copyFirstPage": {
+        "description": "Reader page-actions sheet: copy the first page image in a two-page spread"
+    },
+    "shareFirstPage": "Partager la première",
+    "@shareFirstPage": {
+        "description": "Reader page-actions sheet: share the first page image in a two-page spread"
+    },
+    "saveFirstPage": "Enregistrer la première",
+    "@saveFirstPage": {
+        "description": "Reader page-actions sheet: save the first page image in a two-page spread"
+    },
+    "copySecondPage": "Copier la deuxième",
+    "@copySecondPage": {
+        "description": "Reader page-actions sheet: copy the second page image in a two-page spread"
+    },
+    "shareSecondPage": "Partager la deuxième",
+    "@shareSecondPage": {
+        "description": "Reader page-actions sheet: share the second page image in a two-page spread"
+    },
+    "saveSecondPage": "Enregistrer la deuxième",
+    "@saveSecondPage": {
+        "description": "Reader page-actions sheet: save the second page image in a two-page spread"
+    },
+    "copySpread": "Copier la double-page",
+    "@copySpread": {
+        "description": "Reader page-actions sheet: copy a combined two-page spread image"
+    },
+    "shareSpread": "Partager la double-page",
+    "@shareSpread": {
+        "description": "Reader page-actions sheet: share a combined two-page spread image"
+    },
+    "saveSpread": "Enregistrer la double-page",
+    "@saveSpread": {
+        "description": "Reader page-actions sheet: save a combined two-page spread image"
+    },
+    "savedToGallery": "Enregistrée dans la galerie",
+    "@savedToGallery": {
+        "description": "Toast shown after the current page image was saved to the device gallery"
+    },
+    "offlineServerMismatch": "Vos téléchargements hors-ligne proviennent d'un serveur différent.",
+    "offlineServerMismatchDisabled": "Le mode hors-ligne est désactivé. Videz les téléchargements de l'autre serveur pour le réactiver.",
+    "offlineServerMismatchClear": "Vider les vieux téléchargements",
+    "offlineServerMismatchDismiss": "Ignorer",
+    "offlineServerMismatchConfirmTitle": "Vider les données hors-ligne ?",
+    "offlineServerMismatchConfirmBody": "Cela supprime tous les mangas sur l'appareil et les téléchargements en file d'attente de l'ancien serveur.",
+    "offlineCatalogClearFailed": "Impossible de vider les données hors-ligne. Mettez en pause les téléchargements puis réessayez.",
+    "offlineServerMismatchClearAction": "Vider les données hors-ligne",
+    "keyboardShortcuts": "Raccourcis clavier",
+    "@keyboardShortcuts": {
+        "description": "Settings tile + Hotkeys page title"
+    },
+    "hotkeysGlobalSection": "Global",
+    "@hotkeysGlobalSection": {
+        "description": "Hotkeys page section header"
+    },
+    "hotkeyGoBack": "Précédente",
+    "@hotkeyGoBack": {
+        "description": "Hotkey action"
+    },
+    "hotkeyOpenLibrary": "Ouvrir la bibliothèque",
+    "@hotkeyOpenLibrary": {
+        "description": "Hotkey action"
+    },
+    "hotkeyOpenDownloads": "Ouvrir les téléchargements",
+    "@hotkeyOpenDownloads": {
+        "description": "Hotkey action"
+    },
+    "hotkeyReaderFirstPage": "Première page",
+    "@hotkeyReaderFirstPage": {
+        "description": "Reader hotkey action"
+    },
+    "hotkeyReaderLastPage": "Dernière page",
+    "@hotkeyReaderLastPage": {
+        "description": "Reader hotkey action"
+    },
+    "extensionStoresDescription": "Ajoutez des magasins d'extensions utilisables par votre serveur",
+    "@extensionStoresDescription": {
+        "description": "Subtitle for the Extension stores settings row when no stores are added yet"
+    },
+    "recommendsInOverflow": "Recommandations dans le menu débordant",
+    "@recommendsInOverflow": {
+        "description": "Setting to move the recommendations button into the overflow menu"
+    },
+    "recommendsInOverflowSubtitle": "Les afficher dans le menu ⋮ plutôt que dans une ligne sur la page du manga",
+    "@recommendsInOverflowSubtitle": {
+        "description": "Subtitle for the recommendations-in-overflow setting"
+    },
+    "preferredScanlationGroups": "Groupes préférés",
+    "@preferredScanlationGroups": {
+        "description": "Title for the preferred scanlation groups filter-sheet row and ranking dialog"
+    },
+    "preferredGroupsHint": "Les groupes cochés sont priorisés dans l'ordre. Les chapitres non couverts seront ceux d'autres groupes.",
+    "@preferredGroupsHint": {
+        "description": "Hint text explaining the preferred scanlation groups ranking dialog"
+    },
+    "noGroupPreference": "Pas de préférence",
+    "@noGroupPreference": {
+        "description": "Subtitle shown when no preferred scanlation groups are set"
+    },
+    "showAllChapterVersions": "Afficher toutes les versions",
+    "@showAllChapterVersions": {
+        "description": "Switch title to show every scanlator's copy of each chapter instead of the deduped preferred version"
+    },
+    "duplicateSameTrackerEntry": "Même entrée dans {tracker}",
+    "@duplicateSameTrackerEntry": {
+        "description": "Label on a duplicate candidate that shares a tracker binding, naming the tracker",
+        "placeholders": {
+            "tracker": {
+                "type": "String"
+            }
+        }
+    },
+    "duplicateSameTrackerEntryGeneric": "Déjà dans application de suivi",
+    "@duplicateSameTrackerEntryGeneric": {
+        "description": "Label on a duplicate candidate that shares a tracker binding when the tracker's name isn't known"
+    },
+    "bulkAddedSkipped": "{added} ajoutées, {skipped} ignorées",
+    "@bulkAddedSkipped": {
+        "description": "Summary toast after a bulk add where some entries were skipped as duplicates",
+        "placeholders": {
+            "added": {
+                "type": "int"
+            },
+            "skipped": {
+                "type": "int"
+            }
+        }
+    },
+    "bulkAdded": "{added} ajoutées à la bibliothèque",
+    "@bulkAdded": {
+        "description": "Summary toast after a bulk add where no entries were skipped",
+        "placeholders": {
+            "added": {
+                "type": "int"
+            }
+        }
+    },
+    "scanForDuplicates": "Détecter les entrées en doublon",
+    "@scanForDuplicates": {
+        "description": "Button text to run the library-wide duplicate scan"
+    },
+    "duplicatesOfflineTitleOnly": "Hors-ligne : correspondance par titre uniquement",
+    "@duplicatesOfflineTitleOnly": {
+        "description": "Notice shown during the duplicate scan while offline, since tracker and description matching need server data"
+    },
+    "duplicatesRemoveConfirm": "{count, plural, =1{Supprimer 1 entrée de votre bibliothèque ?} other{Supprimer {count} entrées de votre bibliothèque }} Cela supprime également les chapitres téléchargés sur cet appareil.",
+    "@duplicatesRemoveConfirm": {
+        "description": "Confirmation dialog body for removing entries found by the duplicate scan",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "duplicatesRemoveOfflineTooltip": "Reconnectez-vous à votre serveur pour supprimer les entrées",
+    "@duplicatesRemoveOfflineTooltip": {
+        "description": "Tooltip on the disabled remove action in the duplicate scan while offline"
+    },
+    "duplicatesRemoved": "{count} supprimées de la bibliothèque",
+    "@duplicatesRemoved": {
+        "description": "Toast after removing entries from the duplicate scan when all removals succeeded",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "duplicatesRemovedPartial": "{removed} supprimées sur {total}. Impossible de supprimer les autres.",
+    "@duplicatesRemovedPartial": {
+        "description": "Toast after removing entries from the duplicate scan when a removal failed partway, so fewer were removed than requested",
+        "placeholders": {
+            "removed": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "offlineChaptersActiveSection": "En cours de téléchargement / En file d'attente",
+    "@offlineChaptersActiveSection": {
+        "description": "Section header for chapters currently downloading or queued in the offline chapter list"
+    },
+    "offlineChaptersErrorSection": "En échec",
+    "@offlineChaptersErrorSection": {
+        "description": "Section header for chapters that failed to download"
+    },
+    "offlineChaptersEmpty": "Aucun chapitre enregistré sur cet appareil pour l'instant.",
+    "@offlineChaptersEmpty": {
+        "description": "Empty state for the offline chapter drill-down screen"
+    },
+    "offlineChapterDelete": "Supprimer de l'appareil",
+    "@offlineChapterDelete": {
+        "description": "Button / tooltip to remove an on-device chapter"
+    },
+    "notificationDownloadsPausedBudget": "La limite de téléchargement en arrière-plan d'Android est atteinte. Ouvrez Tsumiru pour réessayer.",
+    "accountRegistrationTitle": "Créer un compte",
+    "accountRecoveryTitle": "Réinitialiser le mot de passe",
+    "accountRegistrationCode": "Code d'inscription",
+    "accountRecoveryCode": "Code de récupération",
+    "accountCodeRequired": "Entrez un code",
+    "accountCurrentPassword": "Mot de passe actuel",
+    "accountNewPassword": "Nouveau mot de passe",
+    "accountConfirmPassword": "Confirmez le mot de passe",
+    "accountPasswordsDoNotMatch": "Les mots de passe ne correspondent pas",
+    "accountChangePassword": "Changer de mot de passe",
+    "accountTitle": "Compte",
+    "accountPermissions": "Permissions",
+    "accountPermissionsSummary": "{allowed} sur {total} ont été autorisées",
+    "@accountPermissionsSummary": {
+        "placeholders": {
+            "allowed": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "accountPermissionsFullAccess": "Accès complet",
+    "accountPermissionsUnavailable": "Indisponible",
+    "accountPermissionAllowed": "Autorisées",
+    "accountPermissionRestricted": "Refusées",
+    "accountRoleAdmin": "Administrateur",
+    "accountRoleUser": "Utilisateur",
+    "accountRoleVisitor": "Visiteur",
+    "accountRoleUnknown": "Rôle inconnu",
+    "accountSignOut": "Se déconnecter",
+    "accountSignOutConfirmation": "Se déconnecter de ce compte ? Vos chapitres téléchargés restent sur l'appareil.",
+    "accountPermissionInstallExtensions": "Installer des extensions",
+    "accountPermissionInstallExternalExtensions": "Installer des fichiers d'extensions",
+    "accountPermissionUninstallExtensions": "Désinstaller des extensions",
+    "accountPermissionDownloadChapters": "Télécharger des chapitres",
+    "accountPermissionManageSettings": "Gérer les paramètres serveur",
+    "accountPermissionManageUsers": "Gérer les utilisateurs",
+    "accountPermissionManageExtensionStores": "Gérer les magasins d'extensions",
+    "accountPermissionManageSourcePreferences": "Gérer les préférences de sources",
+    "accountPermissionManageCache": "Gérer le cache serveur",
+    "accountPasswordUnconfirmed": "Impossible de confirmer le changement de mot de passe. Reconnectez-vous pour continuer.",
+    "accountPasswordSignInRequired": "Reconnectez-vous pour continuer.",
+    "accountSearchUsers": "Rechercher des utilisateurs",
+    "accountCreateUser": "Créer un compte",
+    "accountCodes": "Codes en suspens",
+    "accountNoUsers": "Aucun utilisateur trouvé",
+    "accountNoCodes": "Aucun code en suspens",
+    "accountPreviousPage": "Page précédente",
+    "accountRole": "Rôle",
+    "accountBuiltInReadOnly": "Le rôle administrateur intégré et ses permissions ne peuvent pas être changés.",
+    "accountCodeShownOnce": "Copiez ce code avant de fermer. Il ne sera pas réaffiché.",
+    "accountCodeExpires": "Expire le {date}",
+    "@accountCodeExpires": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "accountRevokeCode": "Révoquer le code",
+    "accountRevokeCodeConfirmation": "Révoquer ce code ? Il ne pourra plus être utilisé pour créer un compte ou réinitialiser un mot de passe.",
+    "accountIssueRecoveryCode": "Créer un code de récupération",
+    "accountIssueRegistrationCode": "Créer un code d'inscription",
+    "accountPasswordWhitespace": "Ce serveur nécéssite un mot de passe sans espace au début ou à la fin.",
+    "accountCatalogueWithoutLogin": "Téléchargements sans connexion d'un compte",
+    "accountInactiveCatalogues": "Téléchargements de comptes inactifs",
+    "accountCatalogueOwner": "Compte {id}",
+    "@accountCatalogueOwner": {
+        "placeholders": {
+            "id": {
+                "type": "String"
+            }
+        }
+    },
+    "accountCatalogueUnknownServer": "Serveur inconnu",
+    "accountCataloguesUnavailable": "Impossible de charger les téléchargements stockés du compte.",
+    "accountCatalogueRemoveTitle": "Supprimer les téléchargements du compte ?",
+    "accountCatalogueRemoveConfirm": "Supprimer les chapitres téléchargés et la bibliothèque hors-ligne de {account} sur {server} de cet appareil ? Les données serveur ne seront pas impactées.",
+    "@accountCatalogueRemoveConfirm": {
+        "placeholders": {
+            "account": {
+                "type": "String"
+            },
+            "server": {
+                "type": "String"
+            }
+        }
+    },
+    "accountCatalogueRemoveFailed": "Impossible de supprimer les téléchargements du compte. Ils sont peut-être en cours d'utilisation.",
+    "offlineRecoveryRunning": "Récupération des téléchargements. Vous pouvez continuer à utiliser l'appli.",
+    "offlineRecoveryFailed": "Récupération du téléchargement interrompue. Les fichiers existants ont été conservés. Réessayez pour continuer.",
+    "offlineRecoveryUnavailable": "Les chapitres enregistrés sont temporairement indisponibles pendant la récupération des téléchargements.",
+    "offlineRecoveryCompleted": "{count} images récupérées",
+    "@offlineRecoveryCompleted": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "offlineRecoveryConflicts": "Certains chapitres ont des progressions de lecture différentes entre l'original et la copie actuelle. Choisissez quelle progression conserver. Les deux copies sont sauvegardées.",
+    "offlineRecoveryReview": "Examiner la progression",
+    "offlineRecoveryOriginal": "Utiliser l'originale",
+    "offlineRecoveryCurrent": "Utiliser l'actuelle",
+    "offlineRecoveryOriginalAll": "Utiliser l'originale pour toutes",
+    "offlineRecoveryCurrentAll": "Utiliser l'actuelle pour toutes",
+    "offlineRecoveryNotBookmarked": "Sans marque-page",
+    "offlineRecoveryLastRead": "Lu pour la dernière fois : {time}",
+    "@offlineRecoveryLastRead": {
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "offlineRecoveryUnknownTime": "Sans historique",
+    "offlineRecoveryPendingSync": "Synchro en attente : {fields}",
+    "@offlineRecoveryPendingSync": {
+        "placeholders": {
+            "fields": {
+                "type": "String"
+            }
+        }
+    },
+    "offlineRecoveryNoPendingSync": "Aucun changement en attente",
+    "offlineRecoveryPagePosition": "position de la page",
+    "offlineRecoveryReadStatus": "statut de lecture",
+    "offlineRecoveryBookmark": "marque-page",
+    "offlineRecoveryManualRead": "Statut de lecture changé manuellement",
+    "bulkDownloadPresetDescription": "{preset} pour toutes les séries sélectionnées. Les chapitres déjà téléchargés seront ignorés.",
+    "@bulkDownloadPresetDescription": {
+        "description": "Confirmation for applying a chapter download preset to selected library series",
+        "placeholders": {
+            "preset": {
+                "type": "String"
+            }
+        }
+    },
+    "sync": "Synchro",
+    "syncyomi": "SyncYomi",
+    "@syncyomi": {
+        "description": "Settings entry and screen title for the SyncYomi library sync server"
+    },
+    "syncyomiSubtitle": "Synchronisez votre bibliothèque et progressions de lecture via un serveur SyncYomi",
+    "syncYomiEnabled": "Synchro avec SyncYomi",
+    "syncYomiHost": "Hôte",
+    "@syncYomiHost": {
+        "description": "Base URL of the SyncYomi server, e.g. the origin only, without /api/sync"
+    },
+    "syncYomiHostHint": "https://syncyomi.exemple.com",
+    "syncYomiHostInvalid": "Entrez une URL commençant par http:// ou https://",
+    "syncYomiApiKey": "Clé API",
+    "syncYomiSet": "Prêt",
+    "syncYomiNotSet": "Pas prêt",
+    "syncYomiSyncInterval": "Intervalle de synchro",
+    "syncYomiEvery30Minutes": "Toutes les 30 minutes",
+    "syncYomiEveryHour": "Toutes les heures",
+    "syncYomiEvery3Hours": "Toutes les 3 heures",
+    "syncYomiEvery6Hours": "Toutes les 6 heures",
+    "syncYomiEvery12Hours": "Toutes les 12 heures",
+    "syncYomiDaily": "Quotidien",
+    "syncYomiWeekly": "Hebdomadaire",
+    "syncYomiEveryNHours": "{count, plural, =1{Toutes les heures} other{Toutes les {count} heures}}",
+    "@syncYomiEveryNHours": {
+        "description": "Interval wording for a server-set interval the picker does not offer",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "syncYomiEveryNMinutes": "{count, plural, =1{Toutes les minutes} other{Toutes les {count} minutes}}",
+    "@syncYomiEveryNMinutes": {
+        "description": "Interval wording for a server-set interval under an hour",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "syncYomiSyncData": "Données de synchro",
+    "@syncYomiSyncData": {
+        "description": "Which kinds of data a SyncYomi sync carries"
+    },
+    "syncYomiSyncDataNone": "Aucune sélectionnée",
+    "syncYomiSyncDataInclude": "Inclure : {list}",
+    "@syncYomiSyncDataInclude": {
+        "description": "Summary of the data kinds a sync includes, comma separated",
+        "placeholders": {
+            "list": {
+                "type": "String"
+            }
+        }
+    },
+    "syncYomiSyncDataManga": "Entrées de bibliothèque",
+    "syncYomiSyncDataChapters": "Chapitres",
+    "syncYomiSyncDataCategories": "Catégories",
+    "syncYomiSyncDataHistory": "Historique",
+    "syncYomiSyncDataTracking": "Suivi",
+    "syncYomiSyncNow": "Synchroniser maintenant",
+    "syncYomiNeverSynced": "Jamais synchronisé",
+    "syncYomiLastSynced": "Dernière synchro : {time}",
+    "@syncYomiLastSynced": {
+        "description": "Status line after a successful sync; time is a localised date and time",
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "syncYomiLastSyncFailed": "Échec de la dernière synchro : {error}",
+    "@syncYomiLastSyncFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "syncYomiUnknownError": "Erreur inconnue",
+    "syncYomiSyncing": "Synchro en cours…",
+    "@syncYomiSyncing": {
+        "description": "Status line and tooltip while a step the app does not know is running"
+    },
+    "syncYomiSyncingStep": "Synchro : {step}",
+    "@syncYomiSyncingStep": {
+        "placeholders": {
+            "step": {
+                "type": "String"
+            }
+        }
+    },
+    "syncYomiStepStarting": "Démarrage",
+    "syncYomiStepCreatingBackup": "Création de la sauvegarde",
+    "syncYomiStepDownloading": "Téléchargement en cours",
+    "syncYomiStepMerging": "Fusion en cours",
+    "syncYomiStepUploading": "Hébergement en cours",
+    "syncYomiStepRestoring": "Restauration en cours",
+    "syncYomiSyncStarted": "Synchro démarrée",
+    "syncYomiAlreadyRunning": "Une synchro est déjà en cours d'exécution",
+    "syncYomiDisabled": "Activez la Synchro avec SyncYomi d'abord",
+    "syncYomiUnsupported": "Ce serveur ne supporte pas SyncYomi. Mettez à jour Suwayomi pour l'utiliser.",
+    "@syncYomiUnsupported": {
+        "description": "Message on the SyncYomi settings screen when the server has no SyncYomi settings"
+    },
+    "koreaderSync": "Synchro KOReader",
+    "koreaderSyncSubtitle": "Synchronisez la progression de lecture avec KOReader",
+    "koreaderSyncStatus": "Statut de synchro",
+    "koreaderSyncStatusDisconnected": "Déconnecté",
+    "koreaderSyncConnectedAs": "Connecté en tant que {username} à {serverAddress}",
+    "@koreaderSyncConnectedAs": {
+        "description": "KOReader Sync connection status subtitle",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            },
+            "serverAddress": {
+                "type": "String"
+            }
+        }
+    },
+    "koreaderSyncConnectTitle": "Connecter le serveur de synchro KOReader",
+    "koreaderSyncDisconnectTitle": "Déconnecter le serveur de synchro KOReader",
+    "koreaderSyncConnect": "Connecter",
+    "koreaderSyncDisconnect": "Déconnecter",
+    "koreaderSyncUsername": "Nom d'utilisateur",
+    "koreaderSyncConnectFailed": "Échec de connexion au serveur de synchro KOReader.",
+    "koreaderSyncDisconnectFailed": "Échec de déconnexion du serveur de synchro KOReader.",
+    "koreaderSyncUnknownError": "Erreur inconnue",
+    "koreaderSyncStrategyForward": "Synchro vers un état plus récent",
+    "koreaderSyncStrategyBackward": "Synchro vers un état plus ancien",
+    "koreaderSyncStrategyPrompt": "Demander",
+    "koreaderSyncStrategyKeepLocal": "Conserver le local",
+    "koreaderSyncStrategyKeepRemote": "Conserver le distant",
+    "koreaderSyncStrategyDisabled": "Désactivé",
+    "koreaderSyncChecksumMethod": "Méthode de correspondance des documents",
+    "koreaderSyncChecksumBinary": "Binaire",
+    "koreaderSyncChecksumFilename": "Nom de fichier",
+    "koreaderSyncPercentageTolerance": "Pourcentage de tolérance",
+    "koreaderSyncPercentageToleranceDescription": "La synchro ne se déclenchera pas si la différence de progression est inférieure à cette tolérance.",
+    "koreaderSyncPercentageToleranceInvalid": "Entrez un nombre entre 0 et 1.",
+    "koreaderSyncShowPassword": "Afficher le mot de passe",
+    "koreaderSyncHidePassword": "Masquer le mot de passe",
+    "koreaderSyncUnsupported": "Ce serveur ne supporte pas la synchro KOReader. Mettez à jour Suwayomi pour l'utiliser.",
+    "webInterface": "Interface Web",
+    "webInterfaceUnsupported": "Ce serveur ne supporte pas les paramètres d'interface web.",
+    "unsupportedPreference": "Ce paramètre n'est pas supporté par l'appli.",
+    "webInterfaceInterface": "Interface",
+    "webInterfaceOpenWith": "Ouvrir avec",
+    "webInterfaceBrowser": "Navigateur",
+    "webInterfaceElectron": "Electron",
+    "webInterfaceLaunchDescription": "Où démarrer l'interface web (WebUI) au démarrage du serveur",
+    "initialOpenInBrowserEnabled": "Ouvrir l'interface web (WebUI) au démarrage du serveur",
+    "electronPath": "Chemin de Electron",
+    "electronPathDescription": "Le chemin vers l'installation Electron sur le serveur",
+    "electronPathDefault": "Par défaut",
+    "images": "Images",
+    "imageProcessingClearCache": "Vider le cache",
+    "imageProcessingClearedCache": "Cache vidé",
+    "imageProcessingCouldNotClearCache": "Impossible de vider le cache",
+    "imageDownloadProcessing": "Convertir les images téléchargées",
+    "imageServeProcessing": "Convertir les images mises à disposition",
+    "imageProcessingMimeType": "Type d'image",
+    "imageProcessingTargetMode": "Action",
+    "imageProcessingMimeTypeTarget": "Convertir en",
+    "imageProcessingCompressionLevel": "Qualité",
+    "imageProcessingCallTimeout": "Expiration de la demande",
+    "imageProcessingConnectTimeout": "Expiration de la connexion",
+    "imageProcessingSearchParameters": "Paramètres de recherche",
+    "imageProcessingSearchParametersCount": "Paramètres de recherche ({count})",
+    "@imageProcessingSearchParametersCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "imageProcessingHeaders": "Entêtes",
+    "imageProcessingHeadersCount": "Entêtes ({count})",
+    "@imageProcessingHeadersCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "imageProcessingName": "Nom",
+    "imageProcessingValue": "Valeur",
+    "imageProcessingSecond": "Seconde",
+    "imageProcessingInvalidInput": "Données d'entrée invalides",
+    "imageProcessingFailedToSave": "Échec de l'enregistrement des changements",
+    "imageProcessingDisabled": "Désactivé",
+    "imageProcessingImage": "Image",
+    "imageProcessingUrl": "URL",
+    "imageProcessingImageDescription": "Convertir les images dans des formats différents",
+    "imageProcessingUrlDescription": "Convertir les images dans des formats différents",
+    "database": "Base de données",
+    "databaseType": "Type",
+    "databaseTypeH2": "H2",
+    "databaseTypePostgresql": "PostgreSQL",
+    "databaseUrl": "URL de la base de données",
+    "databaseUrlHint": "postgresql://localhost:5432/suwayomi",
+    "databaseUsername": "Nom d'utilisateur",
+    "databasePassword": "Mot de passe",
+    "hikariConnectionPool": "Réutiliser les connexions de base de données",
+    "hikariConnectionPoolDescription": "Plus rapide, mais peut causer des erreurs de lecture sur certaines configurations.",
+    "logs": "Journaux",
+    "logFileCleanup": "Nettoyage du fichier journal",
+    "maxLogFileSize": "Taille maximale du fichier journal",
+    "maxLogFolderSize": "Taille maximale de l'ensemble des fichiers journaux",
+    "logSizeExamples": "Exemples de valeurs possibles : 1 (octets), 1KB (kilooctets), 1MB (megaoctets), 1GB (gigaoctets)",
+    "webInterfaceWebUI": "Interface web (WebUI)",
+    "webInterfaceWebUIDescription": "Utiliser l'interface web (WebUI) par défaut",
+    "webInterfaceVUI": "VUI",
+    "webInterfaceVUIDescription": "Une interface web focalisée sur les aperçus et compilée avec Svelte",
+    "webInterfaceTsumiru": "Tsumiru",
+    "webInterfaceTsumiruDescription": "Une interface web compilée avec Flutter, avec des applis pour toutes les plateformes",
+    "webInterfaceCustom": "Personnalisée",
+    "webInterfaceCustomDescription": "Utilisez une interface web (WebUI) personnalisée. Remplacez le contenu du répertoire \"webUI\" dans le répertoire racine du serveur par vos fichiers WebUI personnalisés.",
+    "webInterfaceUnknown": "Interface inconnue",
+    "webInterfaceChannel": "Canal de mises à jour",
+    "webInterfaceBundled": "Intégré",
+    "webInterfaceBundledDescription": "Utilise la version fournie avec l'installation du serveur",
+    "webInterfaceStable": "Stable",
+    "webInterfaceStableDescription": "Utilise la version publiée la plus récente.",
+    "webInterfacePreview": "Aperçu",
+    "webInterfacePreviewDescription": "Utilise les toutes dernières fonctionnalités et nous aide à les finaliser pour les versions stables.",
+    "webInterfaceBundledOnly": "Intégré ne fonctionne qu'avec l'interface web (WebUI) par défaut. Choisissez Stable ou Aperçu pour utiliser d'autres interfaces.",
+    "webInterfaceAutomaticUpdates": "Mises à jour automatiques",
+    "webInterfaceOff": "Désactivées",
+    "webInterfaceHours": "{hours, plural, =1{Toutes les heures} other{Toutes les {hours} heures}}",
+    "@webInterfaceHours": {
+        "placeholders": {
+            "hours": {
+                "type": "int"
+            }
+        }
+    },
+    "webInterfaceInstalledVersion": "Version installée",
+    "webInterfaceCheckUpdate": "Vérifier les mises à jour",
+    "webInterfaceInstallUpdate": "Installer",
+    "webInterfaceUpdateAvailable": "Mise à jour disponible : {tag}",
+    "@webInterfaceUpdateAvailable": {
+        "placeholders": {
+            "tag": {
+                "type": "String"
+            }
+        }
+    },
+    "webInterfaceInstallSwitch": "Installer pour passer le serveur en {name}",
+    "@webInterfaceInstallSwitch": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "webInterfaceUpToDate": "À jour",
+    "webInterfaceInstalling": "Installation de la mise à jour : {progress} %",
+    "@webInterfaceInstalling": {
+        "placeholders": {
+            "progress": {
+                "type": "int"
+            }
+        }
+    },
+    "webInterfaceInstalled": "Mise à jour de l'interface web installée.",
+    "webInterfaceUpdateFailed": "Le serveur n'a pas pu installer la mise à jour de l'interface web. Consultez les journaux serveur puis réessayez.",
+    "webInterfaceError": "Interface web : {error}",
+    "@webInterfaceError": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "webInterfaceCustomUpdates": "Les interfaces personnalisées s'installent manuellement dans le répertoire \"webUI\" du serveur.",
+    "updatedByYourServer": "Mis à jour par votre serveur",
+    "serverInstalledNewTsumiru": "Une nouvelle version de Tsumiru est installée sur votre serveur",
+    "reloadWebBuild": "Recharger",
+    "couldntReachSource": "Impossible d'atteindre {source}",
+    "@couldntReachSource": {
+        "description": "Inline error in a global search source row",
+        "placeholders": {
+            "source": {
+                "type": "String"
+            }
+        }
+    },
+    "editCover": "Modifier la couverture",
+    "@editCover": {
+        "description": "Title of the custom cover picker"
+    },
+    "coverUpdated": "Couverture modifiée",
+    "@coverUpdated": {
+        "description": "Confirmation after saving a custom cover"
+    },
+    "coverUpdateFailed": "Échec de la modification de couverture",
+    "@coverUpdateFailed": {
+        "description": "Error after saving a custom cover fails"
+    },
+    "customCoversTsumiruOnly": "Les couvertures personnalisées ne s'affichent que dans les clients Tsumiru.",
+    "@customCoversTsumiruOnly": {
+        "description": "Note under the cover picker search field"
+    },
+    "thumbnailUrl": "URL de la vignette",
+    "@thumbnailUrl": {
+        "description": "Label of the pasted image link field in the cover picker"
+    },
+    "paste": "Coller",
+    "@paste": {
+        "description": "Tooltip for the paste button in the cover picker"
+    },
+    "recommendationsLoadFailed": "Impossible de charger les recommandations de {provider}. Réessayez plus tard.",
+    "@recommendationsLoadFailed": {
+        "placeholders": {
+            "provider": {
+                "type": "String"
+            }
+        }
+    },
+    "recommendationsServiceUnavailable": "{provider} est temporairement indisponible. Réessayez plus tard.",
+    "@recommendationsServiceUnavailable": {
+        "placeholders": {
+            "provider": {
+                "type": "String"
+            }
+        }
+    },
+    "suggestionsFetching": "Récupération des suggestions…",
+    "suggestionsEmpty": "Aucune suggestion trouvée pour ce titre.",
+    "suggestionsLoadFailed": "Impossible de charger les suggestions. Réessayez plus tard.",
+    "trackerOAuthLinkInvalid": "Ce lien de connexion n'est plus valide. Recommencez la procédure de connexion à l'appli de suivi.",
+    "trackerOAuthSaveFailed": "Impossible d'enregistrer la requête de connexion. Réessayez.",
+    "trackerOAuthBrowserFallback": "Impossible d'ouvrir le navigateur. Le lien de connexion a été copié dans le presse-papiers.",
+    "serverSignIn": "Connexion",
+    "basicAuthDeprecationTitle": "\"Authentification basique\" est déprécié",
+    "basicAuthDeprecationBody": "Veuillez changer de méthode d'authentification dans les paramètres de connexion de votre serveur.",
+    "serverAuthMode": "Mode d'authentification",
+    "serverAuthNone": "Aucun",
+    "serverAuthBasic": "Authentification basique",
+    "serverAuthUsername": "Nom d'utilisateur",
+    "serverAuthPassword": "Mot de passe",
+    "serverAdminUsername": "Nom d'utilisateur de l'administrateur",
+    "serverAdminPassword": "Mot de passe de l'administrateur",
+    "serverJwtAudience": "Déclaration d'audience JWT",
+    "serverAccessExpiry": "Expiration du jeton d'accès",
+    "serverRefreshExpiry": "Rester connecté pendant",
+    "serverSignInConfirmTitle": "Modifier les paramètres de connexion ?",
+    "serverSignInConfirmBody": "Cela modifie la façon de se connecter pour tous sur ce serveur.",
+    "serverSignInChange": "Modifier",
+    "serverSignInCredentialsRequired": "Entrez d'abord un nom d'utilisateur et un mot de passe.",
+    "serverSignInAdminOnly": "Seul l'administrateur peut modifier ces identifiants.",
+    "serverSignInWebMode": "Ce mode de connexion ne peut pas être choisi dans un navigateur.",
+    "serverSignInWebCredentials": "Ces identifiants ne peuvent pas être changés depuis un navigateur.",
+    "serverSignInUsernameTaken": "Un autre compte utilise ce nom d'utilisateur.",
+    "serverSignInManageUsers": "La permission \"Gérer les utilisateurs\" est nécessaire pour changer le nom d'utilisateur de l'administrateur.",
+    "serverSignInUnknown": "Impossible de vérifier les paramètres de connexion du serveur.",
+    "serverSignInMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+    "@serverSignInMinutes": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "serverSignInDays": "{count, plural, =1{1 jours} other{{count} jours}}",
+    "@serverSignInDays": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "databaseSchema": "Schéma",
+    "hikariMaxPoolSize": "Nombre maximal de connexions",
+    "includeUserSettings": "Paramètres utilisateur",
+    "removeMangaFromCategories": "Oublier les catégories du manga",
+    "ignoreFilters": "Ignorer les filtres lors de la recherche",
+    "fuzzySearch": "Recherche approximative",
+    "cleanupDatabase": "Nettoyer la base de données",
+    "cleanupDatabaseConfirm": "Supprimer les entrées hors bibliothèque des catégories ?",
+    "downloadAhead": "Télécharger à l'avance",
+    "autoDownloadWhileReading": "Auto-télécharger pendant la lecture",
+    "downloadAheadLimit": "Nombre de chapitres non lus à télécharger",
+    "hideLibraryEntries": "Masquer les entrées déjà dans la bibliothèque",
+    "retryErroredPages": "Réessayer les pages en erreur",
+    "openChapterInWebView": "Ouvrir dans la WebView",
+    "shareChapterLink": "Partager le lien du chapitre",
+    "pushKoReaderProgress": "Envoyer la progression à KOReader",
+    "pullKoReaderProgress": "Obtenir la progression depuis KOReader",
+    "koSyncLocationPrompt": "Synchro à la page {page} depuis l'appareil \"{device}\" ?",
+    "@koSyncLocationPrompt": {
+        "placeholders": {
+            "page": {
+                "type": "int"
+            },
+            "device": {
+                "type": "String"
+            }
+        }
+    },
+    "duplicateChapters": "Chapitres en doublon",
+    "openRandomEntry": "Ouvrir une entrée au hasard",
+    "savedSearches": "Recherches sauvegardées",
+    "saveSearch": "Sauvegarder la recherche",
+    "saveCurrentSearch": "Sauvegarder la recherche actuelle",
+    "deleteSearch": "Supprimer la recherche",
+    "openHomepage": "Ouvrir dans la WebView",
+    "extensionInfo": "Infos de l'extension",
+    "extensionLibrary": "Bibliothèque",
+    "extensionStore": "Magasin",
+    "extensionVersion": "Version",
+    "extensionLanguage": "Langue",
+    "confirmDatabaseTitle": "Modifier les paramètres de base de données",
+    "confirmDatabaseMessage": "Modifier ces paramètres peut déconnecter le serveur ou le faire changer de base de données.",
+    "confirmNetworkTitle": "Modifier le réseau du serveur",
+    "confirmNetworkMessage": "Modifier ce paramètre peut rendre le serveur inaccessible.",
+    "confirmImageCacheMessage": "Cela vide les images en cache sur le serveur et sur cet appareil.",
+    "confirmWebViewCacheMessage": "Cela vide les cookies et le cache WebView et peut vous déconnecter des sources.",
+    "confirmUninstallMessage": "Cela supprime l'extension et ses sources du serveur.",
+    "confirmKoPushMessage": "Cela remplace la progression KOReader du chapitre par votre progression actuelle.",
+    "confirmKoPullMessage": "Cela remplace la progression du chapitre en local et sur le serveur par la progression KOReader.",
+    "confirmSeriesReadMessage": "Cela remplace la progression de lecture de tous les chapitres pour les séries sélectionnées.",
+    "confirmClearQueueTitle": "Vider la file d'attente de téléchargement",
+    "confirmClearQueueMessage": "Cela supprime tous les chapitres de la file d'attente de téléchargement du serveur.",
+    "confirmDeleteNoteTitle": "Supprimer la note",
+    "confirmDeleteNoteMessage": "Enregistrer une note vide supprime la note existante.",
+    "confirmOverwriteSearchTitle": "Écraser la recherche sauvegardée",
+    "confirmOverwriteSearchMessage": "Cela remplace la requête et les filtres sauvegardés sous ce nom.",
+    "confirmOverwriteAction": "Écraser",
+    "savedSearchInvalid": "Recherche sauvegardée invalide, les filtres ont changé",
+    "@savedSearchInvalid": {
+        "description": "Toast shown when a saved search no longer matches the source filters."
+    },
+    "confirmDeleteBothDownloadsMessage": "Cela supprime le chapitre téléchargé du serveur et de cet appareil, y compris les copies du traducteur correspondant.",
+    "confirmDeleteDeviceMessage": "Cela supprime le téléchargement du chapitre de cet appareil.",
+    "confirmDeleteSeriesDeviceMessage": "Cela cesse la conservation hors-ligne de la série et supprime tous ses téléchargements sur l'appareil.",
+    "confirmServerOriginTitle": "Modifier l'adresse du serveur",
+    "confirmServerOriginMessage": "Modifier le schéma, le nom d'hôte ou le port purge les identifiants enregistrés sur cet appareil. Vous devrez vous reconnecter.",
+    "confirmNoSignInTitle": "Utiliser sans connexion",
+    "confirmNoSignInMessage": "Cela purge les identifiants enregistrés sur cet appareil. Vous devrez les taper à nouveau si le serveur nécessite une connexion.",
+    "clearSignInCredentials": "Purger les identifiants",
+    "confirmKeepRuleTitle": "Modifier la règle hors-ligne",
+    "confirmKeepRuleMessage": "Cette modification supprime les chapitres déjà téléchargés sur cet appareil.",
+    "confirmDuplicateMigrationMessage": "Migrer depuis {source} vers {target} ? Cela copie les données de la série vers la cible et supprime l'original de votre bibliothèque.",
+    "@confirmDuplicateMigrationMessage": {
+        "placeholders": {
+            "source": {
+                "type": "String"
+            },
+            "target": {
+                "type": "String"
+            }
+        }
+    },
+    "confirmSyncYomiMessage": "SyncYomi va fusionner les données des bibliothèques locale et distante, puis héberger la sauvegarde fusionnée avant de la restaurer sur ce serveur. Continuer ?",
+    "accountAdminCheckFailed": "Impossible de vérifier les autres administrateurs. Réessayez avant de supprimer l'accès.",
+    "accountAdminCheckLoading": "Vérifier présence d'autres administrateurs avant de supprimer l'accès…",
+    "accountLastManagerRequired": "Au moins un compte doit conserver l'accès pour gérer les utilisateurs.",
+    "confirmRemoveOwnAdminTitle": "Supprimer votre propre accès administrateur ?",
+    "confirmRemoveOwnAdminMessage": "Vous allez perdre l'accès aux paramètres contrôlés par le rôle ou la permission que vous supprimez.",
+    "confirmTrackerLogoutMessage": "Cela déconnecte l'application de suivi pour toutes les personnes sur ce serveur.",
+    "confirmWebInterfaceChangeTitle": "Modifier l'interface web ?",
+    "confirmWebInterfaceChangeMessage": "Cela modifie pour tout le monde l'interface web mise à disposition par le serveur.",
+    "removeCustomCovers": "Supprimer les couvertures personnalisées",
+    "removeCustomCoversTitle": "Supprimer les couvertures personnalisées ?",
+    "removeCustomCoversBody": "Toutes les séries retournent à la couverture fournie par le serveur sur tous les clients Tsumiru.",
+    "customCoversRemoved": "Couvertures personnalisées supprimées",
+    "updateAvailableTitle": "Mise à jour disponible",
+    "updatedVersionTitle": "Version mise à jour",
+    "updateRemindLater": "Me le rappeler plus tard",
+    "updateIgnore": "Ignorer",
+    "updateChangelog": "Journal des modifications",
+    "couldNotUpdateTsumiru": "Impossible de mettre à jour Tsumiru",
+    "serverVersionAvailable": "Version du serveur {version} ({channel}) disponible au téléchargement",
+    "@serverVersionAvailable": {
+        "placeholders": {
+            "version": {
+                "type": "String"
+            },
+            "channel": {
+                "type": "String"
+            }
+        }
+    },
+    "serverVersionUpdated": "Le serveur a été mis à jour vers la version {version} ({channel})",
+    "@serverVersionUpdated": {
+        "placeholders": {
+            "version": {
+                "type": "String"
+            },
+            "channel": {
+                "type": "String"
+            }
+        }
+    },
+    "tsumiruVersionAvailable": "Version de Tsumiru {version} ({channel}) disponible au téléchargement",
+    "@tsumiruVersionAvailable": {
+        "placeholders": {
+            "version": {
+                "type": "String"
+            },
+            "channel": {
+                "type": "String"
+            }
+        }
+    },
+    "tsumiruVersionUpdated": "Tsumiru a été mise à jour vers la version {version} ({channel})",
+    "@tsumiruVersionUpdated": {
+        "placeholders": {
+            "version": {
+                "type": "String"
+            },
+            "channel": {
+                "type": "String"
+            }
+        }
+    },
+    "tsumiruUpdating": "{progress} % | Mise à jour en cours…",
+    "@tsumiruUpdating": {
+        "placeholders": {
+            "progress": {
+                "type": "String"
+            }
+        }
+    }
+}

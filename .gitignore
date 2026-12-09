@@ -1,0 +1,8 @@
+/dist/
+*.apk
+*.aab
+*.jks
+*.keystore
+.env
+local.properties
+

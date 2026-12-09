@@ -1,0 +1,113 @@
+// Copyright (c) 2026 Contributors to the Suwayomi project
+//
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../graphql/__generated__/schema.graphql.dart';
+import '../../../utils/extensions/custom_extensions.dart';
+import '../../../utils/motion/reduce_motion.dart';
+import '../../account/data/account_providers.dart';
+import '../data/offline_database.dart';
+
+const kOfflineBufferSizes = [5, 10, 25];
+
+/// Null on dismissal; remove true requires deleting local chapters as well as changing the rule.
+/// Stopping rules and deleting files remain available without download permission.
+Future<({OfflineKeepRule rule, int count, bool remove})?> pickOfflineKeepRule(
+  BuildContext context,
+) {
+  return showModalBottomSheet<({OfflineKeepRule rule, int count, bool remove})>(
+    context: context,
+    sheetAnimationStyle: context.motionStyle,
+    showDragHandle: true,
+    // The library-update strip shrinks available height; avoid the default 9/16 sheet cap.
+    isScrollControlled: true,
+    builder: (sheetContext) => Consumer(
+      builder: (context, sheetRef, _) {
+        final canDownload = sheetRef
+            .watch(settledAccountAccessProvider)
+            .allows(Enum$UserPermission.DOWNLOAD_CHAPTERS);
+        return SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (!canDownload)
+                  ListTile(
+                    subtitle: Text(context.l10n.accountPermissionDenied),
+                  ),
+                for (final n in kOfflineBufferSizes)
+                  ListTile(
+                    leading: const Icon(FluentIcons.bookmark_add_24_regular),
+                    title: Text(sheetContext.l10n.keepOfflineNextUnread(n)),
+                    onTap: canDownload
+                        ? () => Navigator.pop(sheetContext, (
+                            rule: OfflineKeepRule.nUnread,
+                            count: n,
+                            remove: false,
+                          ))
+                        : null,
+                  ),
+                ListTile(
+                  leading: const Icon(FluentIcons.book_open_24_regular),
+                  title: Text(sheetContext.l10n.keepOfflineAllUnread),
+                  onTap: canDownload
+                      ? () => Navigator.pop(sheetContext, (
+                          rule: OfflineKeepRule.allUnread,
+                          count: 3,
+                          remove: false,
+                        ))
+                      : null,
+                ),
+                ListTile(
+                  leading: const Icon(FluentIcons.library_24_regular),
+                  title: Text(sheetContext.l10n.keepOfflineAll),
+                  onTap: canDownload
+                      ? () => Navigator.pop(sheetContext, (
+                          rule: OfflineKeepRule.all,
+                          count: 3,
+                          remove: false,
+                        ))
+                      : null,
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(FluentIcons.bookmark_off_24_regular),
+                  title: Text(sheetContext.l10n.manageDownloadsStopKeep),
+                  onTap: () => Navigator.pop(sheetContext, (
+                    rule: OfflineKeepRule.off,
+                    count: 0,
+                    remove: false,
+                  )),
+                ),
+                ListTile(
+                  leading: Icon(
+                    FluentIcons.delete_24_regular,
+                    color: sheetContext.theme.colorScheme.error,
+                  ),
+                  title: Text(
+                    sheetContext.l10n.manageDownloadsStopDelete,
+                    style: TextStyle(
+                      color: sheetContext.theme.colorScheme.error,
+                    ),
+                  ),
+                  onTap: () => Navigator.pop(sheetContext, (
+                    rule: OfflineKeepRule.off,
+                    count: 0,
+                    remove: true,
+                  )),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    ),
+  );
+}
