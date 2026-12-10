@@ -7,12 +7,16 @@ import suwayomi.tachidesk.graphql.types.SyncStatus
 import suwayomi.tachidesk.graphql.types.toStatus
 
 class SyncQuery {
-    data class PendingGitHubExtensions(val repositories: List<String>, val packages: List<String>)
+    data class PendingGitHubExtensions(
+        val repositories: List<String>,
+        val packages: List<String>,
+        val excludedPackages: List<String>,
+    )
 
     @RequireAuth
     fun lastSyncStatus(): SyncStatus? = SyncManager.lastSyncState.value?.toStatus()
 
     @RequireAuth
     fun pendingGitHubExtensions(): PendingGitHubExtensions? =
-        GitHubSyncService.pendingExtensions()?.let { PendingGitHubExtensions(it.repositories(), it.packages()) }
+        GitHubSyncService.pendingExtensions()?.let { PendingGitHubExtensions(it.repositories(), it.packages(), it.excludedPackages()) }
 }

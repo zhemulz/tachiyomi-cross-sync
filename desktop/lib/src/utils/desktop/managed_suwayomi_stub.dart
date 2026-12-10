@@ -18,3 +18,8 @@ Future<bool> readManagedSyncFrequency() async => false;
 Future<void> setManagedSyncFrequency(bool enabled) async {}
 Future<bool> clearManagedGitHubSyncCache() async => false;
 Future<bool> installManagedGitHubExtensions() async => false;
+
+Future<bool> setManagedGitHubExtensionExclusions(
+  List<String> names, {
+  required bool excluded,
+}) async => false;

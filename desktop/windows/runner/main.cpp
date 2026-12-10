@@ -8,9 +8,13 @@
 
 int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
                       _In_ wchar_t *command_line, _In_ int show_command) {
+  int update_exit_code = 0;
+  if (MaybeRunUpdateFinisher(&update_exit_code)) return update_exit_code;
   if (!AcquireInstanceOrExit()) {
     return 1;
   }
+
+  if (MaybeRecoverInterruptedUpdate() != RecoveryResult::kNone) return 1;
 
   // Attach to console when present (e.g., 'flutter run') or create a
   // new console when running with a debugger.

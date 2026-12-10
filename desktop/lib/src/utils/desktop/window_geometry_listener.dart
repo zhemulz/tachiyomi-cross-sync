@@ -10,6 +10,7 @@ import 'dart:io';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:window_manager/window_manager.dart';
 
+import '../../features/about/data/tachiyomi_update.dart';
 import 'window_geometry.dart';
 import 'managed_suwayomi.dart';
 import 'window_geometry_store.dart';
@@ -78,6 +79,11 @@ class WindowGeometryListener with WindowListener {
     } finally {
       await stopManagedSuwayomi();
       if (Platform.isWindows) {
+        try {
+          await finishTachiyomiUpdateOnClose(_prefs);
+        } catch (_) {
+          // A failed handoff leaves the current application intact.
+        }
         // window_manager#478: destroy() stalls for seconds on Windows.
         await windowManager.setPreventClose(false);
         await windowManager.close();

@@ -11,6 +11,12 @@ class SyncMutation {
     @RequireAuth
     suspend fun installPendingGitHubExtensions(): Boolean = SyncManager.installPendingGitHubExtensions()
 
+    data class ExtensionExclusionsInput(val names: List<String>, val excluded: Boolean)
+
+    @RequireAuth
+    suspend fun setGitHubExtensionExclusions(input: ExtensionExclusionsInput): Boolean =
+        SyncManager.setGitHubExtensionExclusions(input.names, input.excluded)
+
     data class StartSyncInput(
         val clientMutationId: String? = null,
     )

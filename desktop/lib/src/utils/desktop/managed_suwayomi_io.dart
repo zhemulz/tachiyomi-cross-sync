@@ -221,13 +221,30 @@ Future<ManagedSyncStatus?> readManagedGitHubSyncStatus() async {
 
 Future<Map<String, List<String>>> readManagedMissingExtensions() async {
   final result = await _graphql(
-    '{ pendingGitHubExtensions { repositories packages } }',
+    '{ pendingGitHubExtensions { repositories packages excludedPackages } }',
   );
   final pending = result['pendingGitHubExtensions'] as Map?;
   return {
     'repositories': List<String>.from(pending?['repositories'] as List? ?? []),
     'packages': List<String>.from(pending?['packages'] as List? ?? []),
+    'excludedPackages': List<String>.from(
+      pending?['excludedPackages'] as List? ?? [],
+    ),
   };
+}
+
+Future<bool> setManagedGitHubExtensionExclusions(
+  List<String> names, {
+  required bool excluded,
+}) async {
+  final result = await _graphql(
+    r'mutation($input: ExtensionExclusionsInput!) { setGitHubExtensionExclusions(input: $input) }',
+    {
+      'input': {'names': names, 'excluded': excluded},
+    },
+    const Duration(seconds: 90),
+  );
+  return result['setGitHubExtensionExclusions'] == true;
 }
 
 Future<void> addManagedSyncedRepository(String url) async {

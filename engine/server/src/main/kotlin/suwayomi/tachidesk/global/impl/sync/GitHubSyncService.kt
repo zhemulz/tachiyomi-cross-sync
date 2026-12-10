@@ -61,6 +61,7 @@ internal object GitHubSyncService {
         return GitHubExtensionInventory(
             inventory.repositories().filter { storeIdentity(it) !in installedStores },
             inventory.packages() - local.packages().toSet(),
+            inventory.excludedPackages(),
         )
     }
 
@@ -76,6 +77,13 @@ internal object GitHubSyncService {
         val local = localExtensions()
         val inventory = transport.syncExtensions(local)
         extensionInventory = inventory
+        true
+    }
+
+    suspend fun setExtensionExclusions(names: List<String>, excluded: Boolean): Boolean = withContext(Dispatchers.IO) {
+        val config = config() ?: return@withContext false
+        val transport = GitHubSyncTransport(config.owner, config.repo, config.branch, config.token, "desktop-extension-list")
+        extensionInventory = transport.setExtensionExclusions(names, excluded)
         true
     }
 

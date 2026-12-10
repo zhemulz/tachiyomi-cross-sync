@@ -9,6 +9,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pub_semver/pub_semver.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../constants/app_constants.dart';
 import '../../../../constants/app_distribution.dart';
@@ -28,6 +29,7 @@ import '../../../settings/widgets/settings_group_card/settings_group_card.dart';
 import '../../data/about_repository.dart';
 import '../../data/app_update.dart';
 import '../../data/hosted_web_update.dart';
+import '../../data/tachiyomi_update.dart';
 import '../../domain/about/about_dto.dart';
 import '../../domain/server_update/server_update.dart';
 import 'controllers/about_controller.dart';
@@ -129,11 +131,18 @@ class AboutScreen extends HookConsumerWidget {
     final toast = ref.watch(toastProvider);
     final aboutAsync = usesTachiyomiBrand ? null : ref.watch(aboutProvider);
     final about = aboutAsync?.value;
-    final webUi = usesTachiyomiBrand ? null : ref.watch(aboutWebUIProvider).value;
+    final webUi = usesTachiyomiBrand
+        ? null
+        : ref.watch(aboutWebUIProvider).value;
     // Server version already includes revision as its patch number.
     final serverVer = about?.version;
     final packageInfo = ref.watch(packageInfoProvider);
     final serverHosted = ref.watch(hostedWebProvider);
+    final updatePrefs = useFuture(useMemoized(SharedPreferences.getInstance))
+        .data;
+    final updateRevision = useState(0);
+    final status = useState<String?>(null);
+    final checking = useState(false);
 
     useEffect(() {
       if (toast != null) {
@@ -202,16 +211,17 @@ class AboutScreen extends HookConsumerWidget {
                         title: context.l10n.clientVersion,
                         value: "v${packageInfo.version}",
                       ),
-                      if (!usesTachiyomiBrand) ListTile(
-                        title: Text(context.l10n.whatsNew),
-                        onTap: () async {
-                          await launchUrlInWeb(
-                            context,
-                            AppUrls.whatsNew.url,
-                            toast,
-                          );
-                        },
-                      ),
+                      if (!usesTachiyomiBrand)
+                        ListTile(
+                          title: Text(context.l10n.whatsNew),
+                          onTap: () async {
+                            await launchUrlInWeb(
+                              context,
+                              AppUrls.whatsNew.url,
+                              toast,
+                            );
+                          },
+                        ),
                       ListTile(
                         title: Text(context.l10n.helpTranslate),
                         onTap: () async {
@@ -222,6 +232,48 @@ class AboutScreen extends HookConsumerWidget {
                           );
                         },
                       ),
+                      if (usesTachiyomiBrand &&
+                          tachiyomiUpdateSupported &&
+                          updatePrefs != null) ...[
+                        SwitchListTile(
+                          key: ValueKey(updateRevision.value),
+                          title: const Text('自动更新'),
+                          subtitle: const Text('关闭软件后安装'),
+                          value: automaticTachiyomiUpdate(updatePrefs),
+                          onChanged: (enabled) async {
+                            final saved = await setAutomaticTachiyomiUpdate(
+                              updatePrefs,
+                              enabled,
+                            );
+                            if (!context.mounted) return;
+                            if (saved) {
+                              updateRevision.value++;
+                            } else {
+                              status.value = '无法保存自动更新设置';
+                            }
+                          },
+                        ),
+                        ListTile(
+                          title: const Text('立即更新'),
+                          subtitle: status.value == null
+                              ? null
+                              : Text(status.value!),
+                          onTap: checking.value
+                              ? null
+                              : () async {
+                                  checking.value = true;
+                                  status.value = '正在检查和下载更新…';
+                                  final result = await updateTachiyomi(
+                                    updatePrefs,
+                                    packageInfo.version,
+                                    manual: true,
+                                  );
+                                  if (!context.mounted) return;
+                                  status.value = result;
+                                  checking.value = false;
+                                },
+                        ),
+                      ],
                       if (!usesTachiyomiBrand && !isGooglePlayBuild)
                         ListTile(
                           title: Text(
@@ -309,8 +361,8 @@ class AboutScreen extends HookConsumerWidget {
                             title: context.l10n.githubServer,
                             icon: Icon(BrandIcons.github),
                             url: about!.github,
-                          toast: toast,
-                        ),
+                            toast: toast,
+                          ),
                         if ((about?.discord).isNotBlank)
                           MediaLaunchButton(
                             title: context.l10n.discord,

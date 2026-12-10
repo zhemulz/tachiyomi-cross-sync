@@ -231,10 +231,37 @@ internal fun syncYomiPreference(): Preference.PreferenceItem.TextPreference {
                             TextButton(enabled = !busy, onClick = { installConfirmation = true }) {
                                 Text("安装可用插件")
                             }
-                            packages.forEach { Text(it) }
+                            TextButton(enabled = !busy, onClick = {
+                                save {
+                                    SyncYomiWorker.setGitHubExtensionExclusions(context, packages, true)
+                                    pendingExtensions = SyncYomiWorker.pendingGitHubExtensions(context)
+                                    notice = "已移除当前待安装插件"
+                                }
+                            }) { Text("全部移出同步清单") }
+                            packages.forEach { name ->
+                                Text(name)
+                                TextButton(enabled = !busy, onClick = {
+                                    save {
+                                        SyncYomiWorker.setGitHubExtensionExclusions(context, listOf(name), true)
+                                        pendingExtensions = SyncYomiWorker.pendingGitHubExtensions(context)
+                                        notice = "已移出同步清单"
+                                    }
+                                }) { Text("移除此插件") }
+                            }
                         }
                     }
 
+                    if (mode == "github") {
+                        pendingExtensions?.excludedPackages()?.takeIf { it.isNotEmpty() }?.let { names ->
+                            TextButton(enabled = !busy, onClick = {
+                                save {
+                                    SyncYomiWorker.setGitHubExtensionExclusions(context, names, false)
+                                    pendingExtensions = SyncYomiWorker.pendingGitHubExtensions(context)
+                                    notice = "已恢复 ${names.size} 个插件"
+                                }
+                            }) { Text("恢复已移除的插件（${names.size}）") }
+                        }
+                    }
                     if (mode == "github" && SyncYomiWorker.backend(context) == "github") {
                         TextButton(enabled = !busy, onClick = {
                             periodic = !periodic

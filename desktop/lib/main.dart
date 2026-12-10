@@ -25,6 +25,7 @@ import 'src/constants/enum.dart';
 import 'src/constants/inter_license.dart';
 import 'src/constants/timeout_constants.dart';
 import 'src/features/about/data/hosted_web_update.dart';
+import 'src/features/about/data/tachiyomi_update.dart';
 import 'src/features/about/presentation/about/controllers/about_controller.dart';
 import 'src/features/account/data/account_bootstrap.dart';
 import 'src/features/account/data/account_session_startup.dart';
@@ -156,6 +157,11 @@ Future<void> _startApp() async {
     await startManagedSuwayomiIfSelected(sharedPreferences);
   } catch (_) {
     _logBoot('bundled Suwayomi startup failed');
+  }
+  if (usesTachiyomiBrand) {
+    unawaited(
+      updateTachiyomi(sharedPreferences, packageInfo.version, manual: false),
+    );
   }
   final legacyBoxBytes = await deleteLegacyGraphqlCacheBox();
   if (legacyBoxBytes != null) {

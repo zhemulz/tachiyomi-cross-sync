@@ -90,6 +90,27 @@ class _GitHubSyncDialogState extends ConsumerState<GitHubSyncDialog> {
   String? _status;
   List<String> _pendingRepositories = [];
   List<String> _pendingPackages = [];
+  List<String> _excludedPackages = [];
+
+  Future<void> _changeExtensionExclusions(
+    List<String> names,
+    bool excluded,
+  ) async {
+    setState(() => _busy = true);
+    try {
+      final saved = await setManagedGitHubExtensionExclusions(
+        names,
+        excluded: excluded,
+      );
+      if (!saved) throw StateError('同步进行中');
+      await _loadInventory();
+      if (mounted) setState(() => _status = excluded ? '已移出同步清单' : '已恢复到同步清单');
+    } catch (_) {
+      if (mounted) setState(() => _status = '无法更改清单，请稍后重试');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
 
   @override
   void initState() {
@@ -197,6 +218,7 @@ class _GitHubSyncDialogState extends ConsumerState<GitHubSyncDialog> {
       setState(() {
         _pendingRepositories = pending['repositories'] ?? [];
         _pendingPackages = pending['packages'] ?? [];
+        _excludedPackages = pending['excludedPackages'] ?? [];
       });
     } catch (_) {
       if (mounted) setState(() => _status = '暂时无法读取插件清单');
@@ -394,7 +416,31 @@ class _GitHubSyncDialogState extends ConsumerState<GitHubSyncDialog> {
                 child: const Text('一键安装同步插件'),
               ),
             if (_pendingPackages.isNotEmpty) const Text('同步来的未安装插件：'),
-            for (final name in _pendingPackages) Text(name),
+            if (_pendingPackages.isNotEmpty)
+              TextButton(
+                onPressed: _busy || _syncing
+                    ? null
+                    : () => _changeExtensionExclusions(_pendingPackages, true),
+                child: const Text('全部移出同步清单'),
+              ),
+            for (final name in _pendingPackages)
+              ListTile(
+                title: Text(name),
+                trailing: TextButton(
+                  onPressed: _busy || _syncing
+                      ? null
+                      : () => _changeExtensionExclusions([name], true),
+                  child: const Text('移除'),
+                ),
+              ),
+            if (_excludedPackages.isNotEmpty)
+              TextButton(
+                onPressed: _busy || _syncing
+                    ? null
+                    : () =>
+                          _changeExtensionExclusions(_excludedPackages, false),
+                child: Text('恢复已移除的插件（${_excludedPackages.length}）'),
+              ),
             if ((!_busy ? _status : null) case final message?)
               Semantics(liveRegion: true, child: Text(message)),
           ],

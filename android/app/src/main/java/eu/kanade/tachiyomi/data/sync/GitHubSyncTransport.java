@@ -135,13 +135,23 @@ public final class GitHubSyncTransport {
     }
 
     public GitHubExtensionInventory syncExtensions(GitHubExtensionInventory local) throws IOException {
+        return updateExtensions(previous -> previous.merge(local));
+    }
+
+    public GitHubExtensionInventory setExtensionExclusions(java.util.List<String> names, boolean excluded)
+            throws IOException {
+        return updateExtensions(previous -> previous.setExcluded(names, excluded));
+    }
+
+    private GitHubExtensionInventory updateExtensions(
+            java.util.function.UnaryOperator<GitHubExtensionInventory> change) throws IOException {
         requirePrivateRepository();
         for (int attempt = 0; attempt < 3; attempt++) {
             Content current = getContent(EXTENSIONS_PATH);
             GitHubExtensionInventory previous = current == null
                     ? GitHubExtensionInventory.empty()
                     : GitHubExtensionInventory.decode(current.bytes);
-            GitHubExtensionInventory combined = previous.merge(local);
+            GitHubExtensionInventory combined = change.apply(previous);
             if (combined.equals(previous)) return combined;
             try {
                 requirePrivateRepository();

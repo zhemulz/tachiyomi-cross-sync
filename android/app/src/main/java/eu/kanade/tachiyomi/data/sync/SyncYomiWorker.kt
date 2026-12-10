@@ -314,8 +314,33 @@ class SyncYomiWorker(context: Context, parameters: WorkerParameters) : Coroutine
             val raw = preferences(context).getString(key, null) ?: return@withContext null
             val remote = GitHubExtensionInventory.decode(android.util.Base64.decode(raw, android.util.Base64.NO_WRAP))
             val local = localExtensionInventory()
-            GitHubExtensionInventory(remote.repositories() - local.repositories().toSet(), remote.packages() - local.packages().toSet())
+            GitHubExtensionInventory(
+                remote.repositories() - local.repositories().toSet(),
+                remote.packages() - local.packages().toSet(),
+                remote.excludedPackages(),
+            )
         }
+
+        suspend fun setGitHubExtensionExclusions(context: Context, names: List<String>, excluded: Boolean) =
+            withContext(Dispatchers.IO) {
+                mutex.withLock {
+                    val prefs = preferences(context)
+                    require(backend(context) == BACKEND_GITHUB)
+                    val owner = requireNotNull(prefs.getString(GH_OWNER, null))
+                    val repo = requireNotNull(prefs.getString(GH_REPO, null))
+                    val branch = githubBranch(context)
+                    val token = requireNotNull(prefs.getString(GH_TOKEN, null))
+                    val device = requireNotNull(prefs.getString(DEVICE, null))
+                    val inventory = GitHubSyncTransport(owner, repo, branch, token, device)
+                        .setExtensionExclusions(names, excluded)
+                    check(
+                        prefs.edit().putString(
+                            "$EXTENSIONS:$owner/$repo@$branch",
+                            android.util.Base64.encodeToString(inventory.encode(), android.util.Base64.NO_WRAP),
+                        ).commit(),
+                    )
+                }
+            }
 
         suspend fun importGitHubExtensionStore(context: Context, url: String) = withContext(Dispatchers.IO) {
             val pending = pendingGitHubExtensions(context)

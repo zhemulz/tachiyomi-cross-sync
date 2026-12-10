@@ -21,7 +21,7 @@ constexpr int kExitFailed = 3;
 constexpr wchar_t kWindowClassName[] = L"FLUTTER_RUNNER_WIN32_WINDOW";
 constexpr wchar_t kRecoveryErrorMessage[] =
     L"Tsumiru could not finish updating. Delete the .tsumiru-update folder "
-    L"next to tsumiru.exe, then unzip the latest Windows zip from GitHub "
+    L"next to Tachiyomi.exe, then unzip the latest Windows zip from GitHub "
     L"over this folder.";
 
 struct UpdatePaths {
@@ -637,18 +637,18 @@ bool ReadManifest(const std::wstring& stage_dir,
       }
       std::wstring lower = ToLowerWide(rel);
       if (!seen.insert(lower).second) return false;
-      if (lower == L"tsumiru.exe") has_exe = true;
+      if (lower == L"tachiyomi.exe") has_exe = true;
       parsed.push_back({std::move(sha), size, std::move(rel)});
     }
     if (nl == std::string::npos) break;
     start = nl + 1;
   }
   if (!end_seen || parsed.size() != expected_count || !has_exe) return false;
-  // Keep tsumiru.exe last so new DLLs land before the exe that imports them.
+  // Keep Tachiyomi.exe last so new DLLs land before the exe that imports them.
   std::stable_partition(parsed.begin(), parsed.end(),
                         [](const ManifestEntry& entry) {
                           return ::_wcsicmp(entry.relative.c_str(),
-                                            L"tsumiru.exe") != 0;
+                                            L"Tachiyomi.exe") != 0;
                         });
   *entries = std::move(parsed);
   return true;
@@ -781,7 +781,7 @@ void CleanPendingOldFiles(const std::wstring& install_dir,
 }
 
 bool LaunchInstalled(const std::wstring& install_dir) {
-  std::wstring exe = install_dir + L"\\tsumiru.exe";
+  std::wstring exe = install_dir + L"\\Tachiyomi.exe";
   STARTUPINFOW startup{};
   startup.cb = sizeof(startup);
   PROCESS_INFORMATION info{};
@@ -798,12 +798,12 @@ bool LaunchInstalled(const std::wstring& install_dir) {
 
 RecoveryResult FailRecoveryClosed(const char* reason) {
   Log(std::string("recovery: fail closed: ") + reason);
-  ::MessageBoxW(nullptr, kRecoveryErrorMessage, L"Tsumiru",
+  ::MessageBoxW(nullptr, kRecoveryErrorMessage, L"Tachiyomi",
                 MB_OK | MB_ICONERROR);
   return RecoveryResult::kFailed;
 }
 
-int RunFinisher(const std::wstring& install_dir, DWORD timeout_ms) {
+int RunFinisher(const std::wstring& install_dir, DWORD timeout_ms, bool restart) {
   UpdatePaths paths(install_dir);
   LogGuard log_guard(paths.log);
   Log("finish-update install=" + Narrow(install_dir));
@@ -813,7 +813,7 @@ int RunFinisher(const std::wstring& install_dir, DWORD timeout_ms) {
   auto abort = [&]() {
     DeleteFilesBestEffort(prepared);
     mutex.Release();
-    LaunchInstalled(install_dir);
+    if (restart) LaunchInstalled(install_dir);
     return kExitFailed;
   };
   if (mutex.handle == nullptr) {
@@ -915,7 +915,7 @@ int RunFinisher(const std::wstring& install_dir, DWORD timeout_ms) {
   }
   if (!DeleteMarker(paths.marker)) LogFailure(L"delete marker failed");
   mutex.Release();
-  LaunchInstalled(install_dir);
+  if (restart) LaunchInstalled(install_dir);
   return 0;
 }
 
@@ -927,11 +927,14 @@ bool MaybeRunUpdateFinisher(int* exit_code) {
   if (argv == nullptr) return false;
   DWORD timeout_ms = 60000;
   bool finishing = false;
+  bool restart = true;
   bool bad_arg = false;
   for (int i = 1; i < argc; ++i) {
     std::wstring arg = argv[i];
     if (arg == L"--finish-update") {
       finishing = true;
+    } else if (arg == L"--no-restart") {
+      restart = false;
     } else if (arg == L"--wait-timeout-ms") {
       if (i + 1 >= argc || !ParsePositiveDword(argv[++i], &timeout_ms)) {
         bad_arg = true;
@@ -947,7 +950,7 @@ bool MaybeRunUpdateFinisher(int* exit_code) {
     *exit_code = kExitFailed;
     return true;
   }
-  *exit_code = RunFinisher(install_dir, timeout_ms);
+  *exit_code = RunFinisher(install_dir, timeout_ms, restart);
   return true;
 }
 

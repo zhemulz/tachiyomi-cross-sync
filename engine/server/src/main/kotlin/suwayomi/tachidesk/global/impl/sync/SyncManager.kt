@@ -147,6 +147,15 @@ object SyncManager {
         }
     }
 
+    suspend fun setGitHubExtensionExclusions(names: List<String>, excluded: Boolean): Boolean {
+        if (!syncMutex.tryLock()) return false
+        try {
+            return GitHubSyncService.setExtensionExclusions(names, excluded)
+        } finally {
+            syncMutex.unlock()
+        }
+    }
+
     suspend fun installPendingGitHubExtensions(): Boolean {
         if (!syncMutex.tryLock()) return false
         try {

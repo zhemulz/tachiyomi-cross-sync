@@ -86,7 +86,7 @@ Future<List<String>> fetchSupportedAbis() async {
   }
 }
 
-const maxUpdateAssetBytes = 300 * 1024 * 1024;
+const maxUpdateAssetBytes = 600 * 1024 * 1024;
 
 final _digestPattern = RegExp(r'^sha256:[0-9a-fA-F]{64}$');
 
@@ -111,7 +111,7 @@ bool _isUsableAsset(AppUpdateAsset? asset) =>
 AppUpdateAsset? _firstUsable(List<Map<String, dynamic>> assets, String suffix) {
   for (final json in assets) {
     final name = json['name'];
-    if (name is! String || !name.endsWith(suffix)) continue;
+    if (name is! String || !name.toLowerCase().endsWith(suffix)) continue;
     final asset = _assetFrom(json);
     if (_isUsableAsset(asset)) return asset;
   }
@@ -328,11 +328,8 @@ Future<String?> _extractWindowsUpdate(
       manifest.writeln('$digest $size $relWin');
     }
     manifest.writeln('end ${written.length}');
-    await File(p.join(incomingRoot, 'manifest.txt')).writeAsString(
-      manifest.toString(),
-      encoding: utf8,
-      flush: true,
-    );
+    await File(p.join(incomingRoot, 'manifest.txt'))
+        .writeAsString(manifest.toString(), encoding: utf8, flush: true);
     if (await stageDir.exists()) {
       await stageDir.delete(recursive: true);
     }
@@ -385,7 +382,7 @@ class AppUpdateDownloadTask {
   bool _cancelled = false;
 
   AppUpdateDownloadTask({http.Client? client})
-      : _client = client ?? http.Client();
+    : _client = client ?? http.Client();
 
   void cancel() {
     _cancelled = true;
