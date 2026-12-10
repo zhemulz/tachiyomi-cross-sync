@@ -135,8 +135,7 @@ internal fun syncYomiPreference(): Preference.PreferenceItem.TextPreference {
                             if (reset) {
                                 SyncYomiWorker.clearGitHubSyncCache(context)
                             } else {
-                                val installed = SyncYomiWorker.installPendingGitHubExtensions(context)
-                                notice = "已安装 ${installed} 个插件。其他插件可能需先添加仓库，或在当前设备不可用。"
+                                notice = SyncYomiWorker.installPendingGitHubExtensions(context) { notice = it }
                             }
                             pendingExtensions = SyncYomiWorker.pendingGitHubExtensions(context)
                         }

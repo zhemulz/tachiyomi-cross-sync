@@ -13,6 +13,7 @@ import eu.kanade.tachiyomi.extension.util.ExtensionInstallReceiver
 import eu.kanade.tachiyomi.extension.util.ExtensionInstaller
 import eu.kanade.tachiyomi.extension.util.ExtensionLoader
 import eu.kanade.tachiyomi.util.system.toast
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
@@ -135,20 +136,31 @@ class ExtensionManager(
      * Finds the available extensions in the [api] and updates [availableExtensionMapFlow].
      */
     suspend fun findAvailableExtensions() {
-        val extensions: List<Extension.Available> = try {
-            api.findExtensions()
+        try {
+            refreshAvailableExtensions()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             logcat(LogPriority.ERROR, e)
             withUIContext { context.toast(MR.strings.extension_api_error) }
-            return
         }
+    }
 
+    suspend fun refreshAvailableExtensions(): List<Extension.Available> {
+        val extensions = api.findExtensions()
         enableAdditionalSubLanguages(extensions)
 
         availableExtensionMapFlow.value = extensions.associateBy { it.pkgName }
         updatedInstalledExtensionsStatuses(extensions)
         setupAvailableExtensionsSourcesDataMap(extensions)
+        return extensions
     }
+
+    fun installedPackageNames(): Set<String> = installedExtensionMapFlow.value.keys
+
+    fun isExtensionInstalled(name: String): Boolean =
+        name in installedExtensionMapFlow.value || name in untrustedExtensionMapFlow.value ||
+            ExtensionLoader.getExtensionPackageInfoFromPkgName(context, name) != null
 
     /**
      * Enables the additional sub-languages in the app first run. This addresses

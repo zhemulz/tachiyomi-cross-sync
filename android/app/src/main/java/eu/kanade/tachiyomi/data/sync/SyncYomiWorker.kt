@@ -15,7 +15,6 @@ import eu.kanade.tachiyomi.data.backup.restore.BackupRestoreJob
 import eu.kanade.tachiyomi.data.sync.github.GitHubSyncTransport
 import eu.kanade.tachiyomi.data.sync.github.GitHubExtensionInventory
 import eu.kanade.tachiyomi.extension.ExtensionManager
-import eu.kanade.tachiyomi.extension.model.InstallStep
 import eu.kanade.tachiyomi.util.system.workManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -24,7 +23,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -306,7 +304,7 @@ class SyncYomiWorker(context: Context, parameters: WorkerParameters) : Coroutine
 
         private suspend fun localExtensionInventory() = GitHubExtensionInventory(
             Injekt.get<ExtensionStoreRepository>().getAll().map { it.indexUrl },
-            Injekt.get<ExtensionManager>().installedExtensionsFlow.value.map { it.pkgName },
+            Injekt.get<ExtensionManager>().installedPackageNames().toList(),
         )
 
         suspend fun pendingGitHubExtensions(context: Context): GitHubExtensionInventory? = withContext(Dispatchers.IO) {
@@ -316,7 +314,7 @@ class SyncYomiWorker(context: Context, parameters: WorkerParameters) : Coroutine
             val local = localExtensionInventory()
             GitHubExtensionInventory(
                 remote.repositories() - local.repositories().toSet(),
-                remote.packages() - local.packages().toSet(),
+                remote.packages().filterNot(Injekt.get<ExtensionManager>()::isExtensionInstalled),
                 remote.excludedPackages(),
             )
         }
@@ -396,21 +394,34 @@ class SyncYomiWorker(context: Context, parameters: WorkerParameters) : Coroutine
             }
         }
 
-        suspend fun installPendingGitHubExtensions(context: Context): Int {
-            val pending = pendingGitHubExtensions(context) ?: return 0
+        suspend fun installPendingGitHubExtensions(
+            context: Context,
+            onProgress: (String) -> Unit,
+        ): String {
+            val pending = pendingGitHubExtensions(context)?.packages().orEmpty()
+            if (pending.isEmpty()) return "没有待安装的同步插件"
             val manager = Injekt.get<ExtensionManager>()
-            manager.findAvailableExtensions()
-            val available = manager.availableExtensionsFlow.value.associateBy { it.pkgName }
-            var installed = 0
-            for (name in pending.packages()) {
-                val extension = available[name] ?: continue
-                val step = manager.installExtension(extension).firstOrNull {
-                    it == InstallStep.Installed || it == InstallStep.Error
-                }
-                if (step == InstallStep.Installed) installed++
-                if (step == InstallStep.Error) break
-            }
-            return installed
+            onProgress("正在读取已添加的插件仓库…")
+            val available = manager.refreshAvailableExtensions().associateBy { it.pkgName }
+            if (available.isEmpty()) return "未读到任何插件，请确认已添加插件仓库，并检查网络"
+            val matched = pending.filter(available::containsKey)
+            if (matched.isEmpty()) return "已添加的仓库中找不到这些插件，请检查来源"
+            val result = installSyncedExtensionBatch(
+                names = matched,
+                onProgress = { current, total, name ->
+                    onProgress("正在安装 $current/$total · ${available.getValue(name).name}")
+                },
+                install = { manager.installExtension(available.getValue(it)) },
+                isInstalled = { name -> withContext(Dispatchers.IO) { manager.isExtensionInstalled(name) } },
+                cancel = { manager.cancelInstallUpdateExtension(available.getValue(it)) },
+            )
+            return buildList {
+                add("已安装 ${result.installed} 个")
+                if (result.skipped > 0) add("已跳过 ${result.skipped} 个")
+                if (result.failed > 0) add("安装失败 ${result.failed} 个")
+                if (pending.size > matched.size) add("仓库中找不到 ${pending.size - matched.size} 个")
+                if (result.unfinished > 0) add("${result.unfinished} 个因等待系统确认超时未完成，可再次安装")
+            }.joinToString("，")
         }
 
         fun periodicSyncEnabled(context: Context): Boolean =
