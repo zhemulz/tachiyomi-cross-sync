@@ -21,6 +21,65 @@ class _GitHubSyncDialogState extends ConsumerState<GitHubSyncDialog> {
   final _repository = TextEditingController();
   final _token = TextEditingController();
   var _busy = false;
+  var _periodic = false;
+
+  Future<void> _changeFrequency(bool enabled) async {
+    try {
+      await setManagedSyncFrequency(enabled);
+      if (mounted) setState(() => _periodic = enabled);
+    } catch (_) {
+      if (mounted) setState(() => _status = '无法保存同步频率');
+    }
+  }
+
+  Future<void> _confirmSyncAction({required bool reset}) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(reset ? '清除本机同步缓存？' : '安装同步来的插件？'),
+        content: Text(
+          reset
+              ? '仅重置此设备的合并记录和插件清单缓存。书架、进度、下载和 GitHub 数据保留。'
+              : '将尝试添加同步来的仓库，并安装其中可用的插件。请先确认来源可信。',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('取消'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('确认'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    setState(() => _busy = true);
+    try {
+      final ok = reset
+          ? await clearManagedGitHubSyncCache()
+          : await installManagedGitHubExtensions();
+      if (!mounted) return;
+      if (!reset) {
+        ref.invalidate(extensionProvider);
+        ref.invalidate(extensionStoreListProvider);
+      }
+      await _loadInventory();
+      if (mounted) {
+        setState(
+          () => _status = ok
+              ? (reset ? '本机同步缓存已清除' : '已安装可用插件')
+              : '操作未全部完成，请检查同步状态与插件来源',
+        );
+      }
+    } catch (_) {
+      if (mounted) setState(() => _status = '操作失败，请稍后重试');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   var _configured = false;
   var _replacingToken = false;
   String? _savedRepository;
@@ -44,6 +103,8 @@ class _GitHubSyncDialogState extends ConsumerState<GitHubSyncDialog> {
 
   Future<void> _load() async {
     try {
+      final periodic = await readManagedSyncFrequency();
+      if (mounted) setState(() => _periodic = periodic);
       final stored = await readManagedGitHubRepository();
       if (mounted && stored != null) {
         setState(() {
@@ -308,7 +369,31 @@ class _GitHubSyncDialogState extends ConsumerState<GitHubSyncDialog> {
                 child: const Text('添加同步来的仓库'),
               ),
             ],
-            if (_pendingPackages.isNotEmpty) const Text('这些插件未能自动安装：'),
+            if (_configured)
+              Wrap(
+                children: [
+                  TextButton(
+                    onPressed: _busy
+                        ? null
+                        : () => _changeFrequency(!_periodic),
+                    child: Text(_periodic ? '同步频率：启动时及每 12 小时' : '同步频率：仅启动时'),
+                  ),
+                  TextButton(
+                    onPressed: _busy || _syncing || !managedSuwayomiRunning
+                        ? null
+                        : () => _confirmSyncAction(reset: true),
+                    child: const Text('清除本机同步缓存'),
+                  ),
+                ],
+              ),
+            if (_pendingPackages.isNotEmpty || _pendingRepositories.isNotEmpty)
+              TextButton(
+                onPressed: _busy || _syncing
+                    ? null
+                    : () => _confirmSyncAction(reset: false),
+                child: const Text('一键安装同步插件'),
+              ),
+            if (_pendingPackages.isNotEmpty) const Text('同步来的未安装插件：'),
             for (final name in _pendingPackages) Text(name),
             if ((!_busy ? _status : null) case final message?)
               Semantics(liveRegion: true, child: Text(message)),

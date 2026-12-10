@@ -6,12 +6,12 @@
 
 ## 下载与安装
 
-打开 [v0.1.0 发布页](https://github.com/zhemulz/tachiyomi-cross-sync/releases/tag/v0.1.0)，下载对应平台的文件：
+打开 [最新发布页](https://github.com/zhemulz/tachiyomi-cross-sync/releases/latest)，下载对应平台的文件：
 
 | 平台 | 文件 | 使用方法 |
 | --- | --- | --- |
-| Windows x64 | `Tachiyomi-Sync-v0.1.0-Windows-x64.zip` | 完整解压，然后运行 `Tachiyomi.exe`。保留旁边的 `data`、`suwayomi` 和 DLL 文件。 |
-| Android 8.0 及以上 | `Tachiyomi-Sync-v0.1.0-Android.apk` | 在手机上安装 APK。按系统提示允许当前文件管理器或浏览器安装应用。 |
+| Windows x64 | `Tachiyomi-Sync-v0.2.0-Windows-x64.zip` | 完整解压，然后运行 `Tachiyomi.exe`。保留旁边的 `data`、`suwayomi` 和 DLL 文件。 |
+| Android 8.0 及以上 | `Tachiyomi-Sync-v0.2.0-Android.apk` | 在手机上安装 APK。按系统提示允许当前文件管理器或浏览器安装应用。 |
 | 校验文件 | `SHA256SUMS.txt` | 可用 PowerShell 的 `Get-FileHash -Algorithm SHA256 <文件名>` 对比下载包的 SHA-256。 |
 
 Android 首版使用 `app.mihon.dev` 包名和本项目测试签名。能否覆盖现有 App 取决于包名和签名是否一致。若系统提示签名冲突，先在旧 App 中导出备份并保留下载目录，再决定是否卸载。包名不同的版本可以并存。应用备份与已下载漫画所在的目录应分别保留。
@@ -40,11 +40,11 @@ Android 首版使用 `app.mihon.dev` 包名和本项目测试签名。能否覆�
 
 ## 同步时机与冲突
 
-配置完成后，应用启动时会尝试同步一次。需要立刻切换设备时，可在离开当前设备前点一次 **立即同步**，然后在接收设备上也同步一次。失败后可以查看应用内状态并手动重试。
+配置完成后，应用启动时会尝试同步一次。两端也可以启用每 12 小时同步。需要立刻切换设备时，可在离开当前设备前点一次 **立即同步**，然后在接收设备上也同步一次。失败后可以查看应用内状态并手动重试。
 
 两端记录上次同步的基线，再比较本地、基线和 GitHub 上的状态。一侧单独修改时会保留该修改，例如取消收藏、标记未读或移除书签。同一条记录在两侧都改了时，按同步数据里的时间和各字段合并规则处理。并发写入时会校验 GitHub 文件版本，并在遇到版本冲突时重新读取和尝试合并。批量整理书架前建议先在两端同步，再在一端集中修改。
 
-GitHub 用来保存 `mihon-sync/state.pb` 和扩展索引等同步文件。首版读取所需文件，状态仍按快照传输，历史版本由 GitHub 保留。设备访问 GitHub 时需要联网。电脑关机时，手机仍可直接访问上一次写入 GitHub 的数据。
+GitHub 用来保存 `mihon-sync/state.pb` 和扩展索引等同步文件。v0.2.0 支持增量写入，并定期写入完整检查点。历史版本由 GitHub 保留。升级步骤和清理数据的影响见[升级说明](docs/upgrade-v0.2.0.md)。设备访问 GitHub 时需要联网。电脑关机时，手机仍可直接访问上一次写入 GitHub 的数据。
 
 ## 常见问题
 

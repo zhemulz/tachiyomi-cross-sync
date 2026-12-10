@@ -131,7 +131,11 @@ internal class SyncYomiLibrary(
                 merged.categories.filter { it.name.isNotBlank() },
                 updateDisplaySettings = false,
             )
-            val restorer = MangaRestorer(applySyncedLibrary = true, applySyncedBookmarks = true)
+            val restorer = MangaRestorer(
+                applySyncedLibrary = true,
+                applySyncedBookmarks = true,
+                applySyncedRecentReading = true,
+            )
             merged.manga.filter { it.source != 0L }.forEach { manga ->
                 restorer.restore(manga, merged.categories)
             }

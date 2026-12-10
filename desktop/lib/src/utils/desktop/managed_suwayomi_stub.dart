@@ -14,3 +14,7 @@ Future<void> syncManagedGitHub() async {}
 Future<ManagedSyncStatus?> readManagedGitHubSyncStatus() async => null;
 Future<Map<String, List<String>>> readManagedMissingExtensions() async => {};
 Future<void> addManagedSyncedRepository(String url) async {}
+Future<bool> readManagedSyncFrequency() async => false;
+Future<void> setManagedSyncFrequency(bool enabled) async {}
+Future<bool> clearManagedGitHubSyncCache() async => false;
+Future<bool> installManagedGitHubExtensions() async => false;

@@ -135,6 +135,27 @@ object SyncManager {
         )
     }
 
+    fun clearGitHubSyncCache(): Boolean {
+        val config = GitHubSyncService.config() ?: return false
+        if (!syncMutex.tryLock()) return false
+        try {
+            if (!syncPreferences.edit().remove("github_base:${config.identity}").commit()) return false
+            GitHubSyncService.clearExtensionInventory()
+            return true
+        } finally {
+            syncMutex.unlock()
+        }
+    }
+
+    suspend fun installPendingGitHubExtensions(): Boolean {
+        if (!syncMutex.tryLock()) return false
+        try {
+            return GitHubSyncService.installPendingExtensions()
+        } finally {
+            syncMutex.unlock()
+        }
+    }
+
     @OptIn(DelicateCoroutinesApi::class)
     fun startSync(periodic: Boolean = false): StartSyncResult {
         if (!serverConfig.syncYomiEnabled.value && !GitHubSyncService.isConfigured()) {

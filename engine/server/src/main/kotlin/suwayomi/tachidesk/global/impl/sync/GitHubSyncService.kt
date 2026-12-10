@@ -76,8 +76,17 @@ internal object GitHubSyncService {
         val local = localExtensions()
         val inventory = transport.syncExtensions(local)
         extensionInventory = inventory
-        if (!java.lang.Boolean.getBoolean("tsumiru.managedSuwayomi")) return@withContext true
-        applyExtensions(config.identity, local, inventory)
+        true
+    }
+
+    fun clearExtensionInventory() {
+        extensionInventory = null
+    }
+
+    suspend fun installPendingExtensions(): Boolean = withContext(Dispatchers.IO) {
+        val config = config() ?: return@withContext false
+        val inventory = extensionInventory ?: return@withContext false
+        applyExtensions(config.identity, localExtensions(), inventory)
     }
 
     private fun storeIdentity(url: String): String {
@@ -104,10 +113,8 @@ internal object GitHubSyncService {
     ): Boolean {
         val storesKey = "$identity:stores"
         val packagesKey = "$identity:packages"
-        val knownStores = extensionPreferences.getString(storesKey, "").orEmpty().lineSequence().filter(String::isNotEmpty).toMutableSet()
-        val knownPackages = extensionPreferences.getString(packagesKey, "").orEmpty().lineSequence().filter(String::isNotEmpty).toMutableSet()
-        knownStores += local.repositories().map(::storeIdentity)
-        knownPackages += local.packages()
+        val knownStores = local.repositories().map(::storeIdentity).toMutableSet()
+        val knownPackages = local.packages().toMutableSet()
 
         var complete = true
         val addedStores = inventory.repositories().distinctBy(::storeIdentity).filter { storeIdentity(it) !in knownStores }

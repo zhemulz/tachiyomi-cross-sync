@@ -5,6 +5,12 @@ import suwayomi.tachidesk.graphql.directives.RequireAuth
 import suwayomi.tachidesk.graphql.types.StartSyncResult
 
 class SyncMutation {
+    @RequireAuth
+    fun clearGitHubSyncCache(): Boolean = SyncManager.clearGitHubSyncCache()
+
+    @RequireAuth
+    suspend fun installPendingGitHubExtensions(): Boolean = SyncManager.installPendingGitHubExtensions()
+
     data class StartSyncInput(
         val clientMutationId: String? = null,
     )

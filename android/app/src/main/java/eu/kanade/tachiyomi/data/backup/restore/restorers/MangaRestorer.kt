@@ -40,6 +40,7 @@ class MangaRestorer(
     fetchInterval: FetchInterval = Injekt.get(),
     private val applySyncedLibrary: Boolean = false,
     private val applySyncedBookmarks: Boolean = false,
+    private val applySyncedRecentReading: Boolean = false,
 ) {
 
     private val timeZone = TimeZone.currentSystemDefault()
@@ -82,6 +83,7 @@ class MangaRestorer(
             if (applySyncedLibrary) {
                 restoreCategories(restoredManga, backupManga.categories, backupCategories)
                 restoreChapters(restoredManga, backupManga.chapters)
+                if (applySyncedRecentReading) restoreHistory(restoredManga, backupManga.history)
                 return@transaction
             }
 

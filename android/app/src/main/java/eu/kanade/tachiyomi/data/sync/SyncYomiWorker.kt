@@ -4,7 +4,9 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
+import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
+import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkInfo
@@ -13,6 +15,7 @@ import eu.kanade.tachiyomi.data.backup.restore.BackupRestoreJob
 import eu.kanade.tachiyomi.data.sync.github.GitHubSyncTransport
 import eu.kanade.tachiyomi.data.sync.github.GitHubExtensionInventory
 import eu.kanade.tachiyomi.extension.ExtensionManager
+import eu.kanade.tachiyomi.extension.model.InstallStep
 import eu.kanade.tachiyomi.util.system.workManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -21,6 +24,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -49,9 +53,10 @@ import java.util.concurrent.atomic.AtomicBoolean
 class SyncYomiWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         // Jobs persisted by a previous APK can run before its first foreground launch.
-        if (ON_DEMAND !in tags) return@withContext Result.success()
+        if (ON_DEMAND !in tags && EVERY_12_HOURS !in tags) return@withContext Result.success()
         mutex.withLock {
             val prefs = preferences(applicationContext)
+            if (EVERY_12_HOURS in tags && !periodicSyncEnabled(applicationContext)) return@withLock Result.success()
             val device = prefs.getString(DEVICE, null) ?: return@withLock Result.failure()
             val backend = prefs.getString(BACKEND, BACKEND_SYNCYOMI) ?: BACKEND_SYNCYOMI
             if (BackupRestoreJob.isRunning(applicationContext)) {
@@ -251,6 +256,8 @@ class SyncYomiWorker(context: Context, parameters: WorkerParameters) : Coroutine
         private const val LEGACY_PERIODIC = "mihon_syncyomi_periodic"
         private const val LEGACY_MANUAL = "mihon_syncyomi_manual"
         private const val ON_DEMAND = "mihon_syncyomi_on_demand"
+        private const val EVERY_12_HOURS = "mihon_github_sync_every_12_hours"
+        private const val PERIODIC_ENABLED = "sync_every_12_hours"
         private val network = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
 
         private fun preferences(context: Context) =
@@ -326,6 +333,7 @@ class SyncYomiWorker(context: Context, parameters: WorkerParameters) : Coroutine
                 prefs.edit().putString(BACKEND, BACKEND_SYNCYOMI).putString(HOST, host)
                     .putString(TOKEN, key).putString(DEVICE, device)
                     .putString(STATUS, "等待首次同步").commit()
+                reconcilePeriodicSync(context)
                 syncNow(context, replacePending = true)
             }
         }
@@ -358,7 +366,63 @@ class SyncYomiWorker(context: Context, parameters: WorkerParameters) : Coroutine
                         .putString(DEVICE, device)
                         .putString(STATUS, "等待首次同步").commit(),
                 )
+                reconcilePeriodicSync(context)
                 syncNow(context, replacePending = true)
+            }
+        }
+
+        suspend fun installPendingGitHubExtensions(context: Context): Int {
+            val pending = pendingGitHubExtensions(context) ?: return 0
+            val manager = Injekt.get<ExtensionManager>()
+            manager.findAvailableExtensions()
+            val available = manager.availableExtensionsFlow.value.associateBy { it.pkgName }
+            var installed = 0
+            for (name in pending.packages()) {
+                val extension = available[name] ?: continue
+                val step = manager.installExtension(extension).firstOrNull {
+                    it == InstallStep.Installed || it == InstallStep.Error
+                }
+                if (step == InstallStep.Installed) installed++
+                if (step == InstallStep.Error) break
+            }
+            return installed
+        }
+
+        fun periodicSyncEnabled(context: Context): Boolean =
+            preferences(context).getBoolean(PERIODIC_ENABLED, false)
+
+        fun setPeriodicSync(context: Context, enabled: Boolean) {
+            preferences(context).edit().putBoolean(PERIODIC_ENABLED, enabled).apply()
+            reconcilePeriodicSync(context)
+        }
+
+        private fun reconcilePeriodicSync(context: Context) {
+            if (periodicSyncEnabled(context) && isConfigured(context) && backend(context) == BACKEND_GITHUB) {
+                context.workManager.enqueueUniquePeriodicWork(
+                    EVERY_12_HOURS,
+                    ExistingPeriodicWorkPolicy.KEEP,
+                    PeriodicWorkRequestBuilder<SyncYomiWorker>(12, TimeUnit.HOURS)
+                        .addTag(EVERY_12_HOURS)
+                        .setInitialDelay(12, TimeUnit.HOURS)
+                        .setConstraints(network)
+                        .build(),
+                )
+            } else {
+                context.workManager.cancelUniqueWork(EVERY_12_HOURS)
+            }
+        }
+
+        suspend fun clearGitHubSyncCache(context: Context) = withContext(Dispatchers.IO) {
+            mutex.withLock {
+                require(backend(context) == BACKEND_GITHUB && githubRepo(context).isNotBlank())
+                val identity = "${githubRepo(context)}@${githubBranch(context)}"
+                check(
+                    preferences(context).edit()
+                        .remove("$BASE_SNAPSHOT:$identity")
+                        .remove("$EXTENSIONS:$identity")
+                        .putString(STATUS, "本机同步缓存已清除")
+                        .commit(),
+                )
             }
         }
 
@@ -366,6 +430,7 @@ class SyncYomiWorker(context: Context, parameters: WorkerParameters) : Coroutine
             if (!startupQueued.compareAndSet(false, true)) return
             context.workManager.cancelUniqueWork(LEGACY_PERIODIC)
             context.workManager.cancelUniqueWork(LEGACY_MANUAL)
+            reconcilePeriodicSync(context)
             if (isConfigured(context)) syncNow(context, startDelayMillis = 1_500)
         }
 
@@ -375,6 +440,7 @@ class SyncYomiWorker(context: Context, parameters: WorkerParameters) : Coroutine
                 context.workManager.cancelUniqueWork(LEGACY_PERIODIC)
                 context.workManager.cancelUniqueWork(LEGACY_MANUAL)
                 context.workManager.cancelUniqueWork(ON_DEMAND)
+                context.workManager.cancelUniqueWork(EVERY_12_HOURS)
             }
         }
 

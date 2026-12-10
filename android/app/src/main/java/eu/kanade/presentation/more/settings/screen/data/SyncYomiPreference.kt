@@ -71,6 +71,10 @@ internal fun syncYomiPreference(): Preference.PreferenceItem.TextPreference {
         var token by remember { mutableStateOf("") }
         var error by remember { mutableStateOf<String?>(null) }
         var busy by remember { mutableStateOf(false) }
+        var resetConfirmation by remember { mutableStateOf(false) }
+        var installConfirmation by remember { mutableStateOf(false) }
+        var periodic by remember { mutableStateOf(SyncYomiWorker.periodicSyncEnabled(context)) }
+        var notice by remember { mutableStateOf<String?>(null) }
 
         LaunchedEffect(mode, status, stage == null) {
             if (mode == "github" && stage == null) {
@@ -107,6 +111,41 @@ internal fun syncYomiPreference(): Preference.PreferenceItem.TextPreference {
                     busy = false
                 }
             }
+        }
+
+        if (resetConfirmation || installConfirmation) {
+            val reset = resetConfirmation
+            AlertDialog(
+                onDismissRequest = { resetConfirmation = false; installConfirmation = false },
+                title = { Text(if (reset) "清除本机同步缓存？" else "安装同步来的插件？") },
+                text = {
+                    Text(
+                        if (reset) {
+                            "仅重置本次配置在此设备上的合并记录和插件清单缓存。书架、进度、下载和 GitHub 数据保留。下次同步会重新合并。"
+                        } else {
+                            "仅安装已添加插件仓库中找到的插件。请确认来源可信，Android 可能逐个请求授权。"
+                        },
+                    )
+                },
+                confirmButton = {
+                    TextButton(onClick = {
+                        resetConfirmation = false
+                        installConfirmation = false
+                        save {
+                            if (reset) {
+                                SyncYomiWorker.clearGitHubSyncCache(context)
+                            } else {
+                                val installed = SyncYomiWorker.installPendingGitHubExtensions(context)
+                                notice = "已安装 ${installed} 个插件。其他插件可能需先添加仓库，或在当前设备不可用。"
+                            }
+                            pendingExtensions = SyncYomiWorker.pendingGitHubExtensions(context)
+                        }
+                    }) { Text("确认") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { resetConfirmation = false; installConfirmation = false }) { Text("取消") }
+                },
+            )
         }
 
         AlertDialog(
@@ -188,11 +227,26 @@ internal fun syncYomiPreference(): Preference.PreferenceItem.TextPreference {
                             }) { Text("添加同步来的仓库") }
                         }
                         pendingExtensions?.packages()?.takeIf { it.isNotEmpty() }?.let { packages ->
-                            Text("另一端装有这些插件，可在插件列表安装：")
+                            Text("同步来的未安装插件：")
+                            TextButton(enabled = !busy, onClick = { installConfirmation = true }) {
+                                Text("安装可用插件")
+                            }
                             packages.forEach { Text(it) }
                         }
                     }
 
+                    if (mode == "github" && SyncYomiWorker.backend(context) == "github") {
+                        TextButton(enabled = !busy, onClick = {
+                            periodic = !periodic
+                            SyncYomiWorker.setPeriodicSync(context, periodic)
+                        }) {
+                            Text(if (periodic) "同步频率：启动时及每 12 小时" else "同步频率：仅启动时")
+                        }
+                        TextButton(enabled = !busy && currentProgress == null, onClick = { resetConfirmation = true }) {
+                            Text("清除本机同步缓存")
+                        }
+                    }
+                    notice?.let { Text(it) }
                     error?.let { Text(it) }
 
                     if (SyncYomiWorker.isConfigured(context)) {

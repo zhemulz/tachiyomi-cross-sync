@@ -5,6 +5,8 @@ import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URI;
@@ -40,6 +42,8 @@ public final class GitHubSyncTransport {
     private final String token;
     private final String deviceId;
     private final String apiRoot;
+    private RemoteState previousState;
+    private int previousDepth;
 
     public GitHubSyncTransport(String owner, String repo, String branch, String token, String deviceId) {
         this(owner, repo, branch, token, deviceId, API_ROOT);
@@ -84,15 +88,49 @@ public final class GitHubSyncTransport {
     public RemoteState readRemote() throws IOException {
         requirePrivateRepository();
         Content state = getContent(STATE_PATH);
-        if (state == null) return new RemoteState(new byte[0], 0, null, false);
-        if (isBlank(state.sha)) throw new IOException("GitHub response is missing the snapshot sha");
-        try (DataInputStream input = new DataInputStream(new ByteArrayInputStream(state.bytes))) {
-            if (input.readInt() != STATE_FORMAT) throw new IOException("Unsupported GitHub sync snapshot format");
+        if (state == null) {
+            previousState = null;
+            return new RemoteState(new byte[0], 0, null, false);
+        }
+        if (!GitHubSnapshotDelta.validSha(state.sha)) throw new IOException("Invalid snapshot SHA");
+        Decoded decoded = decodeState(state.bytes, 0);
+        previousDepth = decoded.depth();
+        previousState = new RemoteState(decoded.backup(), decoded.cursor(), state.sha, true);
+        return previousState;
+    }
+
+    private record Decoded(byte[] backup, long cursor, int depth) {}
+
+    private Decoded decodeState(byte[] bytes, int depth) throws IOException {
+        try (DataInputStream input = new DataInputStream(new ByteArrayInputStream(bytes))) {
+            int format = input.readInt();
             long cursor = input.readLong();
             if (cursor < 1) throw new IOException("Invalid GitHub sync cursor");
-            byte[] compressed = new byte[input.available()];
-            input.readFully(compressed);
-            return new RemoteState(gunzip(compressed), cursor, state.sha, true);
+            if (format == STATE_FORMAT || format == GitHubSnapshotDelta.CHECKPOINT) {
+                return new Decoded(gunzip(readBytes(input)), cursor, 0);
+            }
+            if (format != GitHubSnapshotDelta.DELTA || depth >= GitHubSnapshotDelta.MAX_DEPTH) {
+                throw new IOException("Unsupported GitHub sync snapshot format or delta depth");
+            }
+            GitHubSnapshotDelta.Patch patch = GitHubSnapshotDelta.decode(gunzip(readBytes(input)));
+            byte[] parentBytes = getBlob(patch.parentSha());
+            verifyGitBlob(patch.parentSha(), parentBytes);
+            Decoded parent = decodeState(parentBytes, depth + 1);
+            if (parent.cursor() != cursor - 1) throw new IOException("Invalid GitHub sync delta cursor");
+            return new Decoded(patch.apply(parent.backup(), MAX_BYTES), cursor, parent.depth() + 1);
+        }
+    }
+
+    private static void verifyGitBlob(String sha, byte[] bytes) throws IOException {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-1");
+            digest.update(("blob " + bytes.length + "\0").getBytes(StandardCharsets.US_ASCII));
+            byte[] hash = digest.digest(bytes);
+            StringBuilder actual = new StringBuilder();
+            for (byte b : hash) actual.append(String.format(java.util.Locale.ROOT, "%02x", b & 0xff));
+            if (!sha.equals(actual.toString())) throw new IOException("GitHub delta parent failed integrity check");
+        } catch (NoSuchAlgorithmException e) {
+            throw new IOException("Git blob hash unavailable", e);
         }
     }
 
@@ -127,18 +165,26 @@ public final class GitHubSyncTransport {
      * @throws SyncConflictException sha 不匹配（有人抢先改了）
      */
     public String writeState(byte[] backup, long nextCursor, String expectedStateSha) throws IOException {
-        if (nextCursor < 1) throw new IllegalArgumentException("Cursor must be positive");
+        if (nextCursor < 1 || backup.length > MAX_BYTES) throw new IOException("Invalid snapshot size or cursor");
         requirePrivateRepository();
+        int format = GitHubSnapshotDelta.CHECKPOINT;
+        byte[] encoded = gzip(backup);
+        if (previousState != null && previousState.stateSha().equals(expectedStateSha)
+                && previousState.cursor() == nextCursor - 1 && previousDepth < GitHubSnapshotDelta.MAX_DEPTH) {
+            byte[] delta = gzip(GitHubSnapshotDelta.create(expectedStateSha, previousState.backup(), backup));
+            if (delta.length < encoded.length) {
+                format = GitHubSnapshotDelta.DELTA;
+                encoded = delta;
+            }
+        }
         ByteArrayOutputStream contents = new ByteArrayOutputStream();
         try (DataOutputStream output = new DataOutputStream(contents)) {
-            output.writeInt(STATE_FORMAT);
+            output.writeInt(format);
             output.writeLong(nextCursor);
-            output.write(gzip(backup));
+            output.write(encoded);
         }
         return putContent(STATE_PATH, contents.toByteArray(), "Update manga sync snapshot", expectedStateSha);
     }
-
-    // ---------- HTTP 原语 ----------
 
     private record Content(byte[] bytes, String sha) {}
 

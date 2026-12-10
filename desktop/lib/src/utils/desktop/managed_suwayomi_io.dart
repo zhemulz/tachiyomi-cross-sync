@@ -16,6 +16,49 @@ const _credential = 'managed_suwayomi_github';
 const _vault = FlutterSecureStorage();
 Process? _server;
 Future<void>? _starting;
+Timer? _scheduledSync;
+const _periodicSetting = 'managed_github_sync_every_12_hours';
+
+Future<bool> readManagedSyncFrequency() async =>
+    (await SharedPreferences.getInstance()).getBool(_periodicSetting) ?? false;
+
+Future<void> setManagedSyncFrequency(bool enabled) async {
+  final prefs = await SharedPreferences.getInstance();
+  if (!await prefs.setBool(_periodicSetting, enabled)) {
+    throw StateError('无法保存同步频率');
+  }
+  _scheduleManagedSync(enabled);
+}
+
+void _scheduleManagedSync(bool enabled) {
+  _scheduledSync?.cancel();
+  _scheduledSync = enabled
+      ? Timer.periodic(const Duration(hours: 12), (_) async {
+          if (!managedSuwayomiRunning) return;
+          try {
+            if (await readManagedGitHubRepository() != null) {
+              await syncManagedGitHub();
+            }
+          } catch (_) {
+            // Keep the periodic schedule after a temporary local failure.
+          }
+        })
+      : null;
+}
+
+Future<bool> clearManagedGitHubSyncCache() async =>
+    (await _graphql(
+      'mutation { clearGitHubSyncCache }',
+    ))['clearGitHubSyncCache'] ==
+    true;
+
+Future<bool> installManagedGitHubExtensions() async =>
+    (await _graphql(
+      'mutation { installPendingGitHubExtensions }',
+      null,
+      const Duration(minutes: 5),
+    ))['installPendingGitHubExtensions'] ==
+    true;
 
 String get _bundle =>
     p.join(p.dirname(Platform.resolvedExecutable), 'suwayomi');
@@ -43,6 +86,7 @@ Future<void> startManagedSuwayomiIfSelected(SharedPreferences prefs) async {
   await prefs.setString(DBKeys.serverExternalUrl.name, _address);
   await prefs.setString(DBKeys.serverUrl.name, _address);
   await ensureManagedSuwayomiStarted(syncOnStartup: true);
+  _scheduleManagedSync(await readManagedSyncFrequency());
 }
 
 Future<void> ensureManagedSuwayomiStarted({bool syncOnStartup = false}) async {
