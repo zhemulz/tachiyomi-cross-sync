@@ -18,6 +18,10 @@
 
 v0.3.1 起，「安装可用插件」会直接刷新已添加的插件仓库，显示当前安装项以及已安装、跳过、失败和找不到的数量。Android 按系统设置可能仍需逐个确认。等待系统结果超时会结束本批，剩下的项目留在待安装清单中，可以重新开始。安装成功的来源仍可能需要在「浏览 → 插件」确认信任。
 
+## Android 使用代理规则模式
+
+更新检查访问 `api.github.com`，安装包下载通常跳转到 `release-assets.githubusercontent.com`。请将两个域名加入代理规则，并确认 Tachiyomi 没有被按应用排除。v0.3.2 起优先从 GitHub 官方 API 下载，备用入口以及 v0.3.1 的安装包下载还会访问 `github.com`。
+
 ## 后续发布要求
 
 Windows 的 `desktop/pubspec.yaml` 和 Android 的 `TACHIYOMI_RELEASE_VERSION` 应与发布标签一致，Android 的 `versionCode` 每次递增。GitHub 最新正式发布需附带有摘要的 `Tachiyomi-Sync-vX.Y.Z-Windows-x64.zip` 和 `Tachiyomi-Sync-vX.Y.Z-Android.apk`。Windows 包包含内置 Suwayomi 和运行时，Android APK 继续使用同一签名。

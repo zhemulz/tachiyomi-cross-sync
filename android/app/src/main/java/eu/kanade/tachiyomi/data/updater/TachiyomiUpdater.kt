@@ -10,29 +10,47 @@ import androidx.core.content.pm.PackageInfoCompat
 import eu.kanade.tachiyomi.BuildConfig
 import eu.kanade.tachiyomi.data.backup.restore.BackupRestoreJob
 import eu.kanade.tachiyomi.data.sync.SyncYomiWorker
+import eu.kanade.tachiyomi.network.NetworkHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withContext
-import okhttp3.OkHttpClient
+import okhttp3.CookieJar
 import okhttp3.Request
 import org.json.JSONObject
 import java.io.File
-import java.security.MessageDigest
+import java.io.IOException
+import uy.kohesive.injekt.Injekt
+import uy.kohesive.injekt.api.get
 import java.util.concurrent.TimeUnit
 
 object TachiyomiUpdater {
-    private const val REPO = "zhemulz/tachiyomi-cross-sync"
+    private const val REPO = TACHIYOMI_RELEASE_REPOSITORY
     private const val MAX_APK = 200L * 1024 * 1024
     private val releaseVersion = BuildConfig.TACHIYOMI_RELEASE_VERSION.split('.').map(String::toInt)
     private val releaseTag = Regex("v([0-9]{1,5})\\.([0-9]{1,5})\\.([0-9]{1,5})")
     private val sha256 = Regex("sha256:[0-9a-f]{64}")
     private val lock = Mutex()
-    private val client = OkHttpClient.Builder()
-        .connectTimeout(20, TimeUnit.SECONDS)
-        .readTimeout(30, TimeUnit.SECONDS)
-        .callTimeout(12, TimeUnit.MINUTES)
-        .followSslRedirects(false)
-        .build()
+    private val client by lazy {
+        Injekt.get<NetworkHelper>().client.newBuilder()
+            .cookieJar(CookieJar.NO_COOKIES)
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(30, TimeUnit.SECONDS)
+            .callTimeout(12, TimeUnit.MINUTES)
+            .followSslRedirects(false)
+            .build()
+    }
+
+    private fun readRelease(): JSONObject = try {
+        client.newCall(
+            Request.Builder().url("https://api.github.com/repos/$REPO/releases/latest")
+                .header("Accept", "application/vnd.github+json").build(),
+        ).execute().use { response ->
+            check(response.isSuccessful) { "读取 GitHub 更新失败（HTTP ${response.code}）" }
+            JSONObject(response.body.string())
+        }
+    } catch (e: IOException) {
+        throw IOException("无法连接 api.github.com，请检查代理分流规则", e)
+    }
 
     private fun prefs(context: Context) = context.getSharedPreferences("tachiyomi_app_update", Context.MODE_PRIVATE)
 
@@ -60,13 +78,7 @@ object TachiyomiUpdater {
             val now = System.currentTimeMillis()
             if (!manual && now - settings.getLong("last_check", 0) in 0 until TimeUnit.HOURS.toMillis(24)) return null
             val download = withContext(Dispatchers.IO) {
-                val release = client.newCall(
-                    Request.Builder().url("https://api.github.com/repos/$REPO/releases/latest")
-                        .header("Accept", "application/vnd.github+json").header("User-Agent", "Tachiyomi-Cross-Sync").build(),
-                ).execute().use { response ->
-                    check(response.isSuccessful) { "读取 GitHub 更新失败（HTTP ${response.code}）" }
-                    JSONObject(response.body.string())
-                }
+                val release = readRelease()
                 val tag = release.getString("tag_name")
                 val version = releaseTag.matchEntire(tag)?.groupValues?.drop(1)?.map(String::toInt)
                     ?: error("GitHub 发布版本格式无效")
@@ -88,27 +100,7 @@ object TachiyomiUpdater {
                 val apk = File(dir, "update.apk")
                 val part = File(dir, "update.part.apk")
                 try {
-                    val hash = MessageDigest.getInstance("SHA-256")
-                    client.newCall(Request.Builder().url(url).build()).execute().use { response ->
-                        check(response.isSuccessful && response.request.url.isHttps) { "下载更新失败" }
-                        response.body.byteStream().use { input ->
-                            part.outputStream().use { output ->
-                                val buffer = ByteArray(64 * 1024)
-                                var received = 0L
-                                while (true) {
-                                    val count = input.read(buffer)
-                                    if (count == -1) break
-                                    received += count
-                                    check(received <= size) { "安装包大小不符" }
-                                    hash.update(buffer, 0, count)
-                                    output.write(buffer, 0, count)
-                                }
-                                check(received == size) { "安装包下载不完整" }
-                            }
-                        }
-                    }
-                    val actual = hash.digest().joinToString("") { "%02x".format(it.toInt() and 0xff) }
-                    check(digest == "sha256:$actual") { "安装包校验失败" }
+                    GitHubUpdateDownload(client).download(asset.optLong("id"), url, size, digest, part)
                     @Suppress("DEPRECATION")
                     val candidate = manager.getPackageArchiveInfo(part.absolutePath, PackageManager.GET_SIGNATURES)
                         ?: error("安装包无效")
