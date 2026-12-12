@@ -42,7 +42,7 @@ class MouseWheelSpeed extends StatefulWidget {
 class _MouseWheelSpeedState extends State<MouseWheelSpeed>
     with TickerProviderStateMixin {
   // Critically damped spring. Carry velocity between notches without overshoot.
-  static const _omega = 25.0;
+  static const _omega = 21.0;
   double _velocity = 0;
   static const _settleDistance = 0.5;
 

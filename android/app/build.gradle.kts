@@ -32,8 +32,8 @@ android {
     defaultConfig {
         applicationId = "app.mihon"
 
-        versionCode = 34
-        buildConfigField("String", "TACHIYOMI_RELEASE_VERSION", "\"0.3.3\"")
+        versionCode = 35
+        buildConfigField("String", "TACHIYOMI_RELEASE_VERSION", "\"0.3.4\"")
         versionName = "0.20.4"
 
         buildConfigField("String", "COMMIT_COUNT", "\"${getLatestCommitCount()}\"")

@@ -14,8 +14,8 @@
 
 | 平台 | 文件 | 使用方法 |
 | --- | --- | --- |
-| Windows x64 | `Tachiyomi-Sync-v0.3.3-Windows-x64.zip` | 完整解压，然后运行 `Tachiyomi.exe`。保留旁边的 `data`、`suwayomi` 和 DLL 文件。 |
-| Android 8.0 及以上 | `Tachiyomi-Sync-v0.3.3-Android.apk` | 在手机上安装 APK。按系统提示允许当前文件管理器或浏览器安装应用。 |
+| Windows x64 | `Tachiyomi-Sync-v0.3.4-Windows-x64.zip` | 完整解压，然后运行 `Tachiyomi.exe`。保留旁边的 `data`、`suwayomi` 和 DLL 文件。 |
+| Android 8.0 及以上 | `Tachiyomi-Sync-v0.3.4-Android.apk` | 在手机上安装 APK。按系统提示允许当前文件管理器或浏览器安装应用。 |
 | 校验文件 | `SHA256SUMS.txt` | 可用 PowerShell 的 `Get-FileHash -Algorithm SHA256 <文件名>` 对比下载包的 SHA-256。 |
 
 Android 首版使用 `app.mihon.dev` 包名和本项目测试签名。能否覆盖现有 App 取决于包名和签名是否一致。若系统提示签名冲突，先在旧 App 中导出备份并保留下载目录，再决定是否卸载。包名不同的版本可以并存。应用备份与已下载漫画所在的目录应分别保留。

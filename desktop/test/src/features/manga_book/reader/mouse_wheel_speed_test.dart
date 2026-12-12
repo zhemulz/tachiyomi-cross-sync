@@ -164,6 +164,8 @@ void main() {
       samples.add(position.pixels);
     }
     final atRelease = samples.last;
+    // Ten 16 ms inputs should leave about half the travel for the glide.
+    expect(atRelease / 136, inInclusiveRange(0.46, 0.54));
     for (var i = 0; i < 40 && (position.pixels - 136).abs() > 0.0001; i++) {
       await tester.pump(const Duration(milliseconds: 16));
       samples.add(position.pixels);
