@@ -4,14 +4,18 @@
 
 这是基于 Mihon、Tsumiru 和 Suwayomi 的独立修改版。应用内显示的名字是 Tachiyomi。
 
+## Windows 阅读快捷操作
+
+在漫画画面上按住 Alt，向上滚动放大，向下滚动缩小。每格调整 1% 的单侧内边距，范围为 0% 到 40%。滑块和快捷键的修改都会按漫画保存在本机。连续阅读时，普通滚轮有短暂惯性，反向滚动会立即转向。
+
 ## 下载与安装
 
 打开 [最新发布页](https://github.com/zhemulz/tachiyomi-cross-sync/releases/latest)，下载对应平台的文件：
 
 | 平台 | 文件 | 使用方法 |
 | --- | --- | --- |
-| Windows x64 | `Tachiyomi-Sync-v0.3.2-Windows-x64.zip` | 完整解压，然后运行 `Tachiyomi.exe`。保留旁边的 `data`、`suwayomi` 和 DLL 文件。 |
-| Android 8.0 及以上 | `Tachiyomi-Sync-v0.3.2-Android.apk` | 在手机上安装 APK。按系统提示允许当前文件管理器或浏览器安装应用。 |
+| Windows x64 | `Tachiyomi-Sync-v0.3.3-Windows-x64.zip` | 完整解压，然后运行 `Tachiyomi.exe`。保留旁边的 `data`、`suwayomi` 和 DLL 文件。 |
+| Android 8.0 及以上 | `Tachiyomi-Sync-v0.3.3-Android.apk` | 在手机上安装 APK。按系统提示允许当前文件管理器或浏览器安装应用。 |
 | 校验文件 | `SHA256SUMS.txt` | 可用 PowerShell 的 `Get-FileHash -Algorithm SHA256 <文件名>` 对比下载包的 SHA-256。 |
 
 Android 首版使用 `app.mihon.dev` 包名和本项目测试签名。能否覆盖现有 App 取决于包名和签名是否一致。若系统提示签名冲突，先在旧 App 中导出备份并保留下载目录，再决定是否卸载。包名不同的版本可以并存。应用备份与已下载漫画所在的目录应分别保留。

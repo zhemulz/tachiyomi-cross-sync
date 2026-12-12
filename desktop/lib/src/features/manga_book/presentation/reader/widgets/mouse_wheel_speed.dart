@@ -41,8 +41,9 @@ class MouseWheelSpeed extends StatefulWidget {
 
 class _MouseWheelSpeedState extends State<MouseWheelSpeed>
     with TickerProviderStateMixin {
-  /// Exponential smoothing time constant; one notch settles in roughly 150..200ms.
-  static const _tau = 0.06;
+  // Critically damped spring. Carry velocity between notches without overshoot.
+  static const _omega = 25.0;
+  double _velocity = 0;
   static const _settleDistance = 0.5;
 
   /// Accumulate new notches at the target so unfinished travel is not lost.
@@ -139,9 +140,12 @@ class _MouseWheelSpeedState extends State<MouseWheelSpeed>
 
   double? _targetFor(ScrollPosition position, PointerScrollEvent event) {
     final input = _scrollInput(event);
+    final pending = identical(_pendingOn, position) ? _pendingTarget : null;
+    final delta = input.reverse ? -input.delta : input.delta;
+    final reversing = pending != null && (pending - position.pixels) * delta < 0;
     return wheelScrollTarget(
       pixels: position.pixels,
-      pendingTarget: identical(_pendingOn, position) ? _pendingTarget : null,
+      pendingTarget: reversing ? null : pending,
       rawDelta: input.delta,
       reverse: input.reverse,
       speed: widget.speed,
@@ -153,6 +157,10 @@ class _MouseWheelSpeedState extends State<MouseWheelSpeed>
   void _onPointerSignal(PointerSignalEvent event) {
     if (event is! PointerScrollEvent) return;
     if (event.kind != PointerDeviceKind.mouse) return;
+    if (HardwareKeyboard.instance.isAltPressed) {
+      _stopFollower();
+      return;
+    }
     final position = widget.positionOf();
     if (position == null || !position.hasPixels) return;
     // Scrollable only registers when the event would move it. Doing the same
@@ -168,8 +176,7 @@ class _MouseWheelSpeedState extends State<MouseWheelSpeed>
     if (position == null || !position.hasPixels) return;
 
     if (_pendingOn != position) {
-      _ticker?.stop();
-      _pendingTarget = null;
+      _stopFollower();
       _pendingOn = position;
     }
     final target = _targetFor(position, event);
@@ -179,6 +186,7 @@ class _MouseWheelSpeedState extends State<MouseWheelSpeed>
       _stopFollower();
       return;
     }
+    if (_velocity * (target - position.pixels) < 0) _velocity = 0;
     _pendingTarget = target;
     event.respond(allowPlatformDefault: false);
 
@@ -241,7 +249,17 @@ class _MouseWheelSpeedState extends State<MouseWheelSpeed>
       _stopFollower();
       return;
     }
-    _apply(position, pixels + (target - pixels) * (1 - math.exp(-dt / _tau)));
+    final gap = pixels - target;
+    final c = _velocity + _omega * gap;
+    final decay = math.exp(-_omega * dt);
+    final remaining = (gap + c * dt) * decay;
+    _velocity = (_velocity - _omega * c * dt) * decay;
+    if (remaining * gap <= 0) {
+      _apply(position, target);
+      _stopFollower();
+      return;
+    }
+    _apply(position, target + remaining);
   }
 
   /// Dispatch ordinary scroll notifications for each jump, guarded against stopping the follower itself.
@@ -258,6 +276,7 @@ class _MouseWheelSpeedState extends State<MouseWheelSpeed>
   void _stopFollower() {
     _ticker?.stop();
     _pendingTarget = null;
+    _velocity = 0;
     _pendingOn = null;
   }
 }

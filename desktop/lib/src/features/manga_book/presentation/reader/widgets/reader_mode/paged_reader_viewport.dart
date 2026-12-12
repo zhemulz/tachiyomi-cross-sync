@@ -8,6 +8,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show HardwareKeyboard;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
@@ -725,7 +726,7 @@ class _PagedReaderViewportState extends State<PagedReaderViewport>
 
   /// Wheel input pans while room remains, then turns pages.
   void _onPointerSignal(PointerSignalEvent event) {
-    if (event is! PointerScrollEvent) return;
+    if (event is! PointerScrollEvent || HardwareKeyboard.instance.isAltPressed) return;
     if (event.kind != PointerDeviceKind.mouse) return;
     final dx = event.scrollDelta.dx;
     final dy = event.scrollDelta.dy;

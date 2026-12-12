@@ -6,6 +6,9 @@
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tsumiru/src/features/manga_book/presentation/reader/widgets/reader_padding_wheel.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tsumiru/src/features/manga_book/presentation/reader/utils/wheel_scroll.dart';
@@ -86,6 +89,55 @@ Future<void> _wheel(
 }
 
 void main() {
+  testWidgets('Alt wheel adjusts only padding and survives reopening', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    late ValueNotifier<double> value;
+    final controller = ScrollController();
+    addTearDown(controller.dispose);
+    Future<void> open(int id) => tester.pumpWidget(MaterialApp(
+      home: HookBuilder(builder: (context) {
+        value = useReaderPadding(prefs, 'source', id, 0.1);
+        return Stack(children: [
+          MouseWheelSpeed(speed: 1, axis: Axis.vertical, reverse: false,
+            positionOf: () => controller.position,
+            child: ListView(controller: controller, children: const [SizedBox(height: 3000)])),
+          Positioned.fill(child: ReaderPaddingWheel(padding: value)),
+        ]);
+      }),
+    ));
+    await open(1);
+    value.value = 0.2;
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.altLeft);
+    await _wheel(tester, const Offset(0, 53));
+    expect(value.value, 0.21);
+    expect(controller.offset, 0);
+    await _wheel(tester, const Offset(0, -53));
+    expect(value.value, 0.2);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.altLeft);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await prefs.reload();
+    await open(1);
+    expect(value.value, 0.2);
+    await open(2);
+    expect(value.value, 0.1);
+  });
+
+  testWidgets('reversing cancels remaining forward travel', (tester) async {
+    final controller = await _pump(tester, speed: 1);
+    controller.jumpTo(500);
+    final pointer = TestPointer(1, PointerDeviceKind.mouse)
+      ..hover(tester.getCenter(find.byType(ListView)));
+    await tester.sendEventToBinding(pointer.scroll(const Offset(0, 150)));
+    await tester.pump(const Duration(milliseconds: 16));
+    final before = controller.offset;
+    await tester.sendEventToBinding(pointer.scroll(const Offset(0, -53)));
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(controller.offset, lessThan(before));
+    await tester.pumpAndSettle();
+    expect(controller.offset, closeTo(before - 53, 0.01));
+  });
+
   test('notches during a glide stack onto the pending target', () {
     final first = _target(pixels: 500, speed: 1.7);
     final second = _target(pixels: 520, pendingTarget: first, speed: 1.7);
@@ -111,8 +163,12 @@ void main() {
       await tester.pump(const Duration(milliseconds: 16));
       samples.add(position.pixels);
     }
-    await tester.pumpAndSettle();
-    samples.add(position.pixels);
+    final atRelease = samples.last;
+    for (var i = 0; i < 40 && (position.pixels - 136).abs() > 0.0001; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+      samples.add(position.pixels);
+    }
+    expect(samples.last, greaterThan(atRelease));
 
     for (var i = 1; i < samples.length; i++) {
       expect(

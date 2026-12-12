@@ -10,6 +10,8 @@ import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart' show PointerEvent;
+import '../../../../../global_providers/global_providers.dart' show sharedPreferencesProvider;
+import 'reader_padding_wheel.dart';
 import 'package:flutter_android_volume_keydown/flutter_android_volume_keydown.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -319,7 +321,9 @@ class ReaderWrapper extends HookConsumerWidget {
       };
     }, [visibility, hoverVisibility, chromeVisibility]);
     final utilsBarExpanded = useState(false);
-    final mangaReaderPadding = useState(
+    final preferences = ref.watch(sharedPreferencesProvider);
+    final mangaReaderPadding = useReaderPadding(
+      preferences, manga.sourceId, manga.id,
       manga.metaData.readerPadding ?? localMangaReaderPadding,
     );
 
@@ -865,6 +869,9 @@ class ReaderWrapper extends HookConsumerWidget {
                   ),
                 ),
               ),
+            ),
+            Positioned.fill(
+              child: ReaderPaddingWheel(padding: mangaReaderPadding),
             ),
             Positioned.fill(
               child: ReaderChrome(
